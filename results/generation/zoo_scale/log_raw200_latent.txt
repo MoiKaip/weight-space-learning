@@ -1,0 +1,25 @@
+latent hypernet params 5.2M
+s1 step 500 imle 0.9715
+s1 step 1000 imle 0.9605
+s1 step 1500 imle 0.9646
+  [after_stage1] val mean 0.0978 min 0.0963  t=121s
+s2 step 500 loss 1.6771 imle 1.5571  t=159s
+s2 step 1000 loss 0.8211 imle 1.4237  t=197s
+  [s2_1000] val mean 0.8575 min 0.8547  t=197s
+s2 step 1500 loss 0.5084 imle 1.3977  t=235s
+s2 step 2000 loss 0.3792 imle 1.3700  t=273s
+  [s2_2000] val mean 0.8815 min 0.8793  t=273s
+s2 step 2500 loss 0.3561 imle 1.3943  t=311s
+s2 step 3000 loss 0.3296 imle 1.3076  t=349s
+  [s2_3000] val mean 0.8887 min 0.8870  t=349s
+s2 step 3500 loss 0.3082 imle 1.3593  t=388s
+s2 step 4000 loss 0.2857 imle 1.3334  t=426s
+  [s2_4000] val mean 0.8925 min 0.8905  t=426s
+s2 step 4500 loss 0.2617 imle 1.2917  t=464s
+s2 step 5000 loss 0.2470 imle 1.2795  t=502s
+  [s2_5000] val mean 0.8942 min 0.8891  t=502s
+s2 step 5500 loss 0.2603 imle 1.2987  t=541s
+s2 step 6000 loss 0.2635 imle 1.2860  t=579s
+  [s2_6000] val mean 0.8946 min 0.8928  t=579s
+[raw200_latent] n=100  test mean 0.8863  median 0.8864  max 0.8881  min 0.8797  | val mean 0.8944  >=zoo-mean 0.00
+[raw200_latent] timings {'gen_train_time': 1952.9166429000325, 'latent_hyper_time': 578.7859333999804, 'sample_time_per_model': 0.001179940999718383, 'sample_time_single': 0.023721600009594113}

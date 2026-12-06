@@ -1,0 +1,5 @@
+novel (25): ['mnist:7', 'fmnist:Ankle boot', 'kmnist:re', 'emnist_letters:b', 'emnist_letters:c', 'emnist_letters:g', 'emnist_letters:j', 'emnist_letters:m', 'emnist_letters:q', 'emnist_letters:s', 'emnist_letters:x', 'emnist_letters:z', 'emnist_balanced:7', 'emnist_balanced:B', 'emnist_balanced:C', 'emnist_balanced:G', 'emnist_balanced:J', 'emnist_balanced:M', 'emnist_balanced:Q', 'emnist_balanced:S', 'emnist_balanced:X', 'emnist_balanced:Z', 'emnist_balanced:b', 'emnist_balanced:g', 'emnist_balanced:q']
+metaval (7): ['mnist:6', 'fmnist:T-shirt/top', 'kmnist:ha', 'kmnist:ma', 'emnist_letters:p', 'emnist_balanced:6', 'emnist_balanced:P']
+[body_fair] 5 x 784-128-64-78 on the base classes, 44400 steps
+[body_fair] 78-way test acc 0.7406 (112s)
+saved tokens_fair.pt: proto(103, 10, 784), spread(103, 10, 784), h1(103, 10, 128), h2(103, 10, 64)

@@ -1,0 +1,4 @@
+~\OneDrive\Documents\Capstone\arch_tests\src\common.py:244: UserWarning: std(): degrees of freedom is <= 0. Correction should be strictly less than the reduction factor (input numel divided by output numel). (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\ReduceOps.cpp:1831.)
+  sd[a:b] = V[:, a:b].std()
+[wm200_dit_g01] n=100  test mean 0.8380  median 0.8380  max 0.8478  min 0.8293  | val mean 0.8457  >=zoo-mean 0.00
+[wm200_dit_g01] timings {'gen_train_time': 1739.383782799996, 'sample_time_per_model': 0.1274420909996843, 'sample_time_single': 1.4811536999768578}

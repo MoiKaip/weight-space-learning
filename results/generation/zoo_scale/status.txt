@@ -1,0 +1,206 @@
+2026-10-26 12:15:03 ===== phase 3 queue start =====
+2026-10-26 12:15:03 start wm200_hyper
+2026-10-26 12:27:52 ===== restarted: snapshots reduced to 10 per model (GPU memory) =====
+2026-10-26 12:34:51 ===== phase 3 queue start =====
+2026-10-26 12:34:51 start wm200_hyper
+2026-10-26 12:45:23 done  wm200_hyper (exit 0)
+2026-10-26 12:45:23 start wm200_dit
+2026-10-26 13:14:54 done  wm200_dit (exit 0)
+2026-10-26 13:14:54 ===== re-ordered queue (run_phase3_v2.sh): tier 1 first =====
+2026-10-26 13:14:54 start wm200_dit_g01
+2026-10-26 13:15:13 done  wm200_dit_g01 (exit 0)
+2026-10-26 13:15:13 start wm200_dit_g01_ft1000
+2026-10-26 13:15:27 done  wm200_dit_g01_ft1000 (exit 0)
+2026-10-26 13:15:27 start wm200_sane
+2026-10-26 13:40:04 done  wm200_sane (exit 0)
+2026-10-26 13:40:04 start wm200_latent
+2026-10-26 13:51:07 done  wm200_latent (exit 0)
+2026-10-26 13:51:07 start wm200_pdiff
+2026-10-26 14:25:49 done  wm200_pdiff (exit 0)
+2026-10-26 14:25:49 start raw200_hyper
+2026-10-26 14:36:38 done  raw200_hyper (exit 0)
+2026-10-26 14:36:38 start raw200_dit
+2026-10-26 15:03:16 done  raw200_dit (exit 0)
+2026-10-26 15:03:16 start raw200_dit_g01
+2026-10-26 15:03:36 done  raw200_dit_g01 (exit 0)
+2026-10-26 15:03:36 start raw200_dit_g01_ft1000
+2026-10-26 15:03:50 done  raw200_dit_g01_ft1000 (exit 0)
+2026-10-26 15:03:50 start raw200_sane
+2026-10-26 15:26:59 done  raw200_sane (exit 0)
+2026-10-26 15:26:59 start raw200_latent
+2026-10-26 15:36:45 done  raw200_latent (exit 0)
+2026-10-26 15:36:45 start raw200_pdiff
+2026-10-26 16:10:03 done  raw200_pdiff (exit 0)
+2026-10-26 16:10:03 start wm10_hyper
+2026-10-26 16:20:23 done  wm10_hyper (exit 0)
+2026-10-26 16:20:23 start wm10_dit
+2026-10-26 16:47:00 done  wm10_dit (exit 0)
+2026-10-26 16:47:00 start wm10_dit_g01
+2026-10-26 16:47:19 done  wm10_dit_g01 (exit 0)
+2026-10-26 16:47:19 start wm10_dit_g01_ft1000
+2026-10-26 16:47:32 done  wm10_dit_g01_ft1000 (exit 0)
+2026-10-26 16:47:32 start wm10_sane
+2026-10-26 17:10:36 done  wm10_sane (exit 0)
+2026-10-26 17:10:36 start wm10_latent
+2026-10-26 17:20:27 done  wm10_latent (exit 0)
+2026-10-26 17:20:27 start wm10_pdiff
+2026-10-26 17:53:48 done  wm10_pdiff (exit 0)
+2026-10-26 17:53:48 start wm50_hyper
+2026-10-26 18:04:09 done  wm50_hyper (exit 0)
+2026-10-26 18:04:09 start wm50_dit
+2026-10-26 18:30:14 done  wm50_dit (exit 0)
+2026-10-26 18:30:14 start wm50_dit_g01
+2026-10-26 18:30:33 done  wm50_dit_g01 (exit 0)
+2026-10-26 18:30:33 start wm50_dit_g01_ft1000
+2026-10-26 18:30:46 done  wm50_dit_g01_ft1000 (exit 0)
+2026-10-26 18:30:46 start wm50_sane
+2026-10-26 18:53:35 done  wm50_sane (exit 0)
+2026-10-26 18:53:35 start wm50_latent
+2026-10-26 19:03:22 done  wm50_latent (exit 0)
+2026-10-26 19:03:22 start wm50_pdiff
+2026-10-26 19:32:31 done  wm50_pdiff (exit 0)
+2026-10-26 19:32:31 start raw200aug_hyper
+2026-10-26 19:56:40 done  raw200aug_hyper (exit 0)
+2026-10-26 19:56:40 start raw200aug_dit
+2026-10-26 20:00:53 done  raw200aug_dit (exit 0)
+2026-10-26 20:00:53 start raw200aug_dit_g01
+2026-10-26 20:00:59 done  raw200aug_dit_g01 (exit 0)
+2026-10-26 20:01:00 start raw200aug_dit_g01_ft1000
+2026-10-26 20:01:04 done  raw200aug_dit_g01_ft1000 (exit 0)
+2026-10-26 20:01:04 start am200_hyper
+2026-10-26 20:17:21 done  am200_hyper (exit 0)
+2026-10-26 20:17:21 start am200_dit
+2026-10-26 22:43:24 done  am200_dit (exit 0)
+2026-10-26 22:43:24 start am200_dit_g01
+2026-10-26 22:44:11 done  am200_dit_g01 (exit 0)
+2026-10-26 22:44:11 start am200_dit_g01_ft1000
+2026-10-26 22:44:43 done  am200_dit_g01_ft1000 (exit 0)
+2026-10-26 22:44:43 start wmscale200_hyper
+2026-10-26 23:12:42 done  wmscale200_hyper (exit 0)
+2026-10-26 23:12:42 start wmscale200_dit
+2026-10-27 01:15:32 done  wmscale200_dit (exit 0)
+2026-10-27 01:15:32 start wmscale200_dit_g01
+2026-10-27 01:15:51 done  wmscale200_dit_g01 (exit 0)
+2026-10-27 01:15:51 start wmscale200_dit_g01_ft1000
+2026-10-27 01:16:05 done  wmscale200_dit_g01_ft1000 (exit 0)
+2026-10-27 01:16:05 start sort200_hyper
+2026-10-27 01:26:27 done  sort200_hyper (exit 0)
+2026-10-27 01:26:27 start sort200_dit
+2026-10-27 01:53:27 done  sort200_dit (exit 0)
+2026-10-27 01:53:27 start sort200_dit_g01
+2026-10-27 01:53:47 done  sort200_dit_g01 (exit 0)
+2026-10-27 01:53:49 start sort200_dit_g01_ft1000
+2026-10-27 01:54:03 done  sort200_dit_g01_ft1000 (exit 0)
+2026-10-27 01:54:03 start wm200f_hyper
+2026-10-27 02:04:34 done  wm200f_hyper (exit 0)
+2026-10-27 02:04:34 start wm200f_dit
+2026-10-27 02:32:23 done  wm200f_dit (exit 0)
+2026-10-27 02:32:23 start wm200f_dit_g01
+2026-10-27 02:32:42 done  wm200f_dit_g01 (exit 0)
+2026-10-27 02:32:42 start wm200f_dit_g01_ft1000
+2026-10-27 02:32:55 done  wm200f_dit_g01_ft1000 (exit 0)
+2026-10-27 02:32:55 start wm200_hyper_lr1e-4
+2026-10-27 02:43:32 done  wm200_hyper_lr1e-4 (exit 0)
+2026-10-27 02:43:32 start wm200_hyper_lr4e-4
+2026-10-27 02:54:10 done  wm200_hyper_lr4e-4 (exit 0)
+2026-10-27 02:54:10 start wm200_hyper_ce
+2026-10-27 03:04:39 done  wm200_hyper_ce (exit 0)
+2026-10-27 03:04:39 start wm200_hyper_kd1
+2026-10-27 03:15:11 done  wm200_hyper_kd1 (exit 0)
+2026-10-27 03:15:11 start wm200_hyper_t200
+2026-10-27 03:26:25 done  wm200_hyper_t200 (exit 0)
+2026-10-27 03:26:25 start wm200_hyper_s3k
+2026-10-27 03:32:52 done  wm200_hyper_s3k (exit 0)
+2026-10-27 03:32:52 start wm200_hyper_s12k
+2026-10-27 03:51:31 done  wm200_hyper_s12k (exit 0)
+2026-10-27 03:51:31 start wm200_dit_lr1e-4
+2026-10-27 04:19:38 done  wm200_dit_lr1e-4 (exit 0)
+2026-10-27 04:19:38 start wm200_dit_lr1e-4_g01
+2026-10-27 04:19:59 done  wm200_dit_lr1e-4_g01 (exit 0)
+2026-10-27 04:19:59 start wm200_dit_lr1e-4_g01_ft1000
+2026-10-27 04:20:12 done  wm200_dit_lr1e-4_g01_ft1000 (exit 0)
+2026-10-27 04:20:12 start wm200_dit_lr6e-4
+2026-10-27 04:48:03 done  wm200_dit_lr6e-4 (exit 0)
+2026-10-27 04:48:03 start wm200_dit_lr6e-4_g01
+2026-10-27 04:48:23 done  wm200_dit_lr6e-4_g01 (exit 0)
+2026-10-27 04:48:23 start wm200_dit_lr6e-4_g01_ft1000
+2026-10-27 04:48:37 done  wm200_dit_lr6e-4_g01_ft1000 (exit 0)
+2026-10-27 04:48:37 start wm200_dit_eps
+2026-10-27 05:16:14 done  wm200_dit_eps (exit 0)
+2026-10-27 05:16:14 start wm200_dit_eps_g01
+2026-10-27 05:16:34 done  wm200_dit_eps_g01 (exit 0)
+2026-10-27 05:16:34 start wm200_dit_eps_g01_ft1000
+2026-10-27 05:16:47 done  wm200_dit_eps_g01_ft1000 (exit 0)
+2026-10-27 05:16:47 start wm200_dit_x0
+2026-10-27 05:44:15 done  wm200_dit_x0 (exit 0)
+2026-10-27 05:44:15 start wm200_dit_x0_g01
+2026-10-27 05:44:35 done  wm200_dit_x0_g01 (exit 0)
+2026-10-27 05:44:35 start wm200_dit_x0_g01_ft1000
+2026-10-27 05:44:49 done  wm200_dit_x0_g01_ft1000 (exit 0)
+2026-10-27 05:44:49 start wm200_dit_s5k
+2026-10-27 05:56:30 done  wm200_dit_s5k (exit 0)
+2026-10-27 05:56:30 start wm200_dit_s5k_g01
+2026-10-27 05:56:50 done  wm200_dit_s5k_g01 (exit 0)
+2026-10-27 05:56:50 start wm200_dit_s5k_g01_ft1000
+2026-10-27 05:57:03 done  wm200_dit_s5k_g01_ft1000 (exit 0)
+2026-10-27 05:57:03 start wm200_dit_s20k
+2026-10-27 06:43:15 done  wm200_dit_s20k (exit 0)
+2026-10-27 06:43:15 start wm200_dit_s20k_g01
+2026-10-27 06:43:35 done  wm200_dit_s20k_g01 (exit 0)
+2026-10-27 06:43:35 start wm200_dit_s20k_g01_ft1000
+2026-10-27 06:43:49 done  wm200_dit_s20k_g01_ft1000 (exit 0)
+2026-10-27 06:43:49 ===== tier 1 finished (tier 2 = least important, may be cancelled) =====
+2026-10-27 06:43:49 start am200_sane
+2026-10-27 07:07:30 done  am200_sane (exit 0)
+2026-10-27 07:07:30 start am200_latent
+2026-10-27 07:17:28 done  am200_latent (exit 0)
+2026-10-27 07:17:28 start wmscale200_sane
+2026-10-27 07:40:39 done  wmscale200_sane (exit 0)
+2026-10-27 07:40:39 start wmscale200_latent
+2026-10-27 07:50:29 done  wmscale200_latent (exit 0)
+2026-10-27 07:50:29 start sort200_sane
+2026-10-27 08:13:49 done  sort200_sane (exit 0)
+2026-10-27 08:13:49 start sort200_latent
+2026-10-27 08:23:37 done  sort200_latent (exit 0)
+2026-10-27 08:23:37 start raw200aug_sane
+2026-10-27 08:46:38 done  raw200aug_sane (exit 0)
+2026-10-27 08:46:39 start wm200_pdiff_ae5k
+2026-10-27 09:12:23 done  wm200_pdiff_ae5k (exit 0)
+2026-10-27 09:12:23 start wm200_pdiff_ae20k
+2026-10-27 10:02:51 done  wm200_pdiff_ae20k (exit 0)
+2026-10-27 10:02:51 start wm200_sane_s3k
+2026-10-27 10:14:41 done  wm200_sane_s3k (exit 0)
+2026-10-27 10:14:41 start wm200_sane_s12k
+2026-10-27 10:59:33 done  wm200_sane_s12k (exit 0)
+2026-10-27 10:59:33 start wm200_latent_s3k
+2026-10-27 11:05:25 done  wm200_latent_s3k (exit 0)
+2026-10-27 11:05:25 start wm200_latent_s12k
+2026-10-27 11:22:43 done  wm200_latent_s12k (exit 0)
+2026-10-27 11:22:43 start am200_pdiff
+2026-10-27 11:56:07 done  am200_pdiff (exit 0)
+2026-10-27 11:56:07 start wmscale200_pdiff
+2026-10-27 12:28:32 done  wmscale200_pdiff (exit 0)
+2026-10-27 12:28:32 start sort200_pdiff
+2026-10-27 13:00:52 done  sort200_pdiff (exit 0)
+2026-10-27 13:00:52 start raw200aug_pdiff
+2026-10-27 13:33:49 done  raw200aug_pdiff (exit 0)
+2026-10-27 13:33:49 ===== phase 3 queue finished =====
+2026-11-03 19:50:06 ===== phase-5 re-runs of the 4 crashed phase-3 runs =====
+2026-11-03 19:50:06 start am200_hyper (phase-5 re-run)
+2026-11-03 20:00:58 done  am200_hyper (exit 0)
+2026-11-03 20:00:58 start raw200aug_hyper (phase-5 re-run)
+2026-11-03 20:12:12 done  raw200aug_hyper (exit 0)
+2026-11-03 20:12:13 start raw200aug_dit (phase-5 re-run)
+2026-11-03 20:28:24 ===== phase-5 re-runs PAUSED (raw200aug_dit interrupted; re-runs on resume) =====
+2026-11-03 20:45:29 ===== phase-5 re-runs of the 4 crashed phase-3 runs =====
+2026-11-03 20:45:29 start raw200aug_dit (phase-5 re-run)
+2026-11-03 21:45:14 done  raw200aug_dit (exit 0)
+2026-11-03 21:45:14 start raw200aug_dit_g01 (phase-5 re-run)
+2026-11-03 21:45:35 done  raw200aug_dit_g01 (exit 0)
+2026-11-03 21:45:35 start raw200aug_dit_g01_ft1000 (phase-5 re-run)
+2026-11-03 21:45:49 done  raw200aug_dit_g01_ft1000 (exit 0)
+2026-11-03 21:45:49 start wm50_pdiff (phase-5 re-run)
+2026-11-03 23:34:15 done  wm50_pdiff (exit 0)
+2026-11-03 23:34:15 ===== phase-5 re-runs: queue finished =====
+2026-11-04 11:45:13 ===== phase-5 re-runs of the 4 crashed phase-3 runs =====
+2026-11-04 11:45:13 ===== phase-5 re-runs: queue finished =====

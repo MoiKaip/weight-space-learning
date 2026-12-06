@@ -1,0 +1,364 @@
+[fair_tf_staged] tf staged: 8.33M params, 71 training classes, held out [6, 7, 10, 19, 25, 26, 28, 31, 32, 36, 39, 42, 45, 46, 48, 53, 55, 62, 63, 67, 68, 72, 75, 78, 81, 82, 84, 89, 91, 93, 97, 100]
+step 200/60000 k<=2 loss 0.6723  t=7s
+step 400/60000 k<=3 loss 0.6099  t=14s
+step 600/60000 k<=3 loss 0.9165  t=22s
+step 800/60000 k<=3 loss 0.7899  t=29s
+step 1000/60000 k<=3 loss 0.5554  t=36s
+  val step 1000: seen 0.3203  heldout 0.2743
+step 1200/60000 k<=4 loss 1.1541  t=43s
+step 1400/60000 k<=4 loss 0.7115  t=50s
+step 1600/60000 k<=4 loss 0.6027  t=57s
+step 1800/60000 k<=4 loss 0.5697  t=65s
+step 2000/60000 k<=5 loss 0.9227  t=72s
+  val step 2000: seen 0.4098  heldout 0.3733
+step 2200/60000 k<=5 loss 0.9525  t=79s
+step 2400/60000 k<=5 loss 0.9860  t=86s
+step 2600/60000 k<=5 loss 0.2912  t=94s
+step 2800/60000 k<=6 loss 0.8899  t=101s
+step 3000/60000 k<=6 loss 0.3573  t=108s
+  val step 3000: seen 0.4856  heldout 0.4936
+step 3200/60000 k<=6 loss 0.7143  t=116s
+step 3400/60000 k<=6 loss 0.9692  t=123s
+step 3600/60000 k<=7 loss 0.7402  t=130s
+step 3800/60000 k<=7 loss 0.4554  t=138s
+step 4000/60000 k<=7 loss 0.3313  t=145s
+  val step 4000: seen 0.6139  heldout 0.5984
+step 4200/60000 k<=7 loss 0.5166  t=152s
+step 4400/60000 k<=8 loss 0.0679  t=160s
+step 4600/60000 k<=8 loss 0.4893  t=167s
+step 4800/60000 k<=8 loss 0.2925  t=174s
+step 5000/60000 k<=8 loss 0.0599  t=182s
+  val step 5000: seen 0.7249  heldout 0.7108
+step 5200/60000 k<=9 loss 0.0992  t=189s
+step 5400/60000 k<=9 loss 0.1506  t=197s
+step 5600/60000 k<=9 loss 0.5757  t=204s
+step 5800/60000 k<=9 loss 0.2619  t=211s
+step 6000/60000 k<=10 loss 0.2728  t=218s
+  val step 6000: seen 0.7782  heldout 0.7657
+step 6200/60000 k<=10 loss 0.0515  t=226s
+step 6400/60000 k<=10 loss 0.0812  t=233s
+step 6600/60000 k<=10 loss 0.2917  t=240s
+step 6800/60000 k<=11 loss 0.2815  t=247s
+step 7000/60000 k<=11 loss 0.3401  t=255s
+  val step 7000: seen 0.8335  heldout 0.8162
+step 7200/60000 k<=11 loss 0.1348  t=263s
+step 7400/60000 k<=11 loss 0.2636  t=270s
+step 7600/60000 k<=12 loss 0.3291  t=278s
+step 7800/60000 k<=12 loss 0.0930  t=285s
+step 8000/60000 k<=12 loss 0.3275  t=292s
+  val step 8000: seen 0.8614  heldout 0.8333
+step 8200/60000 k<=12 loss 0.1966  t=300s
+step 8400/60000 k<=13 loss 0.1860  t=307s
+step 8600/60000 k<=13 loss 0.2349  t=314s
+step 8800/60000 k<=13 loss 0.1245  t=322s
+step 9000/60000 k<=13 loss 0.1682  t=329s
+  val step 9000: seen 0.8915  heldout 0.8738
+step 9200/60000 k<=14 loss 0.1164  t=337s
+step 9400/60000 k<=14 loss 0.1216  t=344s
+step 9600/60000 k<=14 loss 0.2780  t=351s
+step 9800/60000 k<=14 loss 0.2056  t=359s
+step 10000/60000 k<=15 loss 0.2238  t=367s
+  val step 10000: seen 0.9162  heldout 0.8992
+step 10200/60000 k<=15 loss 0.2182  t=375s
+step 10400/60000 k<=15 loss 0.1196  t=382s
+step 10600/60000 k<=15 loss 0.1110  t=390s
+step 10800/60000 k<=16 loss 0.2055  t=397s
+step 11000/60000 k<=16 loss 0.1151  t=404s
+  val step 11000: seen 0.9241  heldout 0.9109
+step 11200/60000 k<=16 loss 0.2030  t=412s
+step 11400/60000 k<=16 loss 0.0948  t=419s
+step 11600/60000 k<=17 loss 0.2499  t=427s
+step 11800/60000 k<=17 loss 0.0258  t=434s
+step 12000/60000 k<=17 loss 0.1656  t=441s
+  val step 12000: seen 0.9358  heldout 0.9219
+step 12200/60000 k<=17 loss 0.1542  t=449s
+step 12400/60000 k<=18 loss 0.0732  t=456s
+step 12600/60000 k<=18 loss 0.1683  t=464s
+step 12800/60000 k<=18 loss 0.0810  t=471s
+step 13000/60000 k<=18 loss 0.1123  t=478s
+  val step 13000: seen 0.9383  heldout 0.9282
+step 13200/60000 k<=19 loss 0.1519  t=486s
+step 13400/60000 k<=19 loss 0.2021  t=493s
+step 13600/60000 k<=19 loss 0.1388  t=501s
+step 13800/60000 k<=19 loss 0.1499  t=508s
+step 14000/60000 k<=20 loss 0.0650  t=515s
+  val step 14000: seen 0.9429  heldout 0.9295
+step 14200/60000 k<=20 loss 0.1426  t=523s
+step 14400/60000 k<=20 loss 0.1254  t=531s
+step 14600/60000 k<=20 loss 0.0638  t=538s
+step 14800/60000 k<=21 loss 0.1611  t=546s
+step 15000/60000 k<=21 loss 0.1065  t=553s
+  val step 15000: seen 0.9489  heldout 0.9329
+step 15200/60000 k<=21 loss 0.1746  t=561s
+step 15400/60000 k<=22 loss 0.1893  t=568s
+step 15600/60000 k<=22 loss 0.0608  t=575s
+step 15800/60000 k<=22 loss 0.0760  t=583s
+step 16000/60000 k<=22 loss 0.0517  t=591s
+  val step 16000: seen 0.9500  heldout 0.9338
+step 16200/60000 k<=23 loss 0.0777  t=599s
+step 16400/60000 k<=23 loss 0.0018  t=606s
+step 16600/60000 k<=23 loss 0.0498  t=613s
+step 16800/60000 k<=23 loss 0.1684  t=621s
+step 17000/60000 k<=24 loss 0.1735  t=628s
+  val step 17000: seen 0.9495  heldout 0.9317
+step 17200/60000 k<=24 loss 0.1416  t=636s
+step 17400/60000 k<=24 loss 0.1229  t=644s
+step 17600/60000 k<=24 loss 0.1735  t=651s
+step 17800/60000 k<=25 loss 0.0153  t=658s
+step 18000/60000 k<=25 loss 0.1590  t=666s
+  val step 18000: seen 0.9534  heldout 0.9346
+step 18200/60000 k<=25 loss 0.0717  t=674s
+step 18400/60000 k<=25 loss 0.0437  t=681s
+step 18600/60000 k<=26 loss 0.1038  t=688s
+step 18800/60000 k<=26 loss 0.1458  t=696s
+step 19000/60000 k<=26 loss 0.0503  t=703s
+  val step 19000: seen 0.9545  heldout 0.9362
+step 19200/60000 k<=26 loss 0.0709  t=711s
+step 19400/60000 k<=27 loss 0.0537  t=718s
+step 19600/60000 k<=27 loss 0.1229  t=726s
+step 19800/60000 k<=27 loss 0.0725  t=733s
+step 20000/60000 k<=27 loss 0.1567  t=741s
+  val step 20000: seen 0.9532  heldout 0.9359
+step 20200/60000 k<=28 loss 0.0493  t=748s
+step 20400/60000 k<=28 loss 0.1194  t=756s
+step 20600/60000 k<=28 loss 0.1043  t=763s
+step 20800/60000 k<=28 loss 0.1840  t=771s
+step 21000/60000 k<=29 loss 0.0731  t=778s
+  val step 21000: seen 0.9551  heldout 0.9389
+step 21200/60000 k<=29 loss 0.1542  t=786s
+step 21400/60000 k<=29 loss 0.0716  t=793s
+step 21600/60000 k<=29 loss 0.0289  t=801s
+step 21800/60000 k<=30 loss 0.0296  t=808s
+step 22000/60000 k<=30 loss 0.0975  t=816s
+  val step 22000: seen 0.9558  heldout 0.9375
+step 22200/60000 k<=30 loss 0.1597  t=824s
+step 22400/60000 k<=30 loss 0.1604  t=831s
+step 22600/60000 k<=31 loss 0.1226  t=839s
+step 22800/60000 k<=31 loss 0.1363  t=846s
+step 23000/60000 k<=31 loss 0.0636  t=854s
+  val step 23000: seen 0.9550  heldout 0.9328
+step 23200/60000 k<=31 loss 0.0229  t=862s
+step 23400/60000 k<=32 loss 0.0833  t=870s
+step 23600/60000 k<=32 loss 0.1674  t=877s
+step 23800/60000 k<=32 loss 0.1177  t=885s
+step 24000/60000 k<=32 loss 0.0617  t=893s
+  val step 24000: seen 0.9548  heldout 0.9331
+step 24200/60000 k<=33 loss 0.0618  t=901s
+step 24400/60000 k<=33 loss 0.1399  t=908s
+step 24600/60000 k<=33 loss 0.1600  t=916s
+step 24800/60000 k<=33 loss 0.0325  t=924s
+step 25000/60000 k<=34 loss 0.1093  t=932s
+  val step 25000: seen 0.9552  heldout 0.9307
+step 25200/60000 k<=34 loss 0.1017  t=940s
+step 25400/60000 k<=34 loss 0.1401  t=947s
+step 25600/60000 k<=34 loss 0.0129  t=955s
+step 25800/60000 k<=35 loss 0.1137  t=963s
+step 26000/60000 k<=35 loss 0.0157  t=971s
+  val step 26000: seen 0.9558  heldout 0.9311
+step 26200/60000 k<=35 loss 0.1199  t=979s
+step 26400/60000 k<=35 loss 0.0417  t=986s
+step 26600/60000 k<=36 loss 0.1310  t=994s
+step 26800/60000 k<=36 loss 0.1426  t=1002s
+step 27000/60000 k<=36 loss 0.0230  t=1009s
+  val step 27000: seen 0.9556  heldout 0.9316
+step 27200/60000 k<=36 loss 0.0547  t=1017s
+step 27400/60000 k<=37 loss 0.1585  t=1025s
+step 27600/60000 k<=37 loss 0.1599  t=1032s
+step 27800/60000 k<=37 loss 0.0611  t=1040s
+step 28000/60000 k<=37 loss 0.0957  t=1048s
+  val step 28000: seen 0.9548  heldout 0.9291
+step 28200/60000 k<=38 loss 0.1549  t=1056s
+step 28400/60000 k<=38 loss 0.0831  t=1063s
+step 28600/60000 k<=38 loss 0.0969  t=1071s
+step 28800/60000 k<=38 loss 0.0712  t=1078s
+step 29000/60000 k<=39 loss 0.1165  t=1086s
+  val step 29000: seen 0.9554  heldout 0.9310
+step 29200/60000 k<=39 loss 0.1416  t=1094s
+step 29400/60000 k<=39 loss 0.0063  t=1102s
+step 29600/60000 k<=39 loss 0.0631  t=1110s
+step 29800/60000 k<=40 loss 0.0957  t=1118s
+step 30000/60000 k<=40 loss 0.1660  t=1125s
+  val step 30000: seen 0.9547  heldout 0.9289
+step 30200/60000 k<=40 loss 0.0393  t=1133s
+step 30400/60000 k<=40 loss 0.1318  t=1141s
+step 30600/60000 k<=40 loss 0.0033  t=1149s
+step 30800/60000 k<=40 loss 0.0682  t=1157s
+step 31000/60000 k<=40 loss 0.1088  t=1164s
+  val step 31000: seen 0.9553  heldout 0.9278
+step 31200/60000 k<=40 loss 0.0575  t=1172s
+step 31400/60000 k<=40 loss 0.0876  t=1180s
+step 31600/60000 k<=40 loss 0.0655  t=1188s
+step 31800/60000 k<=40 loss 0.0354  t=1195s
+step 32000/60000 k<=40 loss 0.0578  t=1203s
+  val step 32000: seen 0.9553  heldout 0.9241
+step 32200/60000 k<=40 loss 0.1071  t=1211s
+step 32400/60000 k<=40 loss 0.0685  t=1219s
+step 32600/60000 k<=40 loss 0.1342  t=1227s
+step 32800/60000 k<=40 loss 0.0288  t=1235s
+step 33000/60000 k<=40 loss 0.0554  t=1242s
+  val step 33000: seen 0.9550  heldout 0.9257
+step 33200/60000 k<=40 loss 0.0835  t=1250s
+step 33400/60000 k<=40 loss 0.0247  t=1258s
+step 33600/60000 k<=40 loss 0.1124  t=1266s
+step 33800/60000 k<=40 loss 0.0806  t=1274s
+step 34000/60000 k<=40 loss 0.1343  t=1282s
+  val step 34000: seen 0.9550  heldout 0.9262
+step 34200/60000 k<=40 loss 0.0336  t=1290s
+step 34400/60000 k<=40 loss 0.0386  t=1297s
+step 34600/60000 k<=40 loss 0.0500  t=1305s
+step 34800/60000 k<=40 loss 0.0192  t=1312s
+step 35000/60000 k<=40 loss 0.0227  t=1320s
+  val step 35000: seen 0.9549  heldout 0.9241
+step 35200/60000 k<=40 loss 0.0003  t=1328s
+step 35400/60000 k<=40 loss 0.1219  t=1337s
+step 35600/60000 k<=40 loss 0.0668  t=1344s
+step 35800/60000 k<=40 loss 0.0517  t=1352s
+step 36000/60000 k<=40 loss 0.1179  t=1360s
+  val step 36000: seen 0.9546  heldout 0.9268
+step 36200/60000 k<=40 loss 0.1089  t=1368s
+step 36400/60000 k<=40 loss 0.0288  t=1376s
+step 36600/60000 k<=40 loss 0.0804  t=1383s
+step 36800/60000 k<=40 loss 0.0471  t=1391s
+step 37000/60000 k<=40 loss 0.0043  t=1399s
+  val step 37000: seen 0.9541  heldout 0.9240
+step 37200/60000 k<=40 loss 0.0590  t=1407s
+step 37400/60000 k<=40 loss 0.1159  t=1415s
+step 37600/60000 k<=40 loss 0.0619  t=1422s
+step 37800/60000 k<=40 loss 0.1054  t=1430s
+step 38000/60000 k<=40 loss 0.1032  t=1437s
+  val step 38000: seen 0.9547  heldout 0.9214
+step 38200/60000 k<=40 loss 0.0200  t=1446s
+step 38400/60000 k<=40 loss 0.0926  t=1453s
+step 38600/60000 k<=40 loss 0.0874  t=1461s
+step 38800/60000 k<=40 loss 0.0687  t=1469s
+step 39000/60000 k<=40 loss 0.0051  t=1476s
+  val step 39000: seen 0.9545  heldout 0.9223
+step 39200/60000 k<=40 loss 0.0397  t=1485s
+step 39400/60000 k<=40 loss 0.0083  t=1492s
+step 39600/60000 k<=40 loss 0.0730  t=1500s
+step 39800/60000 k<=40 loss 0.0781  t=1508s
+step 40000/60000 k<=40 loss 0.0451  t=1516s
+  val step 40000: seen 0.9529  heldout 0.9168
+step 40200/60000 k<=40 loss 0.1161  t=1524s
+step 40400/60000 k<=40 loss 0.0849  t=1531s
+step 40600/60000 k<=40 loss 0.0464  t=1539s
+step 40800/60000 k<=40 loss 0.0841  t=1547s
+step 41000/60000 k<=40 loss 0.0354  t=1555s
+  val step 41000: seen 0.9535  heldout 0.9217
+step 41200/60000 k<=40 loss 0.0517  t=1563s
+step 41400/60000 k<=40 loss 0.0904  t=1571s
+step 41600/60000 k<=40 loss 0.0879  t=1578s
+step 41800/60000 k<=40 loss 0.0933  t=1586s
+step 42000/60000 k<=40 loss 0.0467  t=1594s
+  val step 42000: seen 0.9539  heldout 0.9190
+step 42200/60000 k<=40 loss 0.1141  t=1602s
+step 42400/60000 k<=40 loss 0.0526  t=1609s
+step 42600/60000 k<=40 loss 0.0415  t=1617s
+step 42800/60000 k<=40 loss 0.0443  t=1625s
+step 43000/60000 k<=40 loss 0.0470  t=1633s
+  val step 43000: seen 0.9537  heldout 0.9185
+step 43200/60000 k<=40 loss 0.0304  t=1641s
+step 43400/60000 k<=40 loss 0.0340  t=1649s
+step 43600/60000 k<=40 loss 0.0131  t=1656s
+step 43800/60000 k<=40 loss 0.0038  t=1664s
+step 44000/60000 k<=40 loss 0.0204  t=1672s
+  val step 44000: seen 0.9535  heldout 0.9193
+step 44200/60000 k<=40 loss 0.0836  t=1680s
+step 44400/60000 k<=40 loss 0.0611  t=1687s
+step 44600/60000 k<=40 loss 0.0656  t=1695s
+step 44800/60000 k<=40 loss 0.0699  t=1703s
+step 45000/60000 k<=40 loss 0.0618  t=1711s
+  val step 45000: seen 0.9535  heldout 0.9180
+step 45200/60000 k<=40 loss 0.0243  t=1719s
+step 45400/60000 k<=40 loss 0.0765  t=1727s
+step 45600/60000 k<=40 loss 0.0450  t=1734s
+step 45800/60000 k<=40 loss 0.0484  t=1742s
+step 46000/60000 k<=40 loss 0.0691  t=1749s
+  val step 46000: seen 0.9530  heldout 0.9183
+step 46200/60000 k<=40 loss 0.0541  t=1757s
+step 46400/60000 k<=40 loss 0.0771  t=1765s
+step 46600/60000 k<=40 loss 0.0551  t=1773s
+step 46800/60000 k<=40 loss 0.0660  t=1781s
+step 47000/60000 k<=40 loss 0.0483  t=1788s
+  val step 47000: seen 0.9535  heldout 0.9196
+step 47200/60000 k<=40 loss 0.0458  t=1796s
+step 47400/60000 k<=40 loss 0.0557  t=1804s
+step 47600/60000 k<=40 loss 0.0942  t=1812s
+step 47800/60000 k<=40 loss 0.0405  t=1819s
+step 48000/60000 k<=40 loss 0.0319  t=1827s
+  val step 48000: seen 0.9532  heldout 0.9197
+step 48200/60000 k<=40 loss 0.0417  t=1836s
+step 48400/60000 k<=40 loss 0.0158  t=1843s
+step 48600/60000 k<=40 loss 0.0323  t=1851s
+step 48800/60000 k<=40 loss 0.0346  t=1859s
+step 49000/60000 k<=40 loss 0.0869  t=1867s
+  val step 49000: seen 0.9526  heldout 0.9195
+step 49200/60000 k<=40 loss 0.0689  t=1875s
+step 49400/60000 k<=40 loss 0.0080  t=1883s
+step 49600/60000 k<=40 loss 0.0976  t=1891s
+step 49800/60000 k<=40 loss 0.0106  t=1899s
+step 50000/60000 k<=40 loss 0.0074  t=1907s
+  val step 50000: seen 0.9531  heldout 0.9202
+step 50200/60000 k<=40 loss 0.0459  t=1915s
+step 50400/60000 k<=40 loss 0.0571  t=1923s
+step 50600/60000 k<=40 loss 0.0849  t=1931s
+step 50800/60000 k<=40 loss 0.0898  t=1939s
+step 51000/60000 k<=40 loss 0.0306  t=1947s
+  val step 51000: seen 0.9526  heldout 0.9192
+step 51200/60000 k<=40 loss 0.0145  t=1955s
+step 51400/60000 k<=40 loss 0.0546  t=1963s
+step 51600/60000 k<=40 loss 0.0678  t=1971s
+step 51800/60000 k<=40 loss 0.0092  t=1979s
+step 52000/60000 k<=40 loss 0.0274  t=1987s
+  val step 52000: seen 0.9527  heldout 0.9198
+step 52200/60000 k<=40 loss 0.0435  t=1995s
+step 52400/60000 k<=40 loss 0.0413  t=2003s
+step 52600/60000 k<=40 loss 0.0032  t=2011s
+step 52800/60000 k<=40 loss 0.0619  t=2019s
+step 53000/60000 k<=40 loss 0.0551  t=2026s
+  val step 53000: seen 0.9530  heldout 0.9210
+step 53200/60000 k<=40 loss 0.0379  t=2035s
+step 53400/60000 k<=40 loss 0.0322  t=2042s
+step 53600/60000 k<=40 loss 0.0786  t=2050s
+step 53800/60000 k<=40 loss 0.0152  t=2057s
+step 54000/60000 k<=40 loss 0.0862  t=2065s
+  val step 54000: seen 0.9527  heldout 0.9206
+step 54200/60000 k<=40 loss 0.0646  t=2074s
+step 54400/60000 k<=40 loss 0.0665  t=2084s
+step 54600/60000 k<=40 loss 0.0368  t=2093s
+step 54800/60000 k<=40 loss 0.0824  t=2102s
+step 55000/60000 k<=40 loss 0.0256  t=2110s
+  val step 55000: seen 0.9526  heldout 0.9197
+step 55200/60000 k<=40 loss 0.0375  t=2120s
+step 55400/60000 k<=40 loss 0.0841  t=2128s
+step 55600/60000 k<=40 loss 0.0345  t=2136s
+step 55800/60000 k<=40 loss 0.0900  t=2144s
+step 56000/60000 k<=40 loss 0.0396  t=2152s
+  val step 56000: seen 0.9528  heldout 0.9206
+step 56200/60000 k<=40 loss 0.0348  t=2160s
+step 56400/60000 k<=40 loss 0.0145  t=2168s
+step 56600/60000 k<=40 loss 0.0739  t=2176s
+step 56800/60000 k<=40 loss 0.0785  t=2185s
+step 57000/60000 k<=40 loss 0.0369  t=2193s
+  val step 57000: seen 0.9526  heldout 0.9198
+step 57200/60000 k<=40 loss 0.0356  t=2201s
+step 57400/60000 k<=40 loss 0.0269  t=2209s
+step 57600/60000 k<=40 loss 0.0596  t=2217s
+step 57800/60000 k<=40 loss 0.0750  t=2225s
+step 58000/60000 k<=40 loss 0.0599  t=2233s
+  val step 58000: seen 0.9526  heldout 0.9202
+step 58200/60000 k<=40 loss 0.0387  t=2242s
+step 58400/60000 k<=40 loss 0.0771  t=2250s
+step 58600/60000 k<=40 loss 0.0754  t=2257s
+step 58800/60000 k<=40 loss 0.0290  t=2265s
+step 59000/60000 k<=40 loss 0.0666  t=2273s
+  val step 59000: seen 0.9527  heldout 0.9197
+step 59200/60000 k<=40 loss 0.0109  t=2281s
+step 59400/60000 k<=40 loss 0.0709  t=2289s
+step 59600/60000 k<=40 loss 0.0360  t=2297s
+step 59800/60000 k<=40 loss 0.0210  t=2305s
+step 60000/60000 k<=40 loss 0.0006  t=2313s
+  val step 60000: seen 0.9527  heldout 0.9197
+  using the step-21000 checkpoint (held-out validation 0.9389)
+[fair_tf_staged] 198 tasks, mean balanced acc 0.8753
+[fair_tf_staged_ft100] 198 tasks, mean balanced acc 0.9168

@@ -1,0 +1,9 @@
+[emnist_letters] training 10 originals: 17920 steps, k=26
+  batched 44.6s for 10, alone 48.3s; snapshots (10, 204, 110426)
+  zoo: 0.9071 ± 0.0012; ensemble 0.9248; midpoint raw 0.284 aligned 0.807
+[emnist_letters/zoo] n=10 test mean 0.9071 max 0.9098 min 0.9053 | bar 0.9071 | {"spread_l2": 38.5598, "ens10_acc": 0.9248, "ens10_gain": 0.0177}
+[emnist_letters/scratch_1000] n=100 test mean 0.8217 max 0.8293 min 0.8132 | bar 0.9071 | {"spread_l2": 20.5431, "ens10_acc": 0.8354, "ens10_gain": 0.0125}
+[emnist_letters/scratch_3000] n=100 test mean 0.8795 max 0.8835 min 0.8754 | bar 0.9071 | {"spread_l2": 26.905, "ens10_acc": 0.8906, "ens10_gain": 0.0115}
+[emnist_letters/scratch_full] n=100 test mean 0.9069 max 0.9100 min 0.9036 | bar 0.9071 | {"spread_l2": 45.4382, "ens10_acc": 0.9239, "ens10_gain": 0.0171}
+[emnist_letters/random_ft_1000] n=100 test mean 0.7208 max 0.7285 min 0.7120 | bar 0.9071 | {"spread_l2": 15.7016, "ens10_acc": 0.7283, "ens10_gain": 0.0092}
+[emnist_letters/random_ft_3000] n=100 test mean 0.8160 max 0.8258 min 0.8070 | bar 0.9071 | {"spread_l2": 19.1921, "ens10_acc": 0.8263, "ens10_gain": 0.011}

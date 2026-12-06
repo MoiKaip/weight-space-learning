@@ -1,0 +1,24 @@
+[allclass] 198 tasks, mean balanced acc 0.6646
+[allclass_masked] 198 tasks, mean balanced acc 0.9618
+[allclass_ft] 198 tasks, mean balanced acc 0.6640
+[allclass_ft_masked] 198 tasks, mean balanced acc 0.9614
+[zoo_concat] 198 tasks, mean balanced acc 0.9071
+[zoo_concat_ft] 198 tasks, mean balanced acc 0.9056
+  scratch 1000 steps, size 2: 56 tasks done
+  scratch 1000 steps, size 5: 56 tasks done
+  scratch 1000 steps, size 10: 35 tasks done
+  scratch 1000 steps, size 20: 32 tasks done
+  scratch 1000 steps, size 26: 1 tasks done
+  scratch 1000 steps, size 40: 16 tasks done
+  scratch 1000 steps, size 47: 1 tasks done
+  scratch 1000 steps, size 67: 1 tasks done
+[scratch_1k] 198 tasks, mean balanced acc 0.9372
+  scratch 5000 steps, size 2: 56 tasks done
+  scratch 5000 steps, size 5: 56 tasks done
+  scratch 5000 steps, size 10: 35 tasks done
+  scratch 5000 steps, size 20: 32 tasks done
+  scratch 5000 steps, size 26: 1 tasks done
+  scratch 5000 steps, size 40: 16 tasks done
+  scratch 5000 steps, size 47: 1 tasks done
+  scratch 5000 steps, size 67: 1 tasks done
+[scratch_5k] 198 tasks, mean balanced acc 0.9561

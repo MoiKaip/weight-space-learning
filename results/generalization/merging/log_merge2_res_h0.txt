@@ -1,0 +1,35 @@
+train combos [('mn', 'km'), ('fm', 'km')], held out ('mn', 'fm'), residual 1
+step 500 mn+km ce 0.8915 kd 4.1628  (66s)
+step 1000 mn+km ce 0.5525 kd 2.7908  (133s)
+step 1500 mn+km ce 0.3643 kd 2.2925  (199s)
+step 2000 fm+km ce 0.5289 kd 2.2365  (266s)
+  [step 2000] mn+fm (held out) VAL 0.5711
+  [step 2000] mn+km VAL 0.8955
+  [step 2000] fm+km VAL 0.8296
+step 2500 fm+km ce 0.5141 kd 2.0196  (333s)
+step 3000 fm+km ce 0.3583 kd 1.7430  (399s)
+step 3500 mn+km ce 0.2554 kd 1.9169  (465s)
+step 4000 fm+km ce 0.4226 kd 1.7308  (532s)
+  [step 4000] mn+fm (held out) VAL 0.5617
+  [step 4000] mn+km VAL 0.9179
+  [step 4000] fm+km VAL 0.8509
+step 4500 mn+km ce 0.3239 kd 1.8639  (598s)
+step 5000 mn+km ce 0.2159 kd 1.5344  (664s)
+step 5500 fm+km ce 0.3403 kd 1.4102  (731s)
+step 6000 fm+km ce 0.2609 kd 1.3031  (798s)
+  [step 6000] mn+fm (held out) VAL 0.5691
+  [step 6000] mn+km VAL 0.9255
+  [step 6000] fm+km VAL 0.8585
+step 6500 mn+km ce 0.1538 kd 1.3524  (864s)
+step 7000 fm+km ce 0.3507 kd 1.3968  (931s)
+step 7500 mn+km ce 0.1824 kd 1.4350  (997s)
+step 8000 mn+km ce 0.1691 kd 1.4350  (1064s)
+  [step 8000] mn+fm (held out) VAL 0.5653
+  [step 8000] mn+km VAL 0.9276
+  [step 8000] fm+km VAL 0.8611
+LOGGED {"name": "res_h0", "kind": "generator", "held_out": true, "holdout": 0, "residual": 1, "gen_train_time": 1063.8158557999996, "time_per_model": 0.003983331249855837, "combo": "mn+fm", "n": 64, "union_acc": 0.5673961043357849, "union_min": 0.5216999650001526, "union_max": 0.6024500131607056, "first_acc": 0.935657799243927, "second_acc": 0.19913436472415924, "faithful_A": 0.47907042503356934, "faithful_B": 0.4611568748950958, "pair_agree": 0.7924966216087341}
+LOGGED {"name": "res_h0_ft_100", "kind": "generator+ft", "held_out": true, "holdout": 0, "residual": 1, "gen_train_time": 1063.8158557999996, "time_per_model": 0.01276614218704708, "steps": 100, "combo": "mn+fm", "n": 64, "union_acc": 0.8668694496154785, "union_min": 0.8532999753952026, "union_max": 0.8744999766349792, "first_acc": 0.9552640318870544, "second_acc": 0.7784749865531921, "faithful_A": 0.49606651067733765, "faithful_B": 0.4673668146133423, "pair_agree": 0.8936789035797119}
+LOGGED {"name": "res_h0", "kind": "generator", "held_out": false, "holdout": 0, "residual": 1, "gen_train_time": 1063.8158557999996, "time_per_model": 0.005224270312737644, "combo": "mn+km", "n": 64, "union_acc": 0.8842046856880188, "union_min": 0.8683499693870544, "union_max": 0.8973000049591064, "first_acc": 0.9411734342575073, "second_acc": 0.8272359371185303, "faithful_A": 0.4917804002761841, "faithful_B": 0.49085545539855957, "pair_agree": 0.8823444247245789}
+LOGGED {"name": "res_h0_ft_100", "kind": "generator+ft", "held_out": false, "holdout": 0, "residual": 1, "gen_train_time": 1063.8158557999996, "time_per_model": 0.01397490156296044, "steps": 100, "combo": "mn+km", "n": 64, "union_acc": 0.9064851403236389, "union_min": 0.9010499715805054, "union_max": 0.9125499725341797, "first_acc": 0.9620749950408936, "second_acc": 0.8508952856063843, "faithful_A": 0.4897884130477905, "faithful_B": 0.48989254236221313, "pair_agree": 0.9166188836097717}
+LOGGED {"name": "res_h0", "kind": "generator", "held_out": false, "holdout": 0, "residual": 1, "gen_train_time": 1063.8158557999996, "time_per_model": 0.005090142187327729, "combo": "fm+km", "n": 64, "union_acc": 0.8136718273162842, "union_min": 0.7690999507904053, "union_max": 0.8309999704360962, "first_acc": 0.8032577633857727, "second_acc": 0.8240858912467957, "faithful_A": 0.4787593185901642, "faithful_B": 0.4880565404891968, "pair_agree": 0.8110511302947998}
+LOGGED {"name": "res_h0_ft_100", "kind": "generator+ft", "held_out": false, "holdout": 0, "residual": 1, "gen_train_time": 1063.8158557999996, "time_per_model": 0.014223989061974862, "steps": 100, "combo": "fm+km", "n": 64, "union_acc": 0.8487468361854553, "union_min": 0.8448999524116516, "union_max": 0.8540499806404114, "first_acc": 0.845717191696167, "second_acc": 0.8517765402793884, "faithful_A": 0.4800124764442444, "faithful_B": 0.48943838477134705, "pair_agree": 0.8813333511352539}

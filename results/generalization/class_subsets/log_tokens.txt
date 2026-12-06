@@ -1,0 +1,12 @@
+[unft/mnist] fraction of class images at p>=0.98: mean 0.971, min 0.951
+[unft/fmnist] fraction of class images at p>=0.98: mean 0.649, min 0.244
+[unft/kmnist] fraction of class images at p>=0.98: mean 0.971, min 0.943
+[unft/emnist_letters] fraction of class images at p>=0.98: mean 0.690, min 0.059
+[unft/emnist_balanced] fraction of class images at p>=0.98: mean 0.491, min 0.000
+saved tokens_unft.pt: proto(103, 10, 784), spread(103, 10, 784), sal(103, 10, 784), h1(103, 10, 128), h2(103, 10, 64), w3(103, 10, 64), b3(103, 10, 1), contrib(103, 10, 64), conf(103, 10, 2)
+[ft/mnist] fraction of class images at p>=0.98: mean 0.977, min 0.956
+[ft/fmnist] fraction of class images at p>=0.98: mean 0.657, min 0.261
+[ft/kmnist] fraction of class images at p>=0.98: mean 0.980, min 0.951
+[ft/emnist_letters] fraction of class images at p>=0.98: mean 0.692, min 0.063
+[ft/emnist_balanced] fraction of class images at p>=0.98: mean 0.496, min 0.000
+saved tokens_ft.pt: proto(103, 10, 784), spread(103, 10, 784), sal(103, 10, 784), h1(103, 10, 128), h2(103, 10, 64), w3(103, 10, 64), b3(103, 10, 1), contrib(103, 10, 64), conf(103, 10, 2)

@@ -1,0 +1,28 @@
+spread target (median normalized distance between originals): 395.9
+HyperNet params 7.6M
+uniq: canonical radius r = 19.29 (median canonical distance between the 10 originals)
+s1 step 500 imle 0.7389  t=47s
+s1 step 1000 imle 0.7234  t=94s
+s1 step 1500 imle 0.7236  t=140s
+  [after_stage1] val acc of 32 samples: mean 0.7338 min 0.6002
+s2 step 500 ce 0.2794 imle 0.9345  t=201s  uniq {'canon_dist': 95.88}
+s2 step 1000 ce 0.2534 imle 1.0498  t=267s  uniq {'canon_dist': 88.47}
+  [s2_1000] val acc of 32 samples: mean 0.8883 min 0.8858
+s2 step 1500 ce 0.1890 imle 1.1599  t=332s  uniq {'canon_dist': 125.79}
+s2 step 2000 ce 0.1680 imle 1.3173  t=396s  uniq {'canon_dist': 98.14}
+  [s2_2000] val acc of 32 samples: mean 0.8880 min 0.8863
+s2 step 2500 ce 0.1168 imle 1.3296  t=463s  uniq {'canon_dist': 113.44}
+s2 step 3000 ce 0.1294 imle 1.2343  t=528s  uniq {'canon_dist': 151.15}
+  [s2_3000] val acc of 32 samples: mean 0.8933 min 0.8915
+s2 step 3500 ce 0.1129 imle 1.2071  t=593s  uniq {'canon_dist': 106.33}
+s2 step 4000 ce 0.1108 imle 1.1416  t=659s  uniq {'canon_dist': 103.04}
+  [s2_4000] val acc of 32 samples: mean 0.8948 min 0.8931
+s2 step 4500 ce 0.0982 imle 1.3420  t=723s  uniq {'canon_dist': 153.94}
+s2 step 5000 ce 0.0726 imle 1.3240  t=789s  uniq {'canon_dist': 110.06}
+  [s2_5000] val acc of 32 samples: mean 0.8968 min 0.8954
+s2 step 5500 ce 0.0817 imle 1.2948  t=855s  uniq {'canon_dist': 115.33}
+s2 step 6000 ce 0.0818 imle 1.1390  t=922s  uniq {'canon_dist': 60.73}
+  [s2_6000] val acc of 32 samples: mean 0.8971 min 0.8946
+uniqueness {'r': 19.28547477722168, 'originals_canon_dist': 18.86562156677246, 'canon_dist_mean': 107.0846176147461, 'canon_dist_min': 13.556689262390137, 'frac_pairs_within_r': 0.002424242440611124, 'nearest_zoo_mean': 204.7447509765625, 'frac_within_r_of_zoo': 0.0, 'n': 100}
+[uniq_canon] n=100  test mean 0.8892  median 0.8892  max 0.8905  min 0.8877  | val mean 0.8971  >=zoo-mean 0.04
+[uniq_canon] timings {'gen_train_time': 921.5901173999882, 'sample_time_per_model': 0.0011991450004279613, 'sample_time_single': 0.012290700047742575}

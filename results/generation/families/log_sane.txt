@@ -1,0 +1,12 @@
+SANE params 6.6M
+step 1000 rec 0.1465 con 1.8160
+step 2000 rec 0.0551 con 1.8476
+step 3000 rec 0.0278 con 1.7596
+step 4000 rec 0.0175 con 1.7459
+step 5000 rec 0.0138 con 1.9444
+step 6000 rec 0.0131 con 1.8696
+AE reconstruction of the 10 finals: test acc 0.8899 (originals 0.8903)
+[sane_nosel] n=100  test mean 0.7795  median 0.7892  max 0.8541  min 0.6365  | val mean 0.7855  >=zoo-mean 0.00
+[sane_nosel] timings {'gen_train_time': 1311.892251499994, 'sample_time_per_model': 0.0008079390000057174, 'sample_time_single': 0.0008079390000057174}
+[sane] n=100  test mean 0.8432  median 0.8417  max 0.8607  min 0.8290  | val mean 0.8512  >=zoo-mean 0.00
+[sane] timings {'gen_train_time': 1313.2214776999972, 'sample_time_per_model': 0.014446250999972108, 'sample_time_single': 0.035996099999465514}

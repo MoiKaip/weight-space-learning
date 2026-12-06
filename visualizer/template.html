@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weight-space learning: results</title>
+<style>
+:root {
+  --surface: #ffffff; --page: #f6f6f6; --panel: #ffffff; --border: #e2e2e2;
+  --text: #191919; --text2: #666666; --grid: #e7e7e7; --axis: #c2c2c2; --hover: #f0f0f0;
+  --accent: #1b64be; --ref: #191919;
+  --c-hyper: #257de0; --c-diff: #f47230; --c-ae: #00b894; --c-base: #8a8a8a;
+  --s1: #ee7fac; --s2: #008a17; --s3: #6a4ce2; --s4: #ec4647;
+  --code-bg: #f2f2f2;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --surface: #191919; --page: #111111; --panel: #191919; --border: #2c2c2c;
+  --text: #efefef; --text2: #9c9c9c; --grid: #303030; --axis: #474747; --hover: #242424;
+  --accent: #6aabf1; --ref: #efefef;
+  --c-hyper: #338ced; --c-diff: #e76624; --c-ae: #00a888; --c-base: #9c9c9c;
+  --s1: #e24d8b; --s2: #0aac23; --s3: #9887ef; --s4: #eb6263;
+  --code-bg: #222222;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #191919; --page: #111111; --panel: #191919; --border: #2c2c2c;
+    --text: #efefef; --text2: #9c9c9c; --grid: #303030; --axis: #474747; --hover: #242424;
+    --accent: #6aabf1; --ref: #efefef;
+    --c-hyper: #338ced; --c-diff: #e76624; --c-ae: #00a888; --c-base: #9c9c9c;
+    --s1: #e24d8b; --s2: #0aac23; --s3: #9887ef; --s4: #eb6263;
+    --code-bg: #222222;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--page); color: var(--text); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+code, pre { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12.5px; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+header.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 16px; padding: 10px 20px;
+  background: var(--panel); border-bottom: 1px solid var(--border); }
+header.top h1 { font-size: 16px; margin: 0; font-weight: 600; }
+header.top .meta { color: var(--text2); font-size: 12.5px; }
+header.top .spacer { flex: 1; }
+button, select, input { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; }
+button { cursor: pointer; }
+button:hover { background: var(--hover); }
+button.on { background: var(--text); color: var(--panel); border-color: var(--text); }
+.layout { display: grid; grid-template-columns: 250px 1fr; min-height: calc(100vh - 49px); }
+nav.side { position: sticky; top: 49px; align-self: start; height: calc(100vh - 49px); overflow: auto; padding: 14px 10px 30px;
+  border-right: 1px solid var(--border); background: var(--panel); }
+nav.side .theme { color: var(--text2); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; margin: 16px 8px 4px; }
+nav.side a { display: flex; gap: 8px; padding: 5px 8px; border-radius: 6px; text-decoration: none; color: var(--text); }
+nav.side a:hover { background: var(--hover); }
+nav.side a.cur { background: var(--hover); font-weight: 600; }
+nav.side a .id { color: var(--text2); width: 24px; flex: none; font-variant-numeric: tabular-nums; }
+main { padding: 22px 28px 60px; max-width: 1180px; min-width: 0; }
+.study-head .kicker { color: var(--text2); font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; }
+.study-head h2 { font-size: 24px; margin: 2px 0 6px; }
+.study-head .q { font-size: 16px; margin: 0 0 16px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.box { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; }
+.box h3 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--text2); }
+.box ul { margin: 0; padding-left: 18px; }
+.box li { margin: 4px 0; }
+.where { color: var(--text2); font-size: 12.5px; margin: 10px 0 0; display: flex; gap: 18px; flex-wrap: wrap; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px 12px; margin-top: 18px; }
+.card .chead { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.card .ctitle { font-weight: 600; font-size: 15px; }
+.card .csub { color: var(--text2); font-size: 13px; margin-top: 2px; max-width: 760px; }
+.card .ctools { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.card .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 12px 0 2px; }
+.card .controls label { color: var(--text2); font-size: 12.5px; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; border-right: 1px solid var(--border); padding: 3px 10px; font-size: 12.5px; }
+.seg button:last-child { border-right: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 2px; font-size: 12.5px; color: var(--text); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend svg { flex: none; }
+.cbody { margin-top: 8px; overflow-x: auto; }
+.cnote { color: var(--text2); font-size: 12.5px; margin-top: 8px; }
+svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+table.data { border-collapse: collapse; width: 100%; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+table.data th, table.data td { padding: 4px 8px; border-bottom: 1px solid var(--grid); text-align: left; white-space: nowrap; }
+table.data th { color: var(--text2); font-weight: 600; position: sticky; top: 0; background: var(--panel); cursor: pointer; }
+table.data td.num, table.data th.num { text-align: right; }
+table.data tr.click:hover td { background: var(--hover); cursor: pointer; }
+.tblwrap { max-height: 520px; overflow: auto; }
+.tblwrap.wrap td { white-space: normal; }
+#tip { position: fixed; z-index: 50; pointer-events: none; background: var(--panel); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-size: 12.5px; box-shadow: 0 4px 16px rgba(0,0,0,.18); max-width: 340px; display: none; }
+#tip b { font-weight: 600; }
+#tip .tk { color: var(--text2); }
+.answers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+.ans { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.ans .t { color: var(--text2); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.ans .v { font-size: 17px; font-weight: 600; margin: 2px 0 6px; }
+.ans .stat { font-size: 26px; font-weight: 600; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.ans .sl { color: var(--text2); font-size: 12.5px; }
+.ans p { margin: 0; font-size: 13px; }
+.map { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; }
+.map a { display: block; text-decoration: none; color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.map a:hover { border-color: var(--text2); }
+.map .id { color: var(--text2); font-size: 12px; }
+.map .tt { font-weight: 600; }
+.map .qq { color: var(--text2); font-size: 12.5px; margin-top: 4px; }
+h3.sec { margin: 28px 0 0; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--text2); }
+.prose { max-width: 820px; }
+.prose p { margin: 8px 0; }
+pre.log { background: var(--code-bg); border-radius: 8px; padding: 10px 12px; max-height: 460px; overflow: auto; white-space: pre-wrap; word-break: break-word; margin: 8px 0 0; }
+#drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(620px, 92vw); background: var(--panel); border-left: 1px solid var(--border);
+  z-index: 40; transform: translateX(100%); transition: transform .18s ease; overflow: auto; padding: 18px 20px 40px; box-shadow: -8px 0 24px rgba(0,0,0,.15); }
+#drawer.open { transform: none; }
+#drawer h3 { margin: 4px 0 2px; }
+#drawer dl { display: grid; grid-template-columns: 170px 1fr; gap: 3px 10px; font-size: 13px; margin: 12px 0; }
+#drawer dt { color: var(--text2); }
+#drawer dd { margin: 0; font-variant-numeric: tabular-nums; word-break: break-word; }
+.searchrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+.searchrow input { min-width: 260px; }
+.keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 14px 0 0; }
+.key { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; }
+.key .kv { font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.key .kl { color: var(--text2); font-size: 12.5px; margin-top: 2px; }
+.key .kt { color: var(--text2); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; }
+table.methods { border-collapse: collapse; width: 100%; font-size: 13px; }
+table.methods td { padding: 5px 10px 5px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+table.methods tr:last-child td { border-bottom: 0; }
+table.methods td.mn { white-space: nowrap; font-weight: 600; padding-right: 18px; }
+table.methods td.ms { color: var(--text2); font-size: 12px; white-space: nowrap; }
+table.methods a { text-decoration: none; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; background: var(--grid); border: 1px solid var(--axis); }
+.sw.g { border: 0; }
+details.logs { margin-top: 18px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 18px; }
+details.logs summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+details.logs summary span { color: var(--text2); font-weight: 400; font-size: 12.5px; margin-left: 8px; }
+table.data tr.click td:first-child { color: var(--accent); }
+.pill { display: inline-block; padding: 0 7px; border-radius: 10px; font-size: 11.5px; border: 1px solid var(--border); color: var(--text2); }
+/* ---- motion & interaction ---------------------------------------------------------------------- */
+@keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fadein { from { opacity: 0; } }
+@keyframes grow { from { transform: scaleX(0); opacity: 0; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes cellin { from { opacity: 0; transform: scale(.6); } }
+main > * { animation: rise .45s cubic-bezier(.2,.7,.3,1) backwards; }
+main > *:nth-child(2) { animation-delay: .05s; } main > *:nth-child(3) { animation-delay: .1s; } main > *:nth-child(n+4) { animation-delay: .15s; }
+.key, .ans { transition: transform .18s ease, box-shadow .18s ease; }
+.key:hover, .ans:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.10); }
+svg .mk .shape { transform-box: fill-box; transform-origin: center; transition: transform .16s ease, fill-opacity .16s ease; }
+svg .mk:hover .shape { transform: scale(1.5); fill-opacity: 1; }
+svg.anim .mk .shape { animation: pop .5s cubic-bezier(.3,1.6,.5,1) backwards; }
+svg .rng { transform-box: fill-box; transform-origin: center; }
+svg.anim .rng { animation: grow .6s cubic-bezier(.2,.7,.3,1) backwards; }
+svg.anim .ln { animation: draw 1.1s cubic-bezier(.4,0,.2,1) backwards; }
+svg.anim .lnd, svg.anim .area.show { animation: fadein .9s ease-out backwards; }
+svg .area { opacity: 0; transition: opacity .25s ease; }
+svg .area.show, svg.lines.dim .ser.on .area { opacity: 1; }
+svg .row, svg .cell, svg .ser { transition: opacity .18s ease; }
+svg.dots:hover .row { opacity: .35; }
+svg.dots .row:hover { opacity: 1; }
+svg.dots .row:hover .band { fill: var(--hover); opacity: 1; }
+svg.heat .cell rect { transition: stroke .15s ease; }
+svg.heat:hover .cell { opacity: .45; }
+svg.heat .cell:hover { opacity: 1; }
+svg.heat .cell:hover rect { stroke: var(--text); }
+svg .cell { transform-box: fill-box; transform-origin: center; }
+svg.anim .cell { animation: cellin .45s cubic-bezier(.3,1.4,.5,1) backwards; }
+svg.lines.dim .ser { opacity: .12; }
+svg.lines.dim .ser.on { opacity: 1; }
+svg .xh { pointer-events: none; transition: opacity .12s; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, svg * { animation: none !important; transition: none !important; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  nav.side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+  .cols, .answers, .map { grid-template-columns: 1fr; }
+  table.methods td.mn { white-space: normal; }
+  main { padding: 16px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Weight-space learning: results</h1>
+  <span class="meta" id="hmeta"></span>
+  <span class="spacer"></span>
+  <span class="seg" id="themeSeg"><button data-t="auto">Auto</button><button data-t="light">Light</button><button data-t="dark">Dark</button></span>
+</header>
+<div class="layout">
+  <nav class="side" id="nav"></nav>
+  <main id="main"></main>
+</div>
+<div id="tip"></div>
+<aside id="drawer"></aside>
+<script>
+"use strict";
+const D = /*__DATA__*/null;
+
+// =================================================================================================
+// small DOM / SVG helpers
+// =================================================================================================
+const SVGNS = "http://www.w3.org/2000/svg";
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "html") e.innerHTML = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat(9)) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+function s(tag, attrs, ...kids) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "tip") { tipOn(e, v); continue; }
+    if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat(9)) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const isNum = v => typeof v === "number" && isFinite(v);
+const f3 = v => isNum(v) ? v.toFixed(3) : "–";
+const f4 = v => isNum(v) ? v.toFixed(4) : "–";
+const pts = v => isNum(v) ? (v >= 0 ? "+" : "") + (v * 100).toFixed(2) : "–";        // fraction -> signed points
+const sec = v => !isNum(v) ? "–" : v < 0.01 ? (v * 1000).toFixed(2) + " ms" : v < 1 ? (v * 1000).toFixed(0) + " ms" : v.toFixed(2) + " s";
+const BAR = D.meta.bar;
+// charts animate when they first appear or a control changes, not on resize / theme change
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let ANIM = false, SEQ = 0;
+const delay = (i, step = 14, max = 700) => ANIM ? `;animation-delay:${Math.min(i * step, max)}ms` : "";
+
+// tooltip ------------------------------------------------------------------------------------------
+const TIP = document.getElementById("tip");
+function tipOn(el, html) {
+  el.addEventListener("mouseenter", e => { TIP.innerHTML = typeof html === "function" ? html() : html; TIP.style.display = "block"; tipMove(e); });
+  el.addEventListener("mousemove", tipMove);
+  el.addEventListener("mouseleave", () => { TIP.style.display = "none"; });
+}
+function tipMove(e) {
+  const r = TIP.getBoundingClientRect();
+  let x = e.clientX + 14, y = e.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14;
+  TIP.style.left = x + "px"; TIP.style.top = y + "px";
+}
+const tipRows = (title, rows) => `<b>${esc(title)}</b>` + rows.filter(r => r && r[1] != null && r[1] !== "–")
+  .map(([k, v]) => `<div><span class="tk">${esc(k)}:</span> ${esc(v)}</div>`).join("");
+
+// theme --------------------------------------------------------------------------------------------
+function isDark() {
+  const t = document.documentElement.getAttribute("data-theme");
+  return t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+}
+function setTheme(t) {
+  if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t);
+  try { localStorage.setItem("ws-theme", t); } catch (e) { }
+  document.querySelectorAll("#themeSeg button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  rerender();
+}
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+// colour scales -------------------------------------------------------------------------------------
+function hex2rgb(x) { x = x.replace("#", ""); return [0, 2, 4].map(i => parseInt(x.slice(i, i + 2), 16)); }
+function rgb2hex(c) { return "#" + c.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join(""); }
+function ramp(stops, t) {
+  t = Math.max(0, Math.min(1, t)); const n = stops.length - 1, i = Math.min(n - 1, Math.floor(t * n)), u = t * n - i;
+  const a = hex2rgb(stops[i]), b = hex2rgb(stops[i + 1]); return rgb2hex(a.map((v, k) => v + (b[k] - v) * u));
+}
+const SEQ_L = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"];
+const SEQ_D = ["#1f2a38", "#1b3a63", "#1757ac", "#2370cd", "#519ced", "#84b9f3", "#b6d5f8"];
+const seqColor = t => ramp(isDark() ? SEQ_D : SEQ_L, t);
+// diverging: red (below the reference) <- gray midpoint -> blue (above)
+const divColor = t => { // t in [-1, 1]
+  const neg = isDark() ? ["#383838", "#eb6263"] : ["#efefef", "#c4302f"], pos = isDark() ? ["#383838", "#6aabf1"] : ["#efefef", "#1757ac"];
+  return t < 0 ? ramp(neg, -t) : ramp(pos, t);
+};
+function inkOn(bg) { const [r, g, b] = hex2rgb(bg); return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#191919" : "#efefef"; }
+
+const GROUP = {
+  hyper: { label: "Hypernetworks", col: "var(--c-hyper)" },
+  diff: { label: "Weight diffusion (DiT)", col: "var(--c-diff)" },
+  ae: { label: "Autoencoder generators", col: "var(--c-ae)" },
+  base: { label: "Trained by gradient descent", col: "var(--c-base)" },
+};
+const DS = { mnist: "MNIST", fmnist: "Fashion-MNIST", kmnist: "KMNIST", emnist_letters: "EMNIST letters", emnist_balanced: "EMNIST balanced" };
+const ARCH = { cnn_f: "CNN · Fashion-MNIST", cnn_c: "CNN · CIFAR-10", mlp_c: "MLP · CIFAR-10" };
+
+// scales / ticks ------------------------------------------------------------------------------------
+function lin(d0, d1, r0, r1) { const f = v => r0 + (v - d0) / ((d1 - d0) || 1) * (r1 - r0); f.inv = p => d0 + (p - r0) / ((r1 - r0) || 1) * (d1 - d0); return f; }
+function logS(d0, d1, r0, r1) { const a = Math.log10(d0), b = Math.log10(d1); const f = v => r0 + (Math.log10(Math.max(v, 1e-12)) - a) / ((b - a) || 1) * (r1 - r0); f.inv = p => Math.pow(10, a + (p - r0) / ((r1 - r0) || 1) * (b - a)); return f; }
+function niceTicks(a, b, n = 5) {
+  if (a === b) return [a];
+  const span = b - a, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0))), err = step0 / mag;
+  const step = (err >= 7 ? 10 : err >= 3 ? 5 : err >= 1.5 ? 2 : 1) * mag;
+  const out = []; for (let v = Math.ceil(a / step - 1e-9) * step; v <= b + step * 1e-9; v += step) out.push(+v.toPrecision(12));
+  return out;
+}
+function logTicks(a, b) { const out = []; for (let e = Math.floor(Math.log10(a)); e <= Math.ceil(Math.log10(b)); e++) { const v = Math.pow(10, e); if (v >= a * 0.999 && v <= b * 1.001) out.push(v); } return out; }
+const tickFmt = v => Math.abs(v) >= 1000 ? (v >= 1e6 ? (v / 1e6) + "M" : (v / 1000) + "k") : Math.abs(v) < 0.01 && v !== 0 ? v.toExponential(0) : String(+v.toPrecision(4));
+function extent(vals, pad = 0.06) {
+  vals = vals.filter(isNum); if (!vals.length) return [0, 1];
+  let a = Math.min(...vals), b = Math.max(...vals); if (a === b) { a -= 0.01; b += 0.01; }
+  const p = (b - a) * pad; return [a - p, b + p];
+}
+function textW(t, size = 12) { return String(t).length * size * 0.56; }
+
+// marks ---------------------------------------------------------------------------------------------
+function marker(x, y, col, hollow, tip, r = 5, shape = "circle") {
+  const g = s("g", { tip, class: "mk" });
+  // filled: translucent, outlined in its own colour, so overlaps read as denser colour (never as a dark blob);
+  // small points (dense scatters) drop the outline entirely. Hollow: a faint tint of the colour.
+  const sty = (hollow ? `fill:${col};fill-opacity:.14;stroke:${col};stroke-width:2`
+    : r <= 3.5 ? `fill:${col};fill-opacity:.6;stroke:none` : `fill:${col};fill-opacity:.82;stroke:${col};stroke-width:1.2`) + delay(SEQ++);
+  if (shape === "diamond") g.append(s("path", { class: "shape", d: `M${x} ${y - r - 1}L${x + r + 1} ${y}L${x} ${y + r + 1}L${x - r - 1} ${y}Z`, style: sty }));
+  else if (shape === "square") g.append(s("rect", { class: "shape", x: x - r + 0.5, y: y - r + 0.5, width: 2 * r - 1, height: 2 * r - 1, rx: 1.5, style: sty }));
+  else g.append(s("circle", { class: "shape", cx: x, cy: y, r, style: sty }));
+  g.append(s("circle", { cx: x, cy: y, r: Math.max(r + 5, 10), style: "fill:transparent" }));   // generous hit target
+  return g;
+}
+function legendItem(label, col, hollow, kind = "dot", dash) {
+  const sw = kind === "line"
+    ? s("svg", { width: 22, height: 12 }, s("line", { x1: 1, y1: 6, x2: 21, y2: 6, style: `stroke:${col};stroke-width:2;${dash ? "stroke-dasharray:" + dash : ""}` }),
+      s("circle", { cx: 11, cy: 6, r: 3.5, style: hollow ? `fill:${col};fill-opacity:.14;stroke:${col};stroke-width:2` : `fill:${col}` }))
+    : kind === "rect" ? s("svg", { width: 14, height: 12 }, s("rect", { x: 1, y: 1, width: 12, height: 10, rx: 2, style: `fill:${col}` }))
+      : kind === "diamond" ? s("svg", { width: 14, height: 14 }, s("path", { d: "M7 1L13 7L7 13L1 7Z", style: hollow ? `fill:${col};fill-opacity:.14;stroke:${col};stroke-width:2` : `fill:${col}` }))
+        : s("svg", { width: 14, height: 14 }, s("circle", { cx: 7, cy: 7, r: 5, style: hollow ? `fill:${col};fill-opacity:.14;stroke:${col};stroke-width:2` : `fill:${col}` }));
+  return h("span", null, sw, label);
+}
+function refLineV(x, y0, y1, label, rightEdge = Infinity) {
+  const flip = label && x + 6 + textW(label, 11) > rightEdge;   // keep the label inside the plot
+  return [s("line", { x1: x, x2: x, y1: y0, y2: y1, style: "stroke:var(--ref);stroke-width:1;stroke-dasharray:4 3;opacity:.7" }),
+    label ? s("text", { x: flip ? x - 4 : x + 4, y: y0 + 10, "text-anchor": flip ? "end" : "start", style: "fill:var(--text2);font-size:11px" }, label) : null];
+}
+
+// =================================================================================================
+// chart types (each returns an <svg>; width is the available width in px)
+// =================================================================================================
+// dot plot: one row per item, value on x; optional lo-hi range line
+//   rows: [{label, pts:[{v, lo, hi, col, hollow, tip, shape}], sep?:true (heading row)}]
+function dotPlot(o, width) {
+  const rowH = o.rowH || 22, top = 26, bot = 34;
+  const labelW = Math.min(o.labelW || Math.max(80, ...o.rows.map(r => textW(r.label, 12))) + 14, width * 0.45);
+  const vals = o.rows.flatMap(r => (r.pts || []).flatMap(p => [p.v, p.lo, p.hi]));
+  (o.ref || []).forEach(r => vals.push(r.v));
+  const [d0, d1] = o.domain || extent(vals);
+  const W = width, H = top + o.rows.length * rowH + bot, x0 = labelW, x1 = W - 16;
+  const X = lin(d0, d1, x0, x1);
+  const svg = s("svg", { class: "dots" + (ANIM ? " anim" : ""), width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": o.aria || "dot plot" });
+  SEQ = 0;
+  const ticks = niceTicks(d0, d1, Math.max(3, Math.floor((x1 - x0) / 90)));
+  for (const t of ticks) {
+    const x = X(t);
+    svg.append(s("line", { x1: x, x2: x, y1: top - 6, y2: H - bot, style: "stroke:var(--grid);stroke-width:1" }));
+    svg.append(s("text", { x, y: H - bot + 15, "text-anchor": "middle", style: "fill:var(--text2);font-size:11px" }, (o.tick || tickFmt)(t)));
+  }
+  if (o.xlabel) svg.append(s("text", { x: (x0 + x1) / 2, y: H - 4, "text-anchor": "middle", style: "fill:var(--text2);font-size:11.5px" }, o.xlabel));
+  o.rows.forEach((r, i) => {
+    const y = top + i * rowH + rowH / 2;
+    if (r.sep) { svg.append(s("text", { x: 0, y: y + 4, style: "fill:var(--text2);font-size:11px;font-weight:600;letter-spacing:.04em" }, r.label.toUpperCase())); return; }
+    const row = s("g", { class: "row" }); svg.append(row);
+    row.append(s("rect", { class: "band", x: 0, y: y - rowH / 2, width: W, height: rowH, style: i % 2 === 0 ? "fill:var(--hover);opacity:.45" : "fill:transparent" }));
+    const lab = r.label.length > 46 ? r.label.slice(0, 45) + "…" : r.label;
+    row.append(s("text", { x: labelW - 10, y: y + 4, "text-anchor": "end", style: "fill:var(--text);font-size:12px" }, lab));
+    for (const p of r.pts || []) {
+      if (!isNum(p.v)) continue;
+      const cl = v => Math.max(d0, Math.min(d1, v));
+      if (isNum(p.lo) && isNum(p.hi) && cl(p.hi) > cl(p.lo)) row.append(s("line", { class: "rng", x1: X(cl(p.lo)), x2: X(cl(p.hi)), y1: y, y2: y, style: `stroke:${p.col};stroke-width:2.5;opacity:.4;stroke-linecap:round` + delay(i, 18) }));
+      const xv = X(Math.max(d0, Math.min(d1, p.v)));
+      row.append(marker(xv, y + (p.dy || 0), p.col, p.hollow, p.tip, p.r || 5, p.shape));
+      if (p.v < d0 || p.v > d1) row.append(s("text", { x: xv + (p.v < d0 ? 9 : -9), y: y + 4, "text-anchor": p.v < d0 ? "start" : "end", style: "fill:var(--text2);font-size:10.5px" }, (p.v < d0 ? "◀ " : "") + (o.valFmt || f3)(p.v) + (p.v > d1 ? " ▶" : "")));
+    }
+  });
+  for (const r of o.ref || []) if (r.v >= d0 && r.v <= d1) svg.append(...refLineV(X(r.v), top - 18, H - bot, r.label, W));
+  return svg;
+}
+
+// heatmap: rows x cols of cells {v (0..1 position on the scale), text, tip, bg?}
+function heatmap(o, width) {
+  const labelW = Math.min(Math.max(...o.rows.map(r => textW(r, 12))) + 16, width * 0.36);
+  const colH = o.colH || 34, cellH = o.cellH || 30;
+  const W = width, cw = Math.max(36, (W - labelW) / o.cols.length), H = colH + o.rows.length * cellH + 4;
+  const svg = s("svg", { width: Math.min(W, labelW + cw * o.cols.length), height: H, viewBox: `0 0 ${Math.min(W, labelW + cw * o.cols.length)} ${H}`, role: "img", "aria-label": o.aria || "heatmap", class: "heat" + (ANIM ? " anim" : "") });
+  o.cols.forEach((c, j) => {
+    const lines = String(c).split("\n");
+    lines.forEach((ln, k) => svg.append(s("text", { x: labelW + j * cw + cw / 2, y: colH - 8 - (lines.length - 1 - k) * 13, "text-anchor": "middle", style: "fill:var(--text2);font-size:11.5px" }, ln)));
+  });
+  o.rows.forEach((r, i) => {
+    const y = colH + i * cellH;
+    svg.append(s("text", { x: labelW - 10, y: y + cellH / 2 + 4, "text-anchor": "end", style: "fill:var(--text);font-size:12px" }, r));
+    o.cols.forEach((c, j) => {
+      const cell = o.cell(i, j); const x = labelW + j * cw;
+      if (!cell) { svg.append(s("text", { x: x + cw / 2, y: y + cellH / 2 + 4, "text-anchor": "middle", style: "fill:var(--text2);font-size:11px" }, "·")); return; }
+      const bg = cell.bg;
+      const g = s("g", { tip: cell.tip, class: "cell", style: delay(i + j, 35, 900).slice(1) || null });
+      g.append(s("rect", { x: x + 1, y: y + 1, width: cw - 2, height: cellH - 2, rx: 3, style: `fill:${bg};stroke:var(--surface);stroke-width:2` }));
+      if (cell.text != null) g.append(s("text", { x: x + cw / 2, y: y + cellH / 2 + 4, "text-anchor": "middle", style: `fill:${inkOn(bg)};font-size:11.5px;font-variant-numeric:tabular-nums${cell.bold ? ";font-weight:700" : ""}` }, cell.text));
+      svg.append(g);
+    });
+  });
+  return svg;
+}
+
+// line / scatter chart: series [{name, col, dash, hollow, noLine, shape, pts:[{x,y,tip}], endLabel}]
+function lineChart(o, width) {
+  const W = width, H = o.height || 340, m = { l: 56, r: o.endLabels ? 175 : 18, t: 14, b: 44 };
+  const all = o.series.flatMap(sr => sr.pts);
+  const xs = all.map(p => p.x).filter(isNum), ys = all.map(p => p.y).filter(isNum);
+  (o.refs || []).forEach(r => (r.axis === "x" ? xs : ys).push(r.v));
+  let [xa, xb] = o.xdomain || (o.xlog ? [Math.min(...xs) / 1.4, Math.max(...xs) * 1.4] : extent(xs, 0.04));
+  let [ya, yb] = o.ydomain || extent(ys, 0.08);
+  const X = (o.xlog ? logS : lin)(xa, xb, m.l, W - m.r), Y = lin(ya, yb, H - m.b, m.t);
+  const svg = s("svg", { class: "lines" + (ANIM ? " anim" : ""), width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": o.aria || "line chart" });
+  SEQ = 0;
+  for (const t of niceTicks(ya, yb, 5)) {
+    svg.append(s("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), style: "stroke:var(--grid);stroke-width:1" }));
+    svg.append(s("text", { x: m.l - 8, y: Y(t) + 4, "text-anchor": "end", style: "fill:var(--text2);font-size:11px" }, (o.ytick || tickFmt)(t)));
+  }
+  const xt = o.xlog ? logTicks(xa, xb) : niceTicks(xa, xb, Math.max(3, Math.floor((W - m.l - m.r) / 90)));
+  for (const t of xt) {
+    svg.append(s("line", { x1: X(t), x2: X(t), y1: H - m.b, y2: H - m.b + 4, style: "stroke:var(--axis);stroke-width:1" }));
+    svg.append(s("text", { x: X(t), y: H - m.b + 16, "text-anchor": "middle", style: "fill:var(--text2);font-size:11px" }, (o.xtick || tickFmt)(t)));
+  }
+  svg.append(s("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, style: "stroke:var(--axis);stroke-width:1" }));
+  if (o.xlabel) svg.append(s("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle", style: "fill:var(--text2);font-size:11.5px" }, o.xlabel));
+  if (o.ylabel) svg.append(s("text", { x: 12, y: (m.t + H - m.b) / 2, transform: `rotate(-90 12 ${(m.t + H - m.b) / 2})`, "text-anchor": "middle", style: "fill:var(--text2);font-size:11.5px" }, o.ylabel));
+  for (const r of o.refs || []) {
+    if (r.axis === "x") { if (r.v >= xa && r.v <= xb) svg.append(...refLineV(X(r.v), m.t, H - m.b, r.label, W - m.r)); continue; }
+    if (r.v < ya || r.v > yb) continue;
+    svg.append(s("line", { x1: m.l, x2: W - m.r, y1: Y(r.v), y2: Y(r.v), style: "stroke:var(--ref);stroke-width:1;stroke-dasharray:4 3;opacity:.7" }));
+    svg.append(s("text", { x: m.l + 4, y: Y(r.v) - 5, style: "fill:var(--text2);font-size:11px" }, r.label));
+  }
+  const cid = "clip" + (++lineChart.n);
+  svg.append(s("clipPath", { id: cid }, s("rect", { x: m.l - 6, y: m.t - 6, width: W - m.l - m.r + 12, height: H - m.t - m.b + 12 })));
+  const plot = s("g", { "clip-path": `url(#${cid})` }); svg.append(plot);
+  const ends = [], defs = s("defs"); svg.append(defs);
+  // hovering a series (or its end label) highlights it and fades the others
+  const hl = si => { svg.classList.toggle("dim", si != null); svg.querySelectorAll(".ser").forEach(e => e.classList.toggle("on", si != null && e.dataset.s === String(si))); };
+  const nSer = o.series.length, nSolid = o.series.filter(sr => !sr.noLine && !sr.dash && !sr.hollow && !sr.opacity && sr.pts.length > 1).length;
+  o.series.forEach((sr, si) => {
+    const p = sr.pts.filter(q => isNum(q.x) && isNum(q.y)).sort((a, b) => a.x - b.x);
+    if (!p.length) return;
+    const g = s("g", { class: "ser", "data-s": si, onmouseenter: () => hl(si), onmouseleave: () => hl(null) }); plot.append(g);
+    const d = p.map((q, i) => (i ? "L" : "M") + X(q.x).toFixed(1) + " " + Y(q.y).toFixed(1)).join("");
+    if (!sr.noLine && p.length > 1) {
+      if (!sr.dash && !sr.hollow && !sr.opacity) {   // soft gradient under solid lines: shown on hover, or always when there are at most two
+        const gid = "ga" + lineChart.n + "_" + si;
+        defs.append(s("linearGradient", { id: gid, x1: 0, y1: 0, x2: 0, y2: 1 }, s("stop", { offset: "0%", style: `stop-color:${sr.col};stop-opacity:.22` }), s("stop", { offset: "100%", style: `stop-color:${sr.col};stop-opacity:0` })));
+        g.append(s("path", { class: "area" + (nSolid <= 2 ? " show" : ""), d: d + `L${X(p[p.length - 1].x).toFixed(1)} ${H - m.b}L${X(p[0].x).toFixed(1)} ${H - m.b}Z`, style: `fill:url(#${gid});stroke:none` + delay(si, 120) }));
+      }
+      g.append(s("path", { d, style: "fill:none;stroke:transparent;stroke-width:12" }));   // wide hover target
+      g.append(s("path", { class: sr.dash ? "lnd" : "ln", pathLength: sr.dash ? null : 1, d,
+        style: `fill:none;stroke:${sr.col};stroke-width:${sr.width || 2};stroke-linejoin:round;stroke-linecap:round;${sr.dash ? "stroke-dasharray:" + sr.dash : "stroke-dasharray:1"};${sr.opacity ? "opacity:" + sr.opacity : ""}` + delay(si, nSer > 12 ? 15 : 120) }));
+    }
+    if (!sr.noMarkers) for (const q of p) if (q.y >= ya && q.y <= yb && q.x >= xa && q.x <= xb) g.append(marker(X(q.x), Y(q.y), sr.col, sr.hollow || q.hollow, q.tip || tipRows(sr.name, [["x", tickFmt(q.x)], ["y", f4(q.y)]]), sr.r || 4, sr.shape));
+    if (o.endLabels && sr.endLabel !== false) { const q = p[p.length - 1]; if (q.y < ya || q.y > yb) return; ends.push({ y: Y(q.y), x: X(q.x), name: sr.label || sr.name, si }); }
+  });
+  ends.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;   // de-collide
+  for (const e of ends) svg.append(s("text", { class: "ser", "data-s": e.si, x: W - m.r + 8, y: e.y + 4, style: "fill:var(--text);font-size:11.5px;cursor:default",
+    onmouseenter: () => hl(e.si), onmouseleave: () => hl(null) }, e.name.length > 27 ? e.name.slice(0, 26) + "…" : e.name));
+  // crosshair: a vertical guide and the x value under the cursor
+  const xh = s("g", { class: "xh", style: "opacity:0" },
+    s("line", { y1: m.t, y2: H - m.b, style: "stroke:var(--text2);stroke-width:1;stroke-dasharray:2 3" }),
+    s("rect", { y: H - m.b + 3, height: 17, rx: 4, style: "fill:var(--text)" }),
+    s("text", { y: H - m.b + 15, "text-anchor": "middle", style: "fill:var(--panel);font-size:10.5px;font-variant-numeric:tabular-nums" }));
+  svg.insertBefore(xh, plot);
+  svg.addEventListener("mousemove", e => {
+    const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) * (W / b.width);
+    if (px < m.l || px > W - m.r) { xh.style.opacity = 0; return; }
+    const lbl = (o.xtick || tickFmt)(+X.inv(px).toPrecision(3)), tw = textW(lbl, 10.5) + 10;
+    xh.querySelector("line").setAttribute("x1", px); xh.querySelector("line").setAttribute("x2", px);
+    xh.querySelector("rect").setAttribute("x", px - tw / 2); xh.querySelector("rect").setAttribute("width", tw);
+    xh.querySelector("text").setAttribute("x", px); xh.querySelector("text").textContent = lbl;
+    xh.style.opacity = 1;
+  });
+  svg.addEventListener("mouseleave", () => { xh.style.opacity = 0; });
+  return svg;
+}
+
+lineChart.n = 0;
+
+// =================================================================================================
+// card: title, subtitle, controls, legend, chart/table toggle, note
+// =================================================================================================
+const CARDS = [];
+function card(o) {
+  const body = h("div", { class: "cbody" }), legend = h("div", { class: "legend" }), ctl = h("div", { class: "controls" });
+  const state = { mode: "chart" };
+  const btnC = h("button", { class: "on", onclick: () => { state.mode = "chart"; btnC.classList.add("on"); btnT.classList.remove("on"); draw(); } }, "Chart");
+  const btnT = h("button", { onclick: () => { state.mode = "table"; btnT.classList.add("on"); btnC.classList.remove("on"); draw(); } }, "Table");
+  const el = h("section", { class: "card" },
+    h("div", { class: "chead" }, h("div", null, h("div", { class: "ctitle" }, o.title), o.sub ? h("div", { class: "csub", html: o.sub }) : null),
+      h("div", { class: "ctools" }, o.table ? h("span", { class: "seg" }, btnC, btnT) : null,
+        o.table || o.csv ? h("button", { title: "Download this table as CSV", onclick: () => downloadCSV((o.table || o.csv)(), o.title) }, "CSV") : null)),
+    ctl, legend, body, o.note ? h("div", { class: "cnote", html: o.note }) : null);
+  if (o.controls) o.controls(ctl, () => draw()); else ctl.remove();
+  function draw(anim = true) {
+    ANIM = !!anim && !REDUCED;
+    body.innerHTML = ""; legend.innerHTML = "";
+    const w = Math.max(320, body.clientWidth || el.clientWidth - 36 || 800);
+    if (state.mode === "table" && o.table) { body.append(tableEl(o.table())); legend.style.display = "none"; return; }
+    legend.style.display = "";
+    const lg = o.legend ? o.legend() : null;
+    if (lg && lg.length) legend.append(...lg); else legend.style.display = "none";
+    const r = o.render(w);
+    if (r) body.append(r);
+    ANIM = false;
+  }
+  CARDS.push({ el, draw });
+  requestAnimationFrame(draw);
+  return el;
+}
+// CSV export of a table spec {cols, rows}: raw numbers where the row has them, formatted text otherwise
+function downloadCSV(tb, name) {
+  const cell = v => { if (v == null) return ""; if (typeof v === "object") v = JSON.stringify(v); v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const val = (r, c) => typeof r[c.k] === "number" ? +r[c.k].toPrecision(8) : c.fmt && r[c.k] != null ? c.fmt(r[c.k], r) : r[c.k];
+  const lines = [tb.cols.map(c => cell(c.t)).join(","), ...tb.rows.map(r => tb.cols.map(c => cell(val(r, c))).join(","))];
+  const fn = String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "table";
+  const a = h("a", { href: URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" })), download: fn + ".csv" });
+  document.body.append(a); a.click(); a.remove();
+}
+function segControl(label, options, get, set, redraw) {
+  const seg = h("span", { class: "seg" });
+  const btns = options.map(([v, t]) => h("button", { class: get() === v ? "on" : null, onclick: () => { set(v); btns.forEach(b => b.classList.toggle("on", b.dataset.v === String(v))); redraw(); }, "data-v": v }, t));
+  seg.append(...btns);
+  return [label ? h("label", null, label) : null, seg].filter(Boolean);
+}
+function selectControl(label, options, get, set, redraw) {
+  const sel = h("select", { onchange: e => { set(e.target.value); redraw(); } }, options.map(([v, t]) => h("option", { value: v, selected: get() === v ? true : null }, t)));
+  return [label ? h("label", null, label) : null, sel].filter(Boolean);
+}
+// generic sortable table: {cols:[{k, t, num, fmt}], rows:[{...}], onclick?}
+function tableEl(tb) {
+  let sortK = null, dir = 1;
+  const wrap = h("div", { class: "tblwrap" });
+  function draw() {
+    const rows = tb.rows.slice();
+    if (sortK) rows.sort((a, b) => { const x = a[sortK], y = b[sortK]; return (x == null) - (y == null) || (x < y ? -dir : x > y ? dir : 0); });
+    const t = h("table", { class: "data" },
+      h("thead", null, h("tr", null, tb.cols.map(c => h("th", { class: c.num ? "num" : null, onclick: () => { dir = sortK === c.k ? -dir : 1; sortK = c.k; draw(); } }, c.t + (sortK === c.k ? (dir > 0 ? " ▲" : " ▼") : ""))))),
+      h("tbody", null, rows.map(r => h("tr", { class: tb.onclick ? "click" : null, onclick: tb.onclick ? () => tb.onclick(r) : null },
+        tb.cols.map(c => h("td", { class: c.num ? "num" : null }, c.fmt ? c.fmt(r[c.k], r) : (r[c.k] == null ? "–" : String(r[c.k]))))))));
+    wrap.innerHTML = ""; wrap.append(t);
+  }
+  draw();
+  return wrap;
+}
+function rerender() { CARDS.forEach(c => { if (document.body.contains(c.el)) c.draw(false); }); }
+let rzT; addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(rerender, 120); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", rerender);
+
+// =================================================================================================
+// data access
+// =================================================================================================
+const RUNS = D.runs;
+const runsOf = id => RUNS.filter(r => r.study === id);
+const groupLegend = (groups, withFt) => [...groups.map(g => legendItem(GROUP[g].label, GROUP[g].col)),
+  withFt ? legendItem("hollow = generated, then fine-tuned", "var(--text2)", true) : null].filter(Boolean);
+const runTip = r => tipRows(r.name, [["family", r.family], ["dataset", DS[r.dataset] || r.dataset], ["condition", r.condition], ["test accuracy (mean of " + (r.n || "?") + ")", f4(r.test_mean)],
+  ["min – max", isNum(r.test_min) ? f4(r.test_min) + " – " + f4(r.test_max) : null], ["vs bar", isNum(r.bar) ? pts(r.test_mean - r.bar) + " pts" : null],
+  ["10-sample ensemble gain", isNum(r.ens_gain) ? pts(r.ens_gain) + " pts" : null], ["weight spread", f3(r.spread)], ["time per network", isNum(r.sample_time) ? sec(r.sample_time) : null]]) +
+  (r.note ? `<div style="margin-top:4px;color:var(--text2)">${esc(r.note.length > 220 ? r.note.slice(0, 219) + "…" : r.note)}</div>` : "");
+const runCols = [
+  { k: "name", t: "run" }, { k: "family", t: "family" }, { k: "test_mean", t: "test mean", num: 1, fmt: f4 },
+  { k: "test_min", t: "min", num: 1, fmt: f4 }, { k: "test_max", t: "max", num: 1, fmt: f4 },
+  { k: "d_bar", t: "vs bar (pts)", num: 1, fmt: v => isNum(v) ? (v >= 0 ? "+" : "") + v.toFixed(2) : "–" },
+  { k: "ens_gain", t: "ens. gain (pts)", num: 1, fmt: v => isNum(v) ? pts(v) : "–" }, { k: "spread", t: "spread", num: 1, fmt: f3 },
+  { k: "sample_time", t: "s / network", num: 1, fmt: v => isNum(v) ? v.toPrecision(3) : "–" }];
+RUNS.forEach(r => { r.d_bar = isNum(r.test_mean) && isNum(r.bar) ? (r.test_mean - r.bar) * 100 : null; });
+const openRun = r => openDrawer(r);
+
+// =================================================================================================
+// study page scaffolding
+// =================================================================================================
+const swatch = g => h("span", { class: "sw" + (g ? " g" : ""), style: g ? `background:${GROUP[g].col}` : null });
+// numbers in a headline count up from zero when the page opens (text stays the final value for copy / screen readers)
+function countUp(el) {
+  const txt = el.textContent, re = /\d+(?:\.\d+)?/g;
+  if (REDUCED || !re.test(txt)) return el;
+  const t0 = performance.now(), dur = 900;
+  const step = now => {
+    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.firstChild.textContent = k >= 1 ? txt : txt.replace(/\d+(?:\.\d+)?/g, m => { const dp = (m.split(".")[1] || "").length; return (parseFloat(m) * e).toFixed(dp); });
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+  return el;
+}
+const keyTiles = keys => h("div", { class: "keys" }, keys.map(([v, l]) => h("div", { class: "key" }, countUp(h("div", { class: "kv" }, v)), h("div", { class: "kl" }, l))));
+function methodsBox(ms) {
+  return h("div", { class: "box", style: "margin-top:14px" }, h("h3", null, "Methods"),
+    h("table", { class: "methods" }, h("tbody", null, ms.map(m => h("tr", null, h("td", { class: "mn" }, swatch(m.group), m.name), h("td", null, m.what))))));
+}
+function studyHead(st) {
+  return h("div", { class: "study-head" },
+    h("div", { class: "kicker" }, `${st.id} · ${(D.themes.find(t => t[0] === st.theme) || [, ""])[1]}`),
+    h("h2", null, st.title),
+    h("p", { class: "q" }, st.question),
+    keyTiles(st.keys),
+    methodsBox(st.methods),
+    h("div", { class: "where" }, h("span", null, "Code: ", h("code", null, st.code)), h("span", null, "Runner: ", h("code", null, st.script)), h("span", null, "Records: ", h("code", null, st.results))));
+}
+// every run record of a study, sortable, with CSV and the run drawer
+function allRunsCard(id, extra) {
+  const rs = runsOf(id); if (!rs.length) return null;
+  const cols = [...(extra || []), ...runCols];
+  return card({ title: `All ${id} runs`, sub: `${rs.length} run records. Click a row for its configuration and log.`,
+    render: () => tableEl({ cols, rows: rs, onclick: openRun }), csv: () => ({ cols, rows: rs }) });
+}
+function logsCard(id) {
+  const lg = D.logs[id] || {}; const names = Object.keys(lg);
+  if (!names.length) return null;
+  let cur = names.find(n => n.startsWith("status")) || names[0];
+  const pre = h("pre", { class: "log" });
+  const sel = h("select", { onchange: e => { cur = e.target.value; pre.textContent = lg[cur]; } }, names.map(n => h("option", { value: n, selected: n === cur ? true : null }, n)));
+  pre.textContent = lg[cur];
+  return h("details", { class: "logs" }, h("summary", null, "Raw run logs", h("span", null, `${names.length} files, as written during the runs`)),
+    h("div", { class: "controls", style: "margin-top:10px" }, h("label", null, "File"), sel), pre);
+}
+
+// =================================================================================================
+// pages
+// =================================================================================================
+const PAGES = {};
+
+// ---- overview -------------------------------------------------------------------------------------
+PAGES.overview = main => {
+  main.append(h("div", { class: "study-head" }, h("div", { class: "kicker" }, "Overview"),
+    h("h2", null, "Can neural networks learn from, generate, and combine the weights of other neural networks?"),
+    h("p", { class: "q prose" }, `${D.studies.length} studies on zoos of small trained networks. Generated networks are scored on the official test set against the bar: the mean test accuracy of normally trained networks (0.8903 on Fashion-MNIST).`)));
+  main.append(h("div", { class: "answers" }, D.answer.map(a => h("div", { class: "ans" }, h("div", { class: "t" }, a.theme), h("div", { class: "v" }, a.verdict),
+    countUp(h("div", { class: "stat" }, a.stat)), h("div", { class: "sl" }, a.stat_label)))));
+
+  // every study's key numbers in one sortable table
+  const glance = D.studies.map(s => ({ id: s.id, theme: (D.themes.find(t => t[0] === s.theme) || [, ""])[1], title: s.title,
+    k1: s.keys[0] ? s.keys[0][0] + "  " + s.keys[0][1] : "", k2: s.keys[1] ? s.keys[1][0] + "  " + s.keys[1][1] : "", k3: s.keys[2] ? s.keys[2][0] + "  " + s.keys[2][1] : "" }));
+  const gcols = [{ k: "id", t: "ID" }, { k: "theme", t: "theme" }, { k: "title", t: "study" }, { k: "k1", t: "key result" }, { k: "k2", t: "" }, { k: "k3", t: "" }];
+  main.append(card({ title: "Results at a glance", sub: "Click a row to open the study.",
+    render: () => { const t = tableEl({ cols: gcols, rows: glance, onclick: r => { location.hash = r.id; } }); t.style.maxHeight = "none"; t.classList.add("wrap"); return t; },
+    csv: () => ({ cols: gcols.map((c, i) => i > 2 ? Object.assign({}, c, { t: "key result " + (i - 2) }) : c), rows: glance }) }));
+
+  // headline chart: hypernetwork margin vs distillation control, with bootstrap intervals (S1)
+  const items = [...Object.keys(DS).map(k => ["G2", k, DS[k], "hyper_12k", "scratch_kd_full"]), ...Object.keys(ARCH).map(k => ["G4", k, ARCH[k], "hyper_12k", "kd_full"])];
+  main.append(card({
+    title: "Hypernetwork and distillation control vs the trained originals (G2, G4)",
+    sub: "Difference in test accuracy (points) with 95% bootstrap intervals.",
+    legend: () => [legendItem("Hypernetwork", GROUP.hyper.col), legendItem("Distillation control", GROUP.base.col, false, "diamond")],
+    render: w => dotPlot({
+      rows: items.map(([st, k, lab, hy, kd]) => {
+        const S = (D.stats[st] || {})[k] || {}, a = S[hy] || {}, b = S[kd] || {};
+        const mk = (x, col, name, shape, dy) => ({ v: x.diff * 100, lo: x.diff_ci && x.diff_ci[0] * 100, hi: x.diff_ci && x.diff_ci[1] * 100, col, shape, dy,
+          tip: tipRows(`${lab}: ${name}`, [["mean accuracy", f4(x.mean)], ["originals", f4((S.originals || {}).mean)], ["difference", pts(x.diff) + " pts"],
+            ["95% interval", x.diff_ci ? pts(x.diff_ci[0]) + " to " + pts(x.diff_ci[1]) : null]]) });
+        return { label: lab, pts: [isNum(b.diff) ? mk(b, GROUP.base.col, "distillation control", "diamond", 0) : null, isNum(a.diff) ? mk(a, GROUP.hyper.col, "hypernetwork", "circle", 0) : null].filter(Boolean) };
+      }), ref: [{ v: 0, label: "trained originals" }], xlabel: "difference to the trained originals (points)", valFmt: v => v.toFixed(2), tick: v => (v > 0 ? "+" : "") + v,
+    }, w),
+    table: () => ({
+      cols: [{ k: "set", t: "setting" }, { k: "hy", t: "hypernetwork (pts)", num: 1 }, { k: "hyci", t: "95% interval" }, { k: "kd", t: "distillation control (pts)", num: 1 }],
+      rows: items.map(([st, k, lab, hy, kd]) => { const S = (D.stats[st] || {})[k] || {}, a = S[hy] || {}, b = S[kd] || {};
+        return { set: lab, hy: isNum(a.diff) ? pts(a.diff) : "–", hyci: a.diff_ci ? pts(a.diff_ci[0]) + " to " + pts(a.diff_ci[1]) : "–", kd: isNum(b.diff) ? pts(b.diff) : "–" }; }),
+    }),
+  }));
+
+  main.append(h("div", { class: "box", style: "margin-top:18px" }, h("h3", null, "Metrics and colours"),
+    h("table", { class: "methods" }, h("tbody", null, METRICS.map(([k, v]) => h("tr", null, h("td", { class: "mn" }, k), h("td", null, v))))),
+    h("div", { class: "legend" }, ...groupLegend(["hyper", "diff", "ae", "base"], true))));
+};
+const METRICS = [
+  ["Bar", "mean test accuracy of 10 normally trained networks (each dataset / architecture has its own)"],
+  ["Test mean / min / max", "over the 100 networks a generator writes in one run"],
+  ["vs bar", "test mean minus the bar, in percentage points"],
+  ["Ensemble gain", "10-sample ensemble accuracy minus mean single accuracy; ≈ 0 = samples compute the same function (originals +0.55 pts)"],
+  ["Spread", "mean L2 distance between generated weight vectors (≈ 26 between aligned originals)"],
+  ["s / network", "generation cost per network; batched training costs 0.64 s, one-at-a-time 12.7 s"],
+  ["R²", "1 = perfect prediction, 0 = no better than predicting the mean"],
+];
+
+// ---- methods index --------------------------------------------------------------------------------
+PAGES.methods = main => {
+  main.append(h("div", { class: "study-head" }, h("div", { class: "kicker" }, "Index"), h("h2", null, "All methods"),
+    h("p", { class: "q" }, "Every method, baseline and condition compared in the studies. Click a row to open its study.")));
+  const rows = D.studies.flatMap(s => s.methods.map(m => ({ study: s.id, name: m.name, kind: m.group ? GROUP[m.group].label : "–", group: m.group, what: m.what })));
+  let kind = "all", q = "";
+  const cols = [{ k: "study", t: "study" }, { k: "name", t: "method", fmt: (v, r) => h("span", null, swatch(r.group), v) }, { k: "kind", t: "kind" }, { k: "what", t: "what it is" }];
+  const host = h("div");
+  const draw = () => { host.innerHTML = ""; const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const rs = rows.filter(r => (kind === "all" || r.group === kind || (kind === "none" && !r.group)) && words.every(w => [r.study, r.name, r.kind, r.what].join(" ").toLowerCase().includes(w)));
+    const t = tableEl({ cols, rows: rs, onclick: r => { location.hash = r.study; } }); t.style.maxHeight = "none"; host.append(t); };
+  main.append(card({ title: "Methods", csv: () => ({ cols: [cols[0], { k: "name", t: "method" }, cols[2], cols[3]], rows }),
+    controls: (c, redraw) => {
+      const inp = h("input", { type: "search", placeholder: "Search methods…", oninput: e => { q = e.target.value; draw(); } });
+      c.append(inp, ...segControl("Kind", [["all", "All"], ["hyper", "Hypernetworks"], ["diff", "Diffusion"], ["ae", "Autoencoder"], ["base", "Trained / baselines"], ["none", "Other"]], () => kind, v => kind = v, redraw));
+    },
+    render: () => { draw(); return host; } }));
+};
+
+// ---- R1 / R2 --------------------------------------------------------------------------------------
+const REP_LABEL = { learned: "Learned invariant encoder", aligned: "Aligned weights", probe: "Probe outputs", stats: "Weight statistics", spectral: "Singular values", raw: "Raw weights", random: "Random features (control)" };
+const REP_ORDER = ["learned", "aligned", "probe", "stats", "spectral", "raw", "random"];
+function repPage(id, rep) {
+  return main => {
+    const st = D.studies.find(x => x.id === id); main.append(studyHead(st));
+    if (!rep) { main.append(h("p", null, "No records found.")); return; }
+    const targets = rep.targets; let mode = "best";
+    const val = (r, t) => {
+      const R = rep.reps[r] || {}; if (r === "learned") return (R.direct || {})[t];
+      const a = (R.linear || {})[t], b = (R.trees || {})[t];
+      return mode === "linear" ? a : mode === "trees" ? b : Math.max(isNum(a) ? a : -9, isNum(b) ? b : -9);
+    };
+    const rows = [...REP_ORDER.filter(r => rep.reps[r]), "chance"];
+    main.append(card({
+      title: "How well each representation predicts each property of unseen runs",
+      sub: `R² on ${rep.n_test_runs} held-out training runs. Chance row: best R² on shuffled targets.`,
+      controls: (c, redraw) => c.append(...segControl("Predictor", [["best", "Best of both"], ["linear", "Ridge"], ["trees", "Boosted trees"]], () => mode, v => mode = v, redraw)),
+      render: w => heatmap({
+        rows: rows.map(r => r === "chance" ? "Chance (shuffled targets)" : REP_LABEL[r] || r), cols: targets.map(t => t[1].replace(" (log)", "\n(log)").replace("Over-fitting gap", "Over-fitting\ngap").replace("Test accuracy", "Test\naccuracy").replace("Label noise", "Label\nnoise")),
+        colH: 44,
+        cell: (i, j) => {
+          const r = rows[i], t = targets[j][0];
+          const v = r === "chance" ? (rep.chance[t] || {}).max : val(r, t);
+          if (!isNum(v)) return null;
+          const bg = seqColor(Math.max(0, v));
+          return { bg, text: v.toFixed(2), tip: tipRows(`${r === "chance" ? "Chance" : REP_LABEL[r]} → ${targets[j][1]}`, [["R²", f3(v)], r !== "chance" && r !== "learned" ? ["ridge", f3((rep.reps[r].linear || {})[t])] : null, r !== "chance" && r !== "learned" ? ["boosted trees", f3((rep.reps[r].trees || {})[t])] : null, ["chance (max over shuffles)", f3((rep.chance[t] || {}).max)]]) };
+        },
+      }, w),
+      table: () => ({ cols: [{ k: "rep", t: "representation" }, ...targets.map(t => ({ k: t[0], t: t[1], num: 1, fmt: f3 }))],
+        rows: rows.map(r => Object.assign({ rep: r === "chance" ? "chance (max)" : REP_LABEL[r] }, Object.fromEntries(targets.map(t => [t[0], r === "chance" ? (rep.chance[t[0]] || {}).max : val(r, t[0])])))) }),
+      note: "Negative R² is drawn in the lightest colour.",
+    }));
+    if (rep.scatter && rep.scatter.pred) {
+      const keys = Object.keys(rep.scatter.pred); let k = keys.includes("learned|direct") ? "learned|direct" : keys[0];
+      const lab = key => { const [r, p] = key.split("|"); return (REP_LABEL[r] || r) + (p === "direct" ? "" : p === "linear" ? " · ridge" : " · trees"); };
+      main.append(card({
+        title: "Predicted against true test accuracy",
+        sub: "One point per held-out checkpoint.",
+        controls: (c, redraw) => c.append(...selectControl("Representation", keys.map(x => [x, lab(x)]), () => k, v => k = v, redraw)),
+        render: w => {
+          const T = rep.scatter.true, P = rep.scatter.pred[k];
+          return lineChart({ height: 380, xdomain: [0, 1], ydomain: [Math.min(0, ...P.filter(isNum)), Math.max(1, ...P.filter(isNum))], xlabel: "true test accuracy", ylabel: "predicted",
+            series: [{ name: "y = x", col: "var(--axis)", noMarkers: true, width: 1, dash: "4 3", pts: [{ x: 0, y: 0 }, { x: 1, y: 1 }] },
+              { name: lab(k), col: "var(--c-hyper)", noLine: true, r: 3, pts: T.map((t, i) => ({ x: t, y: P[i], tip: tipRows(lab(k), [["true", f3(t)], ["predicted", f3(P[i])], ["training step", rep.scatter.step ? rep.scatter.step[i] : null]]) })) }] }, Math.min(w, 620));
+        },
+      }));
+    }
+    if (rep.dataset_id) {
+      const di = rep.dataset_id;
+      main.append(card({
+        title: "Identifying the training dataset from the weights",
+        sub: `Classifying ${di.n_test} G2 networks by their training dataset (${di.datasets.length} datasets) from the first two layers' weights.`,
+        render: w => dotPlot({ rows: Object.entries(di.acc).map(([r, v]) => ({ label: REP_LABEL[r] || r, pts: [{ v, col: r === "random" ? GROUP.base.col : GROUP.hyper.col, tip: tipRows(REP_LABEL[r] || r, [["accuracy", f3(v)]]) }] })),
+          domain: [0, 1], ref: [{ v: di.chance, label: "chance" }], xlabel: "classification accuracy" }, Math.min(w, 760)),
+        table: () => ({ cols: [{ k: "r", t: "representation" }, { k: "v", t: "accuracy", num: 1, fmt: f3 }], rows: Object.entries(di.acc).map(([r, v]) => ({ r: REP_LABEL[r] || r, v })) }),
+      }));
+    }
+    if (rep.similarity && rep.similarity.all) {
+      const sm = rep.similarity, sets = Object.keys(sm), RL = Object.assign({ acc_diff: "Accuracy difference (reference)" }, REP_LABEL);
+      const reps = Object.keys(sm.all.spearman_vs_disagree || {});
+      const cols = sets.flatMap(st => [[st, "spearman_vs_disagree", (st === "all" ? "all pairs" : "good final nets") + "\nvs disagreement"], [st, "spearman_vs_1mcka", (st === "all" ? "all pairs" : "good final nets") + "\nvs 1 − CKA"]]);
+      main.append(card({
+        title: "Representation distance vs behavioural difference",
+        sub: `Spearman ρ between representation distance and behavioural difference (prediction disagreement, 1 − CKA). ${sm.all.n_pairs} random pairs; ${(sm.good_finals || {}).n_pairs || "–"} pairs of well-trained final networks.`,
+        render: w => heatmap({ rows: reps.map(r => RL[r] || r), cols: cols.map(c => c[2]), colH: 44,
+          cell: (i, j) => { const [st, key] = cols[j], v = ((sm[st] || {})[key] || {})[reps[i]]; if (!isNum(v)) return null;
+            return { bg: seqColor(Math.max(0, v)), text: v.toFixed(2), tip: tipRows(RL[reps[i]] || reps[i], [["pairs", st.replace("_", " ")], ["correlation with", key === "spearman_vs_1mcka" ? "1 − CKA" : "disagreement"], ["Spearman ρ", f3(v)]]) }; } }, Math.min(w, 900)),
+        table: () => ({ cols: [{ k: "r", t: "representation" }, ...cols.map((c, j) => ({ k: "c" + j, t: c[2].replace("\n", " "), num: 1, fmt: f3 }))],
+          rows: reps.map(r => Object.assign({ r: RL[r] || r }, Object.fromEntries(cols.map(([st, key], j) => ["c" + j, ((sm[st] || {})[key] || {})[r]])))) }),
+      }));
+    }
+    main.append(logsCard(id) || "");
+  };
+}
+PAGES.R1 = repPage("R1", D.rep.mlp);
+PAGES.R2 = repPage("R2", D.rep.cnn);
+
+// ---- G1 -------------------------------------------------------------------------------------------
+PAGES.G1 = main => {
+  const st = D.studies.find(x => x.id === "G1"); main.append(studyHead(st));
+  const runs = runsOf("G1");
+  const famOrder = ["A  p-diff", "B  SANE", "C  Weight DiT", "D  Hypernetwork", "E1  Guided DiT sampling", "E2  Hypernetwork + diversity loss", "E3  Task-tuned DiT", "E4  Latent hypernetwork", "E6  Hyper-bagging",
+    "DiT samples + fine-tune", "Autoencoder samples + fine-tune", "Random start + fine-tune", "Trained from scratch (batched)"];
+  const M = { test_mean: ["Test accuracy (mean of 100)", f4], best_by_val: ["Best sample, chosen on validation", f4], ens_gain: ["10-sample ensemble gain", v => pts(v) + " pts"], spread: ["Weight spread between samples", f3], sample_time: ["Seconds per network", v => sec(v)] };
+  let metric = "test_mean", zoom = true;
+  main.append(card({
+    title: "Every G1 run",
+    sub: "One row per run, grouped by family. Line = worst to best of the 100 networks.",
+    controls: (c, redraw) => {
+      c.append(...selectControl("Metric", Object.entries(M).map(([k, v]) => [k, v[0]]), () => metric, v => metric = v, redraw));
+      c.append(...segControl("", [["1", "Zoom near the bar"], ["0", "Full range"]], () => zoom ? "1" : "0", v => zoom = v === "1", redraw));
+    },
+    legend: () => groupLegend(["ae", "diff", "hyper", "base"], true),
+    render: w => {
+      const rows = [];
+      for (const f of famOrder) {
+        const rs = runs.filter(r => r.family === f).sort((a, b) => (b[metric] ?? -1) - (a[metric] ?? -1));
+        if (!rs.length) continue;
+        rows.push({ sep: true, label: f.replace(/^\w+\s\s/, m => m) });
+        for (const r of rs) rows.push({ label: r.name, pts: [{ v: metric === "sample_time" ? Math.log10(r[metric]) : r[metric], lo: metric === "test_mean" ? r.test_min : null, hi: metric === "test_mean" ? r.test_max : null, col: GROUP[r.group].col, hollow: r.ft, tip: runTip(r) }] });
+      }
+      const isAcc = metric === "test_mean" || metric === "best_by_val";
+      return dotPlot({ rows, rowH: 20, domain: isAcc && zoom ? [0.84, 0.9] : metric === "ens_gain" && zoom ? [-0.002, 0.06] : null,
+        ref: isAcc ? [{ v: BAR, label: "bar 0.8903" }] : metric === "sample_time" ? [{ v: Math.log10(0.64), label: "batched training 0.64 s" }, { v: Math.log10(12.69), label: "single training 12.7 s" }] : metric === "spread" ? [] : [{ v: 0, label: "" }],
+        xlabel: M[metric][0] + (metric === "sample_time" ? " (log10 s)" : ""), valFmt: metric === "sample_time" ? v => sec(Math.pow(10, v)) : f3,
+        tick: metric === "sample_time" ? v => sec(Math.pow(10, v)) : metric === "ens_gain" ? v => (v * 100).toFixed(1) : tickFmt }, w);
+    },
+    table: () => ({ cols: runCols, rows: runs, onclick: openRun }),
+    note: "Table view: click a row for the run's configuration and log.",
+  }));
+  // accuracy vs cost: the fairness correction
+  const ser = (re, name, col, hollow, dash) => ({ name, col, hollow, dash, endLabels: true,
+    pts: runs.filter(r => re.test(r.name)).map(r => ({ x: r.sample_time, y: r.test_mean, tip: runTip(r) })) });
+  main.append(card({
+    title: "Accuracy vs cost per network",
+    sub: "Generate-then-fine-tune (1k–6k steps) and batched training from scratch. Cost includes sampling.",
+    legend: () => [legendItem("DiT samples + fine-tune", GROUP.diff.col, true, "line"), legendItem("Guided DiT samples + fine-tune", GROUP.diff.col, true, "line", "5 3"),
+      legendItem("Random start + fine-tune", GROUP.base.col, true, "line", "2 3"), legendItem("Trained from scratch, batched", GROUP.base.col, false, "line"), legendItem("Hypernetworks", GROUP.hyper.col), legendItem("DiT samples (no fine-tune)", GROUP.diff.col), legendItem("Autoencoder samples", GROUP.ae.col)],
+    render: w => lineChart({ xlog: true, height: 360, ydomain: [0.83, 0.895], xlabel: "seconds per network (log)", ylabel: "test accuracy", endLabels: true,
+      refs: [{ v: BAR, label: "bar 0.8903" }, { axis: "x", v: 0.64, label: "batched 0.64 s" }],
+      series: [ser(/^x_ft_dit_\d+_ind$/, "DiT + fine-tune", GROUP.diff.col, true), ser(/^x_ft_(guided|s01)_\d+_ind$/, "Guided DiT + fine-tune", GROUP.diff.col, true, "5 3"),
+        ser(/^x_ft_random_\d+(_ind)?$/, "Random + fine-tune", GROUP.base.col, true, "2 3"), ser(/^x_batched_scratch/, "Scratch, batched", GROUP.base.col, false),
+        ...["hyper", "diff", "ae"].map(g => ({ name: GROUP[g].label, col: GROUP[g].col, noLine: true, endLabel: false, pts: runs.filter(r => !r.ft && r.group === g && r.test_mean > 0.83).map(r => ({ x: r.sample_time, y: r.test_mean, tip: runTip(r) })) }))].map(sr => { sr.label = sr.name; return sr; }) }, w),
+    table: () => ({ cols: runCols, rows: runs.filter(r => r.ft || r.group === "base"), onclick: openRun }),
+  }));
+  main.append(card({
+    title: "Accuracy vs diversity",
+    sub: "Ensemble gain of 10 samples (higher = samples disagree more) against mean accuracy.",
+    legend: () => groupLegend(["ae", "diff", "hyper", "base"], true),
+    render: w => lineChart({ height: 360, ydomain: [0.83, 0.895], xlabel: "10-sample ensemble gain (points)", ylabel: "test accuracy (mean)", xtick: v => (v * 100).toFixed(1),
+      refs: [{ v: BAR, label: "bar" }],
+      series: ["ae", "diff", "hyper", "base"].map(g => ({ name: GROUP[g].label, col: GROUP[g].col, noLine: true, pts: runs.filter(r => r.group === g && r.test_mean > 0.83).map(r => ({ x: r.ens_gain, y: r.test_mean, hollow: r.ft, tip: runTip(r) })) })) }, w),
+    note: "Runs below 0.83 (p-diff, unselected SANE) are not shown here.",
+  }));
+  const z = D.zoo1;
+  if (z && z.test_acc) main.append(card({ title: "The 10 original networks (the bar)", sub: `Trained one at a time: ${z.train_time_mean.toFixed(1)} s each. Random initialisation scores ${f3(z.random_init_test_mean)}.`,
+    render: w => dotPlot({ rows: z.test_acc.map((v, i) => ({ label: "seed " + i, pts: [{ v, col: GROUP.base.col, tip: tipRows("original, seed " + i, [["test accuracy", f4(v)]]) }] })), ref: [{ v: z.test_mean, label: "mean " + f4(z.test_mean) }], rowH: 18 }, Math.min(w, 700)),
+    table: () => ({ cols: [{ k: "s", t: "seed" }, { k: "v", t: "test accuracy", num: 1, fmt: f4 }], rows: z.test_acc.map((v, i) => ({ s: i, v })) }) }));
+  main.append(allRunsCard("G1", []) || "");
+  main.append(logsCard("G1") || "");
+};
+
+// ---- shared: methods x settings benchmark (G2 / G4) ------------------------------------------------
+function benchmark(main, o) {
+  // o: {runs, colKey, cols:[[key,label]], methods:[[name,label]], barOf(col)}
+  const find = (m, c) => o.runs.find(r => r.name === m && r[o.colKey] === c);
+  let cur = o.cols[0][0];
+  main.append(card({
+    title: o.title1,
+    sub: "Difference of each method's mean test accuracy to that setting's bar, in points. Blue = above the bar, red = below; colour saturates at ±" + o.sat + " points.",
+    render: w => heatmap({
+      rows: o.methods.map(m => m[1]), cols: o.cols.map(c => c[1].replace(" · ", "\n").replace("EMNIST ", "EMNIST\n")), colH: 44,
+      cell: (i, j) => {
+        const r = find(o.methods[i][0], o.cols[j][0]); if (!r || !isNum(r.test_mean)) return null;
+        const bar = o.barOf(o.cols[j][0]); const d = (r.test_mean - bar) * 100;
+        return { bg: divColor(Math.max(-1, Math.min(1, d / o.sat))), text: (d >= 0 ? "+" : "") + d.toFixed(2), tip: runTip(Object.assign({}, r, { bar })) };
+      },
+    }, w),
+    table: () => ({ cols: [{ k: "m", t: "method" }, ...o.cols.map(c => ({ k: c[0], t: c[1], num: 1, fmt: v => isNum(v) ? (v >= 0 ? "+" : "") + v.toFixed(2) : "–" }))],
+      rows: o.methods.map(([m, l]) => Object.assign({ m: l }, Object.fromEntries(o.cols.map(([c]) => { const r = find(m, c); return [c, r ? (r.test_mean - o.barOf(c)) * 100 : null]; })))) }),
+  }));
+  main.append(card({
+    title: o.title2,
+    sub: "Mean test accuracy; the line spans the worst to the best generated or trained network.",
+    controls: (c, redraw) => c.append(...segControl("", o.cols, () => cur, v => cur = v, redraw)),
+    legend: () => groupLegend(["hyper", "diff", "base"], true),
+    render: w => dotPlot({
+      rows: o.methods.map(([m, l]) => { const r = find(m, cur); return { label: l, pts: r ? [{ v: r.test_mean, lo: r.test_min, hi: r.test_max, col: GROUP[r.group].col, hollow: r.ft, tip: runTip(r) }] : [] }; }),
+      ref: [{ v: o.barOf(cur), label: "bar " + f4(o.barOf(cur)) }], xlabel: "test accuracy" }, w),
+    table: () => ({ cols: runCols, rows: o.runs.filter(r => r[o.colKey] === cur), onclick: openRun }),
+  }));
+}
+
+// ---- G2 -------------------------------------------------------------------------------------------
+PAGES.G2 = main => {
+  const st = D.studies.find(x => x.id === "G2"); main.append(studyHead(st));
+  const runs = runsOf("G2");
+  const bar = ds => (runs.find(r => r.name === "zoo" && r.dataset === ds) || {}).test_mean ?? (runs.find(r => r.dataset === ds) || {}).bar;
+  const methods = [["hyper_12k", "Hypernetwork, 12k steps"], ["hyper_12k_s1", "Hypernetwork, 12k, seed 1"], ["hyper_12k_s2", "Hypernetwork, 12k, seed 2"], ["hyper_d6", "Hypernetwork, 6k steps"],
+    ["scratch_kd_full", "Distillation control, full"], ["scratch_kd_3000", "Distillation control, 3k"], ["scratch_full", "Trained from scratch, full"], ["scratch_3000", "Scratch, 3k steps"], ["scratch_1000", "Scratch, 1k steps"],
+    ["random_ft_3000", "Random start + 3k"], ["random_ft_1000", "Random start + 1k"], ["dit", "DiT"], ["dit_g01", "DiT + guidance"], ["dit_ft1000", "DiT + 1k fine-tune"],
+    ["dit_g01_ft1000", "DiT + guidance + 1k"], ["dit_g01_ft3000", "DiT + guidance + 3k"]];
+  benchmark(main, { runs, colKey: "dataset", cols: Object.entries(DS), methods, barOf: bar, sat: 2, title1: "Every method on every dataset", title2: "One dataset in detail" });
+  const S = D.stats && D.stats.G2;
+  if (S) main.append(card({
+    title: "Seed repeats of the 12k hypernetwork",
+    sub: "Three generator seeds per dataset; the band is the seeds' range.",
+    render: w => dotPlot({ rows: Object.keys(DS).map(k => { const sd = S[k].seeds || {}, o = S[k].originals || {}; const vals = ["hyper_12k", "hyper_12k_s1", "hyper_12k_s2"].map(m => (S[k][m] || {}).mean).filter(isNum);
+      return { label: DS[k], pts: vals.map((v, i) => ({ v: (v - o.mean) * 100, col: GROUP.hyper.col, tip: tipRows(`${DS[k]}, seed ${i}`, [["accuracy", f4(v)], ["originals", f4(o.mean)], ["seed s.d.", isNum(sd.sd) ? (sd.sd * 100).toFixed(3) + " pts" : null]]) })) }; }),
+      ref: [{ v: 0, label: "originals" }], xlabel: "difference to the originals (points)", valFmt: v => v.toFixed(2) }, w),
+    table: () => ({ cols: [{ k: "d", t: "dataset" }, { k: "mean", t: "mean of seeds", num: 1, fmt: f4 }, { k: "sd", t: "s.d.", num: 1, fmt: v => isNum(v) ? v.toFixed(5) : "–" }, { k: "min", t: "min", num: 1, fmt: f4 }, { k: "all_above", t: "all above bar" }],
+      rows: Object.keys(DS).map(k => Object.assign({ d: DS[k] }, S[k].seeds || {})) }),
+  }));
+  main.append(allRunsCard("G2", [{ k: "dataset", t: "dataset", fmt: v => DS[v] || v || "–" }]) || "");
+  main.append(logsCard("G2") || "");
+};
+
+// ---- G3 -------------------------------------------------------------------------------------------
+const COND = [["wm10", "10 nets\nweight matching"], ["wm50", "50 nets\nweight matching"], ["wm200", "200 nets\nweight matching"], ["wm200f", "200, final\nweights only"], ["raw200", "200, no\nsymmetry handling"],
+  ["sort200", "200\nsorted units"], ["am200", "200, activation\nmatching"], ["wmscale200", "200, scale canon.\n+ matching"]];
+const G3FAM = [["hypernetwork", "Hypernetwork", "hyper", false, null], ["latent-hypernetwork", "Latent hypernetwork", "hyper", false, "5 3"], ["dit", "DiT", "diff", false, null], ["dit+guidance", "DiT + guidance", "diff", false, "5 3"],
+  ["dit+guidance+ft", "DiT + guidance + 1k ft", "diff", true, "2 3"], ["dit-output-loss", "Output-loss DiT", "diff", false, "8 3 2 3"], ["sane", "SANE", "ae", false, null], ["pdiff", "p-diff", "ae", false, "5 3"]];
+PAGES.G3 = main => {
+  const st = D.studies.find(x => x.id === "G3"); main.append(studyHead(st));
+  const runs = runsOf("G3");
+  const okVar = (fam, v) => v === "base" || fam === "dit-output-loss";   // the output-loss DiT has no plain run, only its two loss variants
+  const best = (fam, c) => runs.filter(r => r.family === fam && r.condition === c && okVar(fam, r.variant)).sort((a, b) => b.test_mean - a.test_mean)[0];
+  main.append(card({
+    title: "Generator × zoo condition",
+    sub: "Mean test accuracy, best plain run per cell (output-loss DiT: best of its two loss settings). Hover for every run. Bar 0.8903.",
+    render: w => heatmap({
+      rows: G3FAM.map(f => f[1]), cols: COND.map(c => c[1]), colH: 44,
+      cell: (i, j) => {
+        const fam = G3FAM[i][0], c = COND[j][0]; const all = runs.filter(r => r.family === fam && r.condition === c && okVar(fam, r.variant));
+        const r = all.sort((a, b) => b.test_mean - a.test_mean)[0]; if (!r) return null;
+        return { bg: seqColor((r.test_mean - 0.1) / 0.8), text: r.test_mean.toFixed(3), bold: r.test_mean >= BAR,
+          tip: runTip(r) + (all.length > 1 ? `<div class="tk" style="margin-top:4px">${all.length} runs: ${all.map(x => esc(x.name) + " " + f3(x.test_mean)).join(", ")}</div>` : "") };
+      },
+    }, w),
+    table: () => ({ cols: [{ k: "f", t: "generator" }, ...COND.map(c => ({ k: c[0], t: c[0], num: 1, fmt: f4 }))], rows: G3FAM.map(f => Object.assign({ f: f[1] }, Object.fromEntries(COND.map(([c]) => [c, (best(f[0], c) || {}).test_mean])))) }),
+    note: "Bold = at or above the bar. Colour runs from 0.10 (chance) to 0.90.",
+  }));
+  main.append(card({
+    title: "Accuracy vs zoo size",
+    sub: "Weight-matched zoos of 10, 50 and 200 networks; best plain run per generator.",
+    legend: () => G3FAM.filter(f => ["hypernetwork", "dit", "dit+guidance", "dit+guidance+ft", "sane"].includes(f[0])).map(f => legendItem(f[1], GROUP[f[2]].col, f[3], "line", f[4])),
+    render: w => lineChart({ xlog: true, xdomain: [7, 290], height: 360, xlabel: "networks in the training zoo (log)", ylabel: "test accuracy", endLabels: true, refs: [{ v: BAR, label: "bar" }],
+      series: G3FAM.filter(f => ["hypernetwork", "dit", "dit+guidance", "dit+guidance+ft", "sane"].includes(f[0])).map(f => ({ name: f[1], col: GROUP[f[2]].col, hollow: f[3], dash: f[4],
+        pts: [["wm10", 10], ["wm50", 50], ["wm200", 200]].map(([c, n]) => { const r = best(f[0], c); return r ? { x: n, y: r.test_mean, tip: runTip(r) } : null; }).filter(Boolean) })) }, w),
+  }));
+  const C = D.conditions || {}; let cond = "wm200";
+  main.append(card({
+    title: "Interpolation between zoo networks",
+    sub: "Test accuracy along straight lines between random pairs of networks, after the zoo's symmetry handling.",
+    controls: (c, redraw) => c.append(...selectControl("Zoo", COND.filter(c => C[c[0]]).map(c => [c[0], c[1].replace("\n", " ")]), () => cond, v => cond = v, redraw)),
+    legend: () => [legendItem("one pair", "var(--c-hyper)", false, "line"), legendItem("mean over pairs", "var(--text)", false, "line")],
+    render: w => { const I = (C[cond] || {}).interp || []; const a = I.length ? I[0].map((_, k) => k / (I[0].length - 1)) : [];
+      const mean = a.map((x, k) => ({ x, y: I.reduce((s, row) => s + row[k], 0) / I.length }));
+      return lineChart({ height: 320, xdomain: [0, 1], ydomain: [0, 1], xlabel: "position between network A (0) and network B (1)", ylabel: "test accuracy", refs: [{ v: BAR, label: "bar" }],
+        series: [...I.map((row, i) => ({ name: "pair " + i, col: "var(--c-hyper)", width: 1.2, opacity: 0.35, noMarkers: true, pts: row.map((y, k) => ({ x: a[k], y })) })),
+          { name: "mean", col: "var(--text)", pts: mean.map(p => ({ x: p.x, y: p.y, tip: tipRows("mean over " + I.length + " pairs", [["position", p.x.toFixed(1)], ["accuracy", f3(p.y)]]) })) }] }, Math.min(w, 760)); },
+    table: () => ({ cols: [{ k: "c", t: "zoo" }, { k: "n_models", t: "networks", num: 1 }, { k: "symmetry", t: "symmetry handling" }, { k: "training_vectors", t: "training vectors", num: 1 }, { k: "mean_pair_dist", t: "mean pair distance", num: 1, fmt: f3 }, { k: "mid", t: "mean accuracy at midpoint", num: 1, fmt: f3 }],
+      rows: Object.entries(C).map(([c, v]) => { const I = v.interp || []; const k = I.length ? Math.floor(I[0].length / 2) : 0; return Object.assign({ c, mid: I.length ? I.reduce((s, r) => s + r[k], 0) / I.length : null }, v); }) }),
+  }));
+  const tuned = runs.filter(r => r.variant !== "base");
+  main.append(card({
+    title: "Tuning and ablations",
+    sub: "Every run that changed a setting from the plain recipe.",
+    legend: () => groupLegend(["hyper", "diff", "ae"], true),
+    render: w => { const rows = []; for (const f of G3FAM) { const rs = tuned.filter(r => r.family === f[0]); if (!rs.length) continue; rows.push({ sep: true, label: f[1] });
+      rs.sort((a, b) => b.test_mean - a.test_mean).forEach(r => rows.push({ label: `${r.variant} · ${r.condition}`, pts: [{ v: r.test_mean, lo: r.test_min, hi: r.test_max, col: GROUP[r.group].col, hollow: r.ft, tip: runTip(r) }] })); }
+      for (const r of tuned.filter(r => !G3FAM.some(f => f[0] === r.family))) rows.push({ label: `${r.family} · ${r.variant} · ${r.condition}`, pts: [{ v: r.test_mean, col: GROUP[r.group].col, hollow: r.ft, tip: runTip(r) }] });
+      return dotPlot({ rows, rowH: 20, ref: [{ v: BAR, label: "bar" }], xlabel: "test accuracy" }, w); },
+    table: () => ({ cols: [{ k: "condition", t: "zoo" }, { k: "variant", t: "variant" }, ...runCols], rows: tuned, onclick: openRun }),
+  }));
+  main.append(allRunsCard("G3", [{ k: "condition", t: "zoo" }, { k: "variant", t: "variant" }]));
+  main.append(logsCard("G3") || "");
+};
+
+// ---- G4 -------------------------------------------------------------------------------------------
+PAGES.G4 = main => {
+  const st = D.studies.find(x => x.id === "G4"); main.append(studyHead(st));
+  const runs = runsOf("G4");
+  const bar = a => (runs.find(r => r.name === "zoo" && r.arch === a) || {}).test_mean;
+  const methods = [["hyper_12k", "Hypernetwork, 12k"], ["hyper_12k_ft1000", "Hypernetwork + 1k fine-tune"], ["kd_full", "Distillation control"], ["scratch_full", "Trained from scratch, full"], ["scratch_1k", "Scratch, 1k steps"],
+    ["random_ft1000", "Random start + 1k"], ["ditout", "Output-loss DiT"], ["ditout_ft1000", "Output-loss DiT + 1k"]];
+  benchmark(main, { runs, colKey: "arch", cols: Object.entries(ARCH), methods, barOf: bar, sat: 4, title1: "Every method on every architecture", title2: "One architecture in detail" });
+  main.append(card({ title: "The three zoos", sub: "Midpoint accuracy and distance between networks (raw / aligned), and the 10-network ensemble.",
+    render: () => tableEl({ cols: [{ k: "a", t: "architecture" }, { k: "test_mean", t: "bar", num: 1, fmt: f4 }, { k: "mid_raw", t: "midpoint (raw)", num: 1, fmt: f3 }, { k: "mid_aligned", t: "midpoint (aligned)", num: 1, fmt: f3 },
+      { k: "pdist_raw", t: "distance (raw)", num: 1, fmt: f3 }, { k: "pdist_aligned", t: "distance (aligned)", num: 1, fmt: f3 }, { k: "ensemble10", t: "10-network ensemble", num: 1, fmt: f4 }, { k: "steps", t: "training steps", num: 1 }],
+      rows: Object.keys(ARCH).map(a => { const z = runs.find(r => r.name === "zoo" && r.arch === a) || {}; return Object.assign({ a: ARCH[a], test_mean: z.test_mean }, z.extra || {}); }) }) }));
+  main.append(allRunsCard("G4", [{ k: "arch", t: "architecture", fmt: v => ARCH[v] || v || "–" }]) || "");
+  main.append(logsCard("G4") || "");
+};
+
+// ---- G5 -------------------------------------------------------------------------------------------
+PAGES.G5 = main => {
+  const st = D.studies.find(x => x.id === "G5"); main.append(studyHead(st));
+  const runs = runsOf("G5");
+  const LBL = { uniq_base: "Plain hypernetwork", uniq_canon: "+ canonical repulsion", uniq_assign: "+ pull to own mix of originals", uniq_fn: "+ seed-dependent off-data labels", uniq_canon_fn: "+ repulsion + off-data labels" };
+  const panel = (title, key, fmt, ref, refLabel, dom) => card({
+    title, render: w => dotPlot({ rows: runs.map(r => ({ label: LBL[r.name] || r.name, pts: [{ v: key(r), col: GROUP.hyper.col, tip: runTip(r) + tipRows("", [["canonical distance between samples", f3(r.uniq.canon_dist_mean)], ["originals' canonical distance", f3(r.uniq.originals_canon_dist)], ["nearest zoo network", f3(r.uniq.nearest_zoo_mean)]]) }] })),
+      ref: ref != null ? [{ v: ref, label: refLabel }] : [], domain: dom, valFmt: fmt, tick: fmt }, w),
+    table: () => ({ cols: [{ k: "n", t: "run" }, { k: "v", t: title, num: 1, fmt }], rows: runs.map(r => ({ n: LBL[r.name] || r.name, v: key(r) })) }),
+  });
+  const orig = (runs[0] && runs[0].uniq.originals_canon_dist) || null;
+  main.append(panel("Distinct weights: mean canonical distance between samples", r => r.uniq.canon_dist_mean, v => v.toFixed(1), orig, "between the originals"));
+  main.append(panel("Distinct functions: 10-sample ensemble gain (points)", r => r.ens_gain * 100, v => v.toFixed(2), 0.55, "the originals: +0.55"));
+  main.append(panel("Accuracy (mean of 100)", r => r.test_mean, f4, BAR, "bar"));
+  main.append(allRunsCard("G5", []) || "");
+  main.append(logsCard("G5") || "");
+};
+
+// ---- X1 -------------------------------------------------------------------------------------------
+PAGES.X1 = main => {
+  const st = D.studies.find(x => x.id === "X1"); main.append(studyHead(st));
+  const v1 = D.merge.v1, v2 = D.merge.v2;
+  const zoo = v1.find(r => r.kind === "zoo") || {};
+  const kindCol = r => r.kind && r.kind.startsWith("generator") ? GROUP.hyper.col : GROUP.base.col;
+  const mtip = r => tipRows(r.name, [["kind", r.kind], ["pairing", r.combo], ["held out", r.held_out == null ? null : r.held_out ? "yes" : "no"], ["union accuracy (20-way)", f4(r.union_acc)], ["min – max", isNum(r.union_min) ? f4(r.union_min) + " – " + f4(r.union_max) : null],
+    ["agreement with own parent A", f3(r.agree_own_A)], ["… with an unrelated A", f3(r.agree_other_A)], ["time per network", isNum(r.time_per_model) ? sec(r.time_per_model) : null]]);
+  const v1rows = v1.filter(r => r.kind !== "zoo");
+  main.append(card({
+    title: "v1: merging unseen MNIST + Fashion-MNIST parents",
+    sub: "20-way test accuracy on 64 pairs of unseen parents. Hollow = followed by fine-tuning.",
+    legend: () => [legendItem("Merge generators", GROUP.hyper.col), legendItem("Baselines (naive merge, joint training)", GROUP.base.col), legendItem("+ fine-tune", "var(--text2)", true)],
+    render: w => dotPlot({ rows: v1rows.map(r => ({ label: r.name, pts: [{ v: r.union_acc, lo: r.union_min, hi: r.union_max, col: kindCol(r), hollow: /ft/.test(r.kind) || (/_ft_/.test(r.name) && r.kind !== "baseline"), tip: mtip(r) }] })),
+      rowH: 20, ref: [{ v: zoo.C_union_test, label: "jointly trained " + f3(zoo.C_union_test) }], xlabel: "20-way test accuracy" }, w),
+    table: () => ({ cols: [{ k: "name", t: "run" }, { k: "kind", t: "kind" }, { k: "union_acc", t: "union acc.", num: 1, fmt: f4 }, { k: "mnist_acc", t: "MNIST part", num: 1, fmt: f4 }, { k: "fmnist_acc", t: "Fashion part", num: 1, fmt: f4 },
+      { k: "agree_own_A", t: "agree own A", num: 1, fmt: f3 }, { k: "agree_other_A", t: "agree other A", num: 1, fmt: f3 }, { k: "time_per_model", t: "s / network", num: 1, fmt: v => isNum(v) ? v.toPrecision(3) : "–" }], rows: v1rows }),
+  }));
+  const gens = [...new Set(v2.filter(r => r.kind === "generator").map(r => r.name))];
+  const combos = [["mn+fm", "MNIST + Fashion"], ["mn+km", "MNIST + KMNIST"], ["fm+km", "Fashion + KMNIST"]];
+  main.append(card({
+    title: "v2: three pairings, one held out",
+    sub: "Each generator is trained on two pairings and tested on all three.",
+    legend: () => [legendItem("pairings seen in training", GROUP.hyper.col), legendItem("held-out pairing", "var(--s4)", false, "diamond"), legendItem("naive merge + 100 steps", GROUP.base.col)],
+    render: w => { const rows = [];
+      for (const g of gens) { rows.push({ sep: true, label: g }); for (const [c, cl] of combos) { const r = v2.find(x => x.name === g && x.combo === c), b = v2.find(x => x.name === "naive_ft_100" && x.combo === c);
+        rows.push({ label: cl, pts: [b ? { v: b.union_acc, col: GROUP.base.col, shape: "square", tip: mtip(b) } : null, r ? { v: r.union_acc, lo: r.union_min, hi: r.union_max, col: r.held_out ? "var(--s4)" : GROUP.hyper.col, shape: r.held_out ? "diamond" : "circle", tip: mtip(r) } : null].filter(Boolean) }); } }
+      return dotPlot({ rows, rowH: 20, domain: [0, 1], xlabel: "20-way test accuracy" }, w); },
+    table: () => ({ cols: [{ k: "name", t: "run" }, { k: "kind", t: "kind" }, { k: "combo", t: "pairing" }, { k: "held_out", t: "held out", fmt: v => v == null ? "–" : v ? "yes" : "no" }, { k: "union_acc", t: "union acc.", num: 1, fmt: f4 },
+      { k: "faithful_A", t: "faithful to A", num: 1, fmt: f3 }, { k: "pair_agree", t: "pair agreement", num: 1, fmt: f3 }], rows: v2 }),
+  }));
+  const withLog = v2.filter(r => r.kind === "generator" && Array.isArray(r.log)); let gsel = gens[0];
+  if (withLog.length) main.append(card({
+    title: "v2: validation accuracy during training",
+    sub: "Per pairing; held-out pairing dashed.",
+    controls: (c, redraw) => c.append(...selectControl("Generator", gens.map(g => [g, g]), () => gsel, v => gsel = v, redraw)),
+    legend: () => [legendItem("seen pairing", GROUP.hyper.col, false, "line"), legendItem("held-out pairing", "var(--s4)", false, "line", "5 3")],
+    render: w => { const r = withLog.find(x => x.name === gsel) || withLog[0]; const by = {};
+      for (const p of r.log) (by[p.combo] = by[p.combo] || []).push(p);
+      return lineChart({ height: 300, ydomain: [0, 1], xlabel: "training step", ylabel: "validation accuracy", endLabels: true,
+        series: Object.entries(by).map(([c, ps]) => ({ name: c, label: (combos.find(x => x[0] === c) || [, c])[1], col: ps[0].held_out ? "var(--s4)" : GROUP.hyper.col, dash: ps[0].held_out ? "5 3" : null,
+          pts: ps.map(p => ({ x: p.step, y: p.val_mean, tip: tipRows(c, [["step", p.step], ["validation accuracy", f3(p.val_mean)]]) })) })) }, w); },
+  }));
+  main.append(logsCard("X1") || "");
+};
+
+// ---- X2 -------------------------------------------------------------------------------------------
+PAGES.X2 = main => {
+  const st = D.studies.find(x => x.id === "X2"); main.append(studyHead(st));
+  const runs = runsOf("X2"), g2 = runsOf("G2");
+  const src = ["mnist", "fmnist", "kmnist"], tgt = Object.keys(DS); let gen = "hyper_d6";
+  const ref = t => (g2.find(r => r.name === "random_ft_1000" && r.dataset === t) || {}).test_mean;
+  main.append(card({
+    title: "Transfer: generated start vs random start",
+    sub: "Accuracy after 1,000 fine-tune steps from a source-dataset network, minus the same from a random start (points).",
+    controls: (c, redraw) => c.append(...segControl("Start from", [["hyper_d6", "Hypernetwork sample"], ["dit", "DiT sample"]], () => gen, v => gen = v, redraw)),
+    render: w => heatmap({ rows: src.map(x => "from " + DS[x]), cols: tgt.map(t => DS[t].replace("EMNIST ", "EMNIST\n")), colH: 44,
+      cell: (i, j) => { const r = runs.find(x => x.name === `xfer_${src[i]}_${gen}_ft1000` && x.dataset === tgt[j]); if (!r) return null; const b = ref(tgt[j]); const d = (r.test_mean - b) * 100;
+        return { bg: divColor(Math.max(-1, Math.min(1, d / 3))), text: (d >= 0 ? "+" : "") + d.toFixed(2), tip: tipRows(`${DS[src[i]]} → ${DS[tgt[j]]}`, [["after 1k steps", f4(r.test_mean)], ["random start + 1k", f4(b)], ["difference", pts(r.test_mean - b) + " pts"]]) }; } }, Math.min(w, 820)),
+    table: () => ({ cols: [{ k: "name", t: "run" }, { k: "dataset", t: "target" }, { k: "test_mean", t: "accuracy", num: 1, fmt: f4 }, { k: "ref", t: "random + 1k", num: 1, fmt: f4 }],
+      rows: runs.filter(r => r.family === "transfer").map(r => Object.assign({ ref: ref(r.dataset) }, r)) }),
+    note: "Colour saturates at ±3 points.",
+  }));
+  const cond = runs.filter(r => r.name === "hyper_cond");
+  main.append(card({
+    title: "Conditional vs separate hypernetworks",
+    sub: "One hypernetwork for three datasets vs one per dataset (6k steps each).",
+    legend: () => [legendItem("Conditional (one model)", GROUP.hyper.col), legendItem("Separate models", GROUP.hyper.col, true)],
+    render: w => dotPlot({ rows: cond.map(r => { const sep = g2.find(x => x.name === "hyper_d6" && x.dataset === r.dataset) || {}; const b = r.bar;
+      return { label: DS[r.dataset], pts: [{ v: (sep.test_mean - b) * 100, col: GROUP.hyper.col, hollow: true, tip: runTip(sep) }, { v: (r.test_mean - b) * 100, col: GROUP.hyper.col, tip: runTip(r) }] }; }),
+      ref: [{ v: 0, label: "bar" }], xlabel: "difference to the bar (points)", valFmt: v => v.toFixed(2) }, Math.min(w, 760)),
+    table: () => ({ cols: runCols, rows: cond, onclick: openRun }),
+  }));
+  main.append(allRunsCard("X2", [{ k: "dataset", t: "dataset", fmt: v => DS[v] || v || "–" }]) || "");
+  main.append(logsCard("X2") || "");
+};
+
+// ---- X3 -------------------------------------------------------------------------------------------
+PAGES.X3 = main => {
+  const st = D.studies.find(x => x.id === "X3"); main.append(studyHead(st));
+  const F = (D.subsets.fair || {}).table || {}, S = D.subsets.summary || {};
+  const colOf = f => /generator/.test(f) ? GROUP.hyper.col : GROUP.base.col;
+  let fm = "novel";
+  const FM = [["novel", "Tasks with novel classes"], ["novel rec", "Recall on the novel classes"], ["base", "Base-class tasks"], ["all", "All tasks"]];
+  main.append(card({
+    title: "Fair test: 25 novel classes",
+    sub: "Mean accuracy over test tasks; novel classes known only through 32 support images. Hollow = + 100 fine-tune steps.",
+    controls: (c, redraw) => c.append(...segControl("", FM, () => fm, v => fm = v, redraw)),
+    legend: () => [legendItem("Class-subset generators", GROUP.hyper.col), legendItem("Baselines (trained on the support images)", GROUP.base.col), legendItem("+ 100 fine-tune steps", "var(--text2)", true)],
+    render: w => dotPlot({ rows: Object.entries(F).filter(([, v]) => isNum(v[fm])).sort((a, b) => b[1][fm] - a[1][fm]).map(([k, v]) => ({ label: k.replace(/^fair_/, ""),
+      pts: [{ v: v[fm], col: colOf(v.family), hollow: /ft/.test(v.family), tip: tipRows(k, [["family", v.family], ["all tasks", f4(v.all)], ["base tasks", f4(v.base)], ["novel tasks", f4(v.novel)], ["novel recall", f4(v["novel rec"])]]) + `<div class="tk" style="margin-top:4px">${esc(v.note || "")}</div>` }] })),
+      rowH: 20, xlabel: FM.find(x => x[0] === fm)[1].toLowerCase() }, w),
+    table: () => ({ cols: [{ k: "k", t: "method" }, { k: "family", t: "family" }, { k: "all", t: "all", num: 1, fmt: f4 }, { k: "base", t: "base", num: 1, fmt: f4 }, { k: "novel", t: "novel", num: 1, fmt: f4 }, { k: "novel rec", t: "novel recall", num: 1, fmt: f4 }, { k: "note", t: "what it is" }],
+      rows: Object.entries(F).map(([k, v]) => Object.assign({ k }, v)) }),
+  }));
+  const SM = [["all", "All tasks"], ["within/seen", "Within a dataset, seen classes"], ["within/heldout", "Within, held-out classes"], ["cross/seen", "Across datasets, seen"], ["cross/heldout", "Across, held-out"], ["full/heldout", "A full dataset, held out"], ["big/heldout", "Large tasks, held out"]];
+  let sm = "full/heldout";
+  main.append(card({
+    title: "Rounds 1 and 2: 103 classes",
+    sub: "Round 2 generators (base / headonly) start from a 103-way body that saw the 'held-out' classes.",
+    controls: (c, redraw) => c.append(...selectControl("Task split", SM, () => sm, v => sm = v, redraw)),
+    legend: () => [legendItem("Generators", GROUP.hyper.col), legendItem("Baselines", GROUP.base.col), legendItem("+ 100 fine-tune steps", "var(--text2)", true)],
+    render: w => dotPlot({ rows: Object.entries(S).filter(([, v]) => isNum(v[sm])).sort((a, b) => b[1][sm] - a[1][sm]).map(([k, v]) => ({ label: k,
+      pts: [{ v: v[sm], col: colOf(v.family), hollow: /ft/.test(v.family), tip: tipRows(k, SM.map(([q, l]) => [l, f4(v[q])])) + `<div class="tk" style="margin-top:4px">${esc(v.note || "")}</div>` }] })),
+      rowH: 18, xlabel: "accuracy" }, w),
+    table: () => ({ cols: [{ k: "k", t: "method" }, { k: "family", t: "family" }, ...SM.map(([q, l]) => ({ k: q, t: q, num: 1, fmt: f4 }))], rows: Object.entries(S).map(([k, v]) => Object.assign({ k }, v)) }),
+  }));
+  // every method on every test task
+  const TR = D.subsets.task_results || [], TK = D.subsets.tasks || {}, FG = (D.subsets.fair || {}).group || {};
+  if (TR.length) {
+    let tm = (TR.find(r => r.method === "fair_tf") || TR[0]).method;
+    const catOf = (r, tid) => r.fair ? (FG[tid] ? FG[tid] + " classes" : "other") : TK[tid] ? `${TK[tid].kind} · ${TK[tid].split}` : "other";
+    const taskRows = r => Object.entries(r.acc).map(([tid, v]) => Object.assign({ tid, acc: v, cat: catOf(r, tid) }, r.fair ? {} : TK[tid] || {}));
+    main.append(card({
+      title: "Accuracy on every test task",
+      sub: "One point per task for the chosen method (72 methods). Rounds 1–2 use 198 tasks; the fair test uses its own base / novel tasks.",
+      controls: (c, redraw) => c.append(...selectControl("Method", TR.map(r => [r.method, `${r.method}  (${r.family})`]), () => tm, v => tm = v, redraw)),
+      render: w => { const r = TR.find(x => x.method === tm); const rs = taskRows(r); const cats = [...new Set(rs.map(x => x.cat))].sort();
+        return dotPlot({ rows: cats.map(cat => ({ label: `${cat} (${rs.filter(x => x.cat === cat).length})`, pts: rs.filter(x => x.cat === cat).map((x, i) => ({ v: x.acc, r: 3, dy: ((i * 7) % 11 - 5) * 1.3, col: colOf(r.family),
+          tip: tipRows(`${r.method}: task ${x.tid}`, [["accuracy", f4(x.acc)], ["group", x.cat], ["classes", x.size], ["dataset", DS[x.ds] || x.ds]]) })) })),
+          rowH: 34, xlabel: "task accuracy" }, w); },
+      table: () => ({ cols: [{ k: "tid", t: "task" }, { k: "cat", t: "group" }, { k: "size", t: "classes", num: 1 }, { k: "ds", t: "dataset" }, { k: "acc", t: "accuracy", num: 1, fmt: f4 }],
+        rows: taskRows(TR.find(x => x.method === tm)) }),
+      note: (TR.find(x => x.method === tm) || {}).note || "",
+    }));
+    const allTids = [...new Set(TR.flatMap(r => Object.keys(r.acc)))].sort();
+    main.append(card({ title: "Full method × task matrix", sub: `${TR.length} methods × ${allTids.length} task ids, as CSV (also in results/generalization/class_subsets/task_results.jsonl).`,
+      render: () => tableEl({ cols: [{ k: "method", t: "method" }, { k: "family", t: "family" }, { k: "n", t: "tasks", num: 1 }, { k: "mean", t: "mean task accuracy", num: 1, fmt: f4 }, { k: "note", t: "note" }],
+        rows: TR.map(r => { const v = Object.values(r.acc).filter(isNum); return { method: r.method, family: r.family, n: v.length, mean: v.reduce((a, b) => a + b, 0) / (v.length || 1), note: r.note }; }) }),
+      csv: () => ({ cols: [{ k: "method", t: "method" }, { k: "family", t: "family" }, ...allTids.map(t => ({ k: t, t }))], rows: TR.map(r => Object.assign({ method: r.method, family: r.family }, r.acc)) }) }));
+  }
+  const XR = D.subsets.runs || [];
+  if (XR.length) {
+    const keys = [...new Set(XR.flatMap(r => Object.keys(r)))].filter(k => k !== "config");
+    const xcols = keys.map(k => ({ k, t: k, num: XR.some(r => typeof r[k] === "number") ? 1 : 0, fmt: v => typeof v === "number" ? (Math.abs(v) < 2 ? v.toFixed(4) : v.toPrecision(4)) : v == null ? "–" : typeof v === "object" ? JSON.stringify(v) : String(v) }));
+    main.append(card({ title: "Training runs", sub: `${XR.length} records from experiments.jsonl (zoo fine-tunes and generator training).`,
+      render: () => tableEl({ cols: xcols, rows: XR }), csv: () => ({ cols: keys.map(k => ({ k, t: k })), rows: XR }) }));
+  }
+  main.append(logsCard("X3") || "");
+};
+
+// ---- C1 -------------------------------------------------------------------------------------------
+PAGES.C1 = main => {
+  const st = D.studies.find(x => x.id === "C1"); main.append(studyHead(st));
+  const C = D.compression; if (!C || !C.per_model) { main.append(h("p", null, "No records.")); return; }
+  const FAM = [["quantize", "Quantisation", "var(--s1)"], ["prune", "Pruning", "var(--s2)"], ["prune+int8", "Pruning + int8", "var(--s3)"], ["low-rank", "Low rank", "var(--s4)"]];
+  const ctip = r => tipRows(r.method, [["accuracy (mean)", f4(r.acc_mean)], ["min – max", f4(r.acc_min) + " – " + f4(r.acc_max)], ["bytes", isNum(r.bytes) ? Math.round(r.bytes).toLocaleString() : null], ["compression", isNum(r.ratio) ? r.ratio.toPrecision(3) + "×" : null], ["amortised bytes", isNum(r.amortized_bytes) ? Math.round(r.amortized_bytes).toLocaleString() : null]]);
+  const ccols = [{ k: "method", t: "method" }, { k: "family", t: "family" }, { k: "ratio", t: "compression ×", num: 1, fmt: v => isNum(v) ? v.toPrecision(3) : "–" }, { k: "bytes", t: "bytes", num: 1, fmt: v => isNum(v) ? Math.round(v).toLocaleString() : "–" }, { k: "acc_mean", t: "accuracy", num: 1, fmt: f4 }, { k: "acc_min", t: "min", num: 1, fmt: f4 }];
+  main.append(card({
+    title: "Per-network compression",
+    sub: `Mean test accuracy of ${C.n_test} held-out networks vs compression ratio (float32 = 1×).`,
+    legend: () => FAM.map(f => legendItem(f[1], f[2], false, "line")),
+    render: w => lineChart({ xlog: true, height: 360, ydomain: [0, 0.95], xlabel: "compression ratio (log)", ylabel: "test accuracy", endLabels: true, xtick: v => v + "×", refs: [{ v: C.test_models_acc, label: "uncompressed " + f3(C.test_models_acc) }],
+      series: FAM.map(([k, l, col]) => ({ name: l, col, pts: C.per_model.filter(r => r.family === k).map(r => ({ x: r.ratio, y: r.acc_mean, tip: ctip(r) })) })) }, w),
+    table: () => ({ cols: ccols, rows: C.per_model }),
+  }));
+  const ZS = [["raw zoo|zoo projection", "Projection on raw zoo's directions", "var(--s3)", "5 3"], ["aligned zoo|zoo projection", "Projection on aligned zoo's directions", "var(--s3)", null], ["raw zoo|zoo delta", "Delta to raw zoo mean", "var(--s1)", "5 3"], ["aligned zoo|zoo delta", "Delta to aligned zoo mean", "var(--s1)", null]];
+  main.append(card({
+    title: "Zoo-relative coding",
+    sub: "Ratios count per-network bytes only (amortised shared bytes in the tooltip). Dotted: per-network quantisation.",
+    legend: () => [...ZS.map(z => legendItem(z[1], z[2], false, "line", z[3])), legendItem("Per-network quantisation", "var(--s1)", true, "line", "2 3")],
+    render: w => lineChart({ xlog: true, height: 380, ydomain: [0, 0.95], xlabel: "compression ratio (log)", ylabel: "test accuracy", xtick: v => tickFmt(v) + "×", refs: [{ v: C.test_models_acc, label: "uncompressed" }],
+      series: [...ZS.map(([k, l, col, dash]) => { const [zoo, fam] = k.split("|"); return { name: l, col, dash, pts: C.zoo_level.filter(r => r.zoo === zoo && r.family === fam).map(r => ({ x: r.ratio, y: r.acc_mean, tip: ctip(r) })) }; }),
+        { name: "quantise", col: "var(--s1)", hollow: true, dash: "2 3", pts: C.per_model.filter(r => r.family === "quantize").map(r => ({ x: r.ratio, y: r.acc_mean, tip: ctip(r) })) }] }, w),
+    table: () => ({ cols: [{ k: "zoo", t: "zoo" }, ...ccols, { k: "amortized_bytes", t: "amortised bytes", num: 1, fmt: v => isNum(v) ? Math.round(v).toLocaleString() : "–" }], rows: C.zoo_level }),
+  }));
+  const SP = [["aligned zoo subspace", "Aligned zoo subspace", "var(--c-hyper)", null], ["raw zoo subspace", "Raw zoo subspace", "var(--c-hyper)", "5 3"], ["random subspace at aligned zoo mean", "Random subspace at the aligned mean", "var(--c-base)", null], ["random subspace at random init", "Random subspace at random init", "var(--c-base)", "5 3"]];
+  main.append(card({
+    title: "Training inside a k-dimensional subspace",
+    sub: `${(C.subspace[0] || {}).steps || ""} training steps with k free coordinates. Aligned zoo mean alone (k = 0): ${f3((C.subspace_ref || {}).aligned_mean_untrained)}.`,
+    legend: () => SP.map(x => legendItem(x[1], x[2], false, "line", x[3])),
+    render: w => lineChart({ xlog: true, height: 340, xlabel: "k, trainable dimensions (log)", ylabel: "test accuracy", endLabels: true, refs: [{ v: BAR, label: "bar" }],
+      series: SP.map(([k, l, col, dash]) => ({ name: l, col, dash, pts: C.subspace.filter(r => r.space === k).map(r => ({ x: r.k, y: r.acc_mean, tip: tipRows(l, [["k", r.k], ["accuracy", f4(r.acc_mean)], ["min – max", f4(r.acc_min) + " – " + f4(r.acc_max)]]) })) })) }, w),
+    table: () => ({ cols: [{ k: "space", t: "subspace" }, { k: "k", t: "k", num: 1 }, { k: "acc_mean", t: "accuracy", num: 1, fmt: f4 }, { k: "acc_min", t: "min", num: 1, fmt: f4 }, { k: "acc_max", t: "max", num: 1, fmt: f4 }], rows: C.subspace }),
+  }));
+  const CB = [["raw weight average", "Raw weight average", "var(--s4)"], ["aligned weight average", "Aligned weight average", "var(--c-hyper)"], ["ensemble (average outputs)", "Ensemble (average outputs)", "var(--c-base)"]];
+  main.append(card({
+    title: "Combining N networks",
+    sub: "Weight averages (raw / aligned) vs output ensembles. Dashed = after a short repair.",
+    legend: () => [...CB.map(x => legendItem(x[1], x[2], false, "line")), legendItem("after repair", "var(--text2)", true, "line", "5 3")],
+    render: w => lineChart({ xlog: true, height: 340, ydomain: [0, 0.95], xlabel: "N networks combined (log)", ylabel: "test accuracy", endLabels: true, refs: [{ v: BAR, label: "bar" }],
+      series: [...CB.map(([k, l, col]) => ({ name: l, col, pts: C.combination.filter(r => r.kind === k).map(r => ({ x: r.N, y: r.acc, tip: tipRows(l, [["N", r.N], ["accuracy", f4(r.acc)], ["after repair", f4(r.acc_repaired)], ["inference cost", r.cost_x + "×"]]) })) })),
+        ...CB.slice(0, 2).map(([k, l, col]) => ({ name: l + " + repair", label: "+ repair", endLabel: false, col, hollow: true, dash: "5 3", pts: C.combination.filter(r => r.kind === k && isNum(r.acc_repaired)).map(r => ({ x: r.N, y: r.acc_repaired, tip: tipRows(l + ", repaired", [["N", r.N], ["accuracy", f4(r.acc_repaired)]]) })) }))] }, w),
+    table: () => ({ cols: [{ k: "kind", t: "method" }, { k: "N", t: "N", num: 1 }, { k: "acc", t: "accuracy", num: 1, fmt: f4 }, { k: "acc_repaired", t: "after repair", num: 1, fmt: f4 }, { k: "cost_x", t: "inference cost ×", num: 1 }], rows: C.combination }),
+  }));
+  const sets = [...new Set(C.generated.map(r => r.model_set))]; let gf = "quantize";
+  main.append(card({
+    title: "Compressing generated vs trained networks",
+    sub: "50 networks from G3's best generators (wm200 zoo) vs trained networks.",
+    controls: (c, redraw) => c.append(...segControl("Method", FAM.map(f => [f[0], f[1]]), () => gf, v => gf = v, redraw)),
+    legend: () => [legendItem("Trained networks", GROUP.base.col, false, "line"), legendItem("Hypernetwork samples", GROUP.hyper.col, false, "line"), legendItem("Guided DiT + 1k fine-tune", GROUP.diff.col, true, "line")],
+    render: w => lineChart({ xlog: true, height: 320, ydomain: [0, 0.95], xlabel: "compression ratio (log)", ylabel: "test accuracy", xtick: v => v + "×",
+      series: [{ name: "trained", col: GROUP.base.col, pts: C.per_model.filter(r => r.family === gf).map(r => ({ x: r.ratio, y: r.acc_mean, tip: ctip(r) })) },
+        ...sets.map(m => ({ name: m, col: /hyper/.test(m) ? GROUP.hyper.col : GROUP.diff.col, hollow: !/hyper/.test(m), pts: C.generated.filter(r => r.model_set === m && r.family === gf).map(r => ({ x: r.ratio, y: r.acc_mean, tip: ctip(r) })) }))] }, w),
+    table: () => ({ cols: [{ k: "model_set", t: "networks" }, ...ccols], rows: C.generated }),
+  }));
+  main.append(logsCard("C1") || "");
+};
+
+// ---- S1 -------------------------------------------------------------------------------------------
+PAGES.S1 = main => {
+  const st = D.studies.find(x => x.id === "S1"); main.append(studyHead(st));
+  const S = D.stats || {};
+  const ML = { hyper_12k: "Hypernetwork 12k", hyper_12k_s1: "Hypernetwork 12k, seed 1", hyper_12k_s2: "Hypernetwork 12k, seed 2", hyper_d6: "Hypernetwork 6k", hyper_12k_ft1000: "Hypernetwork + 1k ft",
+    scratch_kd_full: "Distillation control", kd_full: "Distillation control", scratch_full: "Trained from scratch", ditout: "Output-loss DiT", ditout_ft1000: "Output-loss DiT + 1k ft" };
+  const mcol = m => /^hyper/.test(m) ? GROUP.hyper.col : /^dit/.test(m) ? GROUP.diff.col : GROUP.base.col;
+  let which = "G2";
+  const rowsOf = () => { const out = [], T = S[which] || {}; for (const [k, v] of Object.entries(T)) { out.push({ sep: true, label: DS[k] || ARCH[k] || k });
+    for (const [m, x] of Object.entries(v)) { if (m === "originals" || m === "seeds" || !isNum(x.diff)) continue;
+      out.push({ label: ML[m] || m, m, k, x, pts: [{ v: x.diff * 100, lo: x.diff_ci[0] * 100, hi: x.diff_ci[1] * 100, col: mcol(m), hollow: /ft/.test(m), shape: /kd/.test(m) ? "diamond" : "circle",
+        tip: tipRows(`${DS[k] || ARCH[k]}: ${ML[m] || m}`, [["mean", f4(x.mean)], ["originals", f4((v.originals || {}).mean)], ["difference", pts(x.diff) + " pts"], ["95% interval", pts(x.diff_ci[0]) + " to " + pts(x.diff_ci[1])],
+          ["one-sided p (≤ originals)", isNum(x.p_le_originals) ? x.p_le_originals.toPrecision(2) : null], ["networks significantly better (McNemar)", isNum(x.sig_better) ? (x.sig_better * 100).toFixed(0) + "%" : null], ["significantly worse", isNum(x.sig_worse) ? (x.sig_worse * 100).toFixed(0) + "%" : null]]) }] }); } }
+    return out; };
+  main.append(card({
+    title: "Differences to the originals with 95% bootstrap intervals",
+    sub: "2,000 bootstrap resamples of the test images.",
+    controls: (c, redraw) => c.append(...segControl("", [["G2", "Five datasets (G2)"], ["G4", "CNNs and CIFAR-10 (G4)"]], () => which, v => which = v, redraw)),
+    legend: () => [legendItem("Hypernetwork", GROUP.hyper.col), legendItem("Output-loss DiT", GROUP.diff.col), legendItem("Distillation control", GROUP.base.col, false, "diamond"), legendItem("Trained from scratch", GROUP.base.col)],
+    render: w => dotPlot({ rows: rowsOf(), rowH: 20, ref: [{ v: 0, label: "originals" }], xlabel: "difference to the originals (points)", valFmt: v => v.toFixed(2), tick: v => (v > 0 ? "+" : "") + v }, w),
+    table: () => ({ cols: [{ k: "set", t: "setting" }, { k: "lab", t: "method" }, { k: "mean", t: "mean", num: 1, fmt: f4 }, { k: "diff", t: "diff (pts)", num: 1, fmt: v => pts(v) }, { k: "ci", t: "95% interval" }, { k: "p", t: "p", num: 1 }, { k: "sb", t: "sig. better", num: 1 }],
+      rows: rowsOf().filter(r => !r.sep).map(r => ({ set: DS[r.k] || ARCH[r.k], lab: r.label, mean: r.x.mean, diff: r.x.diff, ci: pts(r.x.diff_ci[0]) + " to " + pts(r.x.diff_ci[1]), p: isNum(r.x.p_le_originals) ? r.x.p_le_originals.toPrecision(2) : "–", sb: isNum(r.x.sig_better) ? (r.x.sig_better * 100).toFixed(0) + "%" : "–" })) }),
+  }));
+  // every comparison in stats.json (G2 and G4) as one sortable table
+  const allRows = [];
+  for (const st of ["G2", "G4"]) for (const [k, v] of Object.entries(S[st] || {})) for (const [m, x] of Object.entries(v)) {
+    if (m === "originals" || m === "seeds" || !isNum(x.diff)) continue;
+    allRows.push({ study: st, setting: DS[k] || ARCH[k] || k, method: ML[m] || m, n: x.n, orig: (v.originals || {}).mean, mean: x.mean, mean_lo: (x.ci || [])[0], mean_hi: (x.ci || [])[1],
+      diff: x.diff * 100, diff_lo: x.diff_ci[0] * 100, diff_hi: x.diff_ci[1] * 100, p: x.p_le_originals, better: isNum(x.sig_better) ? x.sig_better * 100 : null, worse: isNum(x.sig_worse) ? x.sig_worse * 100 : null });
+  }
+  const sgn = v => { if (!isNum(v)) return "–"; const r = +v.toFixed(2); return r === 0 ? "0.00" : (r > 0 ? "+" : "") + r.toFixed(2); };
+  const allCols = [{ k: "study", t: "study" }, { k: "setting", t: "setting" }, { k: "method", t: "method" }, { k: "n", t: "n", num: 1 }, { k: "orig", t: "originals", num: 1, fmt: f4 },
+    { k: "mean", t: "mean", num: 1, fmt: f4 }, { k: "mean_lo", t: "mean 95% low", num: 1, fmt: f4 }, { k: "mean_hi", t: "mean 95% high", num: 1, fmt: f4 },
+    { k: "diff", t: "Δ (pts)", num: 1, fmt: sgn }, { k: "diff_lo", t: "Δ 95% low", num: 1, fmt: sgn }, { k: "diff_hi", t: "Δ 95% high", num: 1, fmt: sgn },
+    { k: "p", t: "p(Δ ≤ 0)", num: 1, fmt: v => isNum(v) ? v.toFixed(3) : "–" }, { k: "better", t: "McNemar better %", num: 1, fmt: v => isNum(v) ? v.toFixed(0) : "–" }, { k: "worse", t: "McNemar worse %", num: 1, fmt: v => isNum(v) ? v.toFixed(0) : "–" }];
+  const showCols = [allCols[0], allCols[1], allCols[2], allCols[3], allCols[4], allCols[5],
+    { k: "mean_lo", t: "mean 95% CI", fmt: (v, r) => f4(r.mean_lo) + " – " + f4(r.mean_hi) }, allCols[8],
+    { k: "diff_lo", t: "Δ 95% CI", fmt: (v, r) => sgn(r.diff_lo) + " to " + sgn(r.diff_hi) }, allCols[11],
+    { k: "better", t: "McNemar better / worse", fmt: (v, r) => isNum(r.better) ? r.better.toFixed(0) + "% / " + r.worse.toFixed(0) + "%" : "–" }];
+  if (allRows.length) main.append(card({ title: "All comparisons",
+    sub: `${allRows.length} method × setting comparisons. Δ = method − originals on the same test images; McNemar = share of (generated, original) network pairs that differ significantly.`,
+    render: () => tableEl({ cols: showCols, rows: allRows }), csv: () => ({ cols: allCols, rows: allRows }) }));
+  // generator-seed repeats (G2 hypernetwork, 3 seeds per dataset)
+  const seedRows = Object.entries(S.G2 || {}).filter(([, v]) => v.seeds).map(([k, v]) => Object.assign({ setting: DS[k] || k, orig: (v.originals || {}).mean }, v.seeds));
+  const seedCols = [{ k: "setting", t: "dataset" }, { k: "n", t: "seeds", num: 1 }, { k: "orig", t: "originals", num: 1, fmt: f4 }, { k: "mean", t: "mean of seeds", num: 1, fmt: f4 },
+    { k: "sd", t: "s.d. (pts)", num: 1, fmt: v => isNum(v) ? (v * 100).toFixed(3) : "–" }, { k: "min", t: "worst seed", num: 1, fmt: f4 }, { k: "all_above", t: "every seed above originals", fmt: v => v == null ? "–" : v ? "yes" : "no" }];
+  if (seedRows.length) main.append(card({ title: "Generator-seed repeats", sub: "The 12k hypernetwork trained with 3 generator seeds per dataset (G2).",
+    render: () => tableEl({ cols: seedCols, rows: seedRows }), csv: () => ({ cols: seedCols, rows: seedRows }) }));
+  main.append(logsCard("S1") || "");
+};
+
+// ---- P0 -------------------------------------------------------------------------------------------
+PAGES.P0 = main => {
+  const st = D.studies.find(x => x.id === "P0"); main.append(studyHead(st));
+  const P = (D.prototype || {}).conditional;
+  if (P && P.variants) {
+    const V = Object.entries(P.variants);
+    main.append(card({
+      title: "Generated networks against the zoo",
+      sub: `Mean (filled) and best (hollow) test accuracy of generated networks. Zoo mean ${f3(P.zoo_mean)}.`,
+      legend: () => [legendItem("mean of generated", GROUP.ae.col), legendItem("best generated", GROUP.ae.col, true)],
+      render: w => dotPlot({ rows: V.map(([k, v]) => ({ label: v.label + (v.guidance ? ` (w = ${v.guidance})` : ""), pts: [{ v: v.mean, lo: v.mean, hi: v.max, col: GROUP.ae.col, tip: tipRows(v.label, [["mean", f3(v.mean)], ["median", f3(v.median)], ["best", f3(v.max)], ["above 0.75", v.gt75], ["above 0.80", v.gt80], ["novelty (mean max similarity to the zoo)", f3(v.novelty)], ["guidance", v.guidance]]) },
+        { v: v.max, col: GROUP.ae.col, hollow: true, tip: tipRows(v.label + ": best", [["best", f3(v.max)]]) }] })), domain: [0, 1], ref: [{ v: P.zoo_mean, label: "zoo mean" }, { v: 0.1, label: "random" }], xlabel: "test accuracy" }, Math.min(w, 860)),
+      table: () => ({ cols: [{ k: "label", t: "variant" }, { k: "guidance", t: "guidance" }, { k: "mean", t: "mean", num: 1, fmt: f3 }, { k: "median", t: "median", num: 1, fmt: f3 }, { k: "max", t: "best", num: 1, fmt: f3 }, { k: "gt75", t: "> 0.75", num: 1 }, { k: "gt80", t: "> 0.80", num: 1 }, { k: "novelty", t: "novelty", num: 1, fmt: f3 }], rows: V.map(([, v]) => v) }),
+    }));
+  } else main.append(h("p", null, "No prototype summary found."));
+  const U = (D.prototype || {}).summary;
+  if (U && U.tags) {
+    const urows = Object.entries(U.tags).map(([k, v]) => Object.assign({ tag: k }, v));
+    const ucols = [{ k: "tag", t: "autoencoder" }, { k: "gen_acc_mean", t: "mean accuracy", num: 1, fmt: f4 }, { k: "gen_acc_std", t: "s.d.", num: 1, fmt: f4 }, { k: "gen_acc_max", t: "best", num: 1, fmt: f4 },
+      { k: "mean_max_sim", t: "similarity to nearest zoo net", num: 1, fmt: f3 }, { k: "interp_min_acc", t: "min accuracy along latent interpolation", num: 1, fmt: f4 }];
+    main.append(card({ title: "Unconditional generation", sub: `100 networks per autoencoder. Zoo mean ${f4(U.zoo_acc_mean)}, zoo best ${f4(U.zoo_acc_max)}, random weights ${f4(U.random_acc_mean)}.`,
+      legend: () => [legendItem("mean ± s.d.", GROUP.ae.col), legendItem("best", GROUP.ae.col, true)],
+      render: w => dotPlot({ rows: urows.map(r => ({ label: r.tag, pts: [{ v: r.gen_acc_mean, lo: r.gen_acc_mean - r.gen_acc_std, hi: r.gen_acc_mean + r.gen_acc_std, col: GROUP.ae.col, tip: tipRows(r.tag, ucols.slice(1).map(c => [c.t, c.fmt(r[c.k])])) },
+        { v: r.gen_acc_max, col: GROUP.ae.col, hollow: true, tip: tipRows(r.tag + ": best", [["best", f4(r.gen_acc_max)]]) }] })),
+        domain: [0, 1], ref: [{ v: U.zoo_acc_mean, label: "zoo mean" }, { v: U.random_acc_mean, label: "random" }], xlabel: "test accuracy" }, Math.min(w, 860)),
+      table: () => ({ cols: ucols, rows: urows }) }));
+  }
+  const FIG = (D.prototype || {}).figures || {};
+  const FT = { accuracy_and_novelty: "Accuracy and novelty of generated networks", conditional_comparison: "Conditional variants compared", interpolation_contrastive: "Interpolation in the contrastive latent space", umap_contrastive: "UMAP of the contrastive latent space" };
+  if (Object.keys(FIG).length) main.append(h("section", { class: "card" }, h("div", { class: "ctitle" }, "Figures"), h("div", { class: "csub" }, "As saved by the prototype (static images)."),
+    h("div", { style: "display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px;margin-top:10px" },
+      Object.entries(FIG).map(([k, src]) => h("figure", { style: "margin:0" }, h("a", { href: src, target: "_blank", title: "Open full size" }, h("img", { src, alt: FT[k] || k, style: "width:100%;background:#fff;border-radius:6px;border:1px solid var(--border)" })),
+        h("figcaption", { class: "cnote" }, FT[k] || k))))));
+  main.append(logsCard("P0") || "");
+};
+
+// ---- all runs -------------------------------------------------------------------------------------
+PAGES.runs = main => {
+  main.append(h("div", { class: "study-head" }, h("div", { class: "kicker" }, "Index"), h("h2", null, "All generation runs"),
+    h("p", { class: "q" }, `${RUNS.length} run records from G1–G5 and X2. Click a row for its configuration and log.`)));
+  let q = "", study = "all";
+  const host = h("div", { class: "card" });
+  const draw = () => {
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const rows = RUNS.filter(r => (study === "all" || r.study === study) && words.every(w => [r.name, r.family, r.note, r.dataset, r.condition, r.variant, r.arch, r.study].join(" ").toLowerCase().includes(w)));
+    host.innerHTML = "";
+    host.append(h("div", { class: "searchrow" }, h("input", { type: "search", placeholder: "Search runs…", value: q, oninput: e => { q = e.target.value; clearTimeout(draw.t); draw.t = setTimeout(() => { draw(); host.querySelector("input").focus(); }, 150); } }),
+      h("select", { onchange: e => { study = e.target.value; draw(); } }, ["all", "G1", "G2", "G3", "G4", "G5", "X2"].map(x => h("option", { value: x, selected: x === study ? true : null }, x === "all" ? "All studies" : x))),
+      h("span", { class: "pill" }, rows.length + " runs")));
+    host.append(tableEl({ cols: [{ k: "study", t: "study" }, { k: "dataset", t: "dataset", fmt: (v, r) => r.arch ? ARCH[r.arch] : r.condition ? r.condition : DS[v] || v || "–" }, ...runCols], rows, onclick: openRun }));
+    const inp = host.querySelector("input"); inp.setSelectionRange(q.length, q.length);
+  };
+  main.append(host); draw();
+};
+
+// ---- run drawer -----------------------------------------------------------------------------------
+const DRAWER = document.getElementById("drawer");
+function openDrawer(r) {
+  const logs = D.logs[r.study] || {};
+  const lognames = Object.keys(logs).filter(n => n === `log_${r.name}.txt` || n.startsWith(`log_${r.name}_`) || n.includes(r.name));
+  const fields = [["study", r.study], ["family", r.family], ["dataset", DS[r.dataset] || r.dataset], ["architecture", ARCH[r.arch]], ["zoo condition", r.condition], ["variant", r.variant], ["time", r.time],
+    ["networks scored", r.n], ["test mean", f4(r.test_mean)], ["test min – max", isNum(r.test_min) ? f4(r.test_min) + " – " + f4(r.test_max) : null], ["test s.d.", f4(r.test_std)], ["validation mean", f4(r.val_mean)],
+    ["best by validation", f4(r.best_by_val)], ["bar", f4(r.bar)], ["vs bar", isNum(r.d_bar) ? r.d_bar.toFixed(2) + " pts" : null], ["fraction ≥ bar", f3(r.frac_ge_bar)], ["ensemble gain", isNum(r.ens_gain) ? pts(r.ens_gain) + " pts" : null],
+    ["weight spread", f3(r.spread)], ["generator training", isNum(r.gen_train_time) ? (r.gen_train_time / 60).toFixed(1) + " min" : null], ["time per network", isNum(r.sample_time) ? sec(r.sample_time) : null]].filter(x => x[1] != null && x[1] !== "–");
+  // nested objects -> "a.b" keys; numbers rounded; short lists inline
+  const kvList = o => { const rows = [];
+    const walk = (v, k) => { if (v && typeof v === "object" && !Array.isArray(v)) { for (const [kk, vv] of Object.entries(v)) walk(vv, k ? k + "." + kk : kk); return; }
+      rows.push([k, Array.isArray(v) ? (v.length > 12 ? `[${v.slice(0, 12).map(x => typeof x === "number" ? +x.toPrecision(4) : x).join(", ")}, … ${v.length} values]` : `[${v.map(x => typeof x === "number" ? +x.toPrecision(4) : JSON.stringify(x)).join(", ")}]`)
+        : typeof v === "number" ? String(+v.toPrecision(6)) : v == null ? "–" : String(v)]); };
+    walk(o, ""); return h("dl", null, rows.map(([k, v]) => [h("dt", null, k), h("dd", null, v)])); };
+  DRAWER.innerHTML = "";
+  DRAWER.append(h("div", { style: "display:flex;align-items:center;gap:8px" }, h("span", { class: "pill" }, r.study), h("span", { style: "flex:1" }), h("button", { onclick: closeDrawer }, "Close")),
+    h("h3", null, r.name), r.note ? h("p", { style: "color:var(--text2);margin:4px 0" }, r.note) : null,
+    h("dl", null, fields.map(([k, v]) => [h("dt", null, k), h("dd", null, String(v))])),
+    r.uniq ? [h("div", { class: "ctitle" }, "Uniqueness evaluation"), kvList(r.uniq)] : null,
+    Object.keys(r.config || {}).length ? [h("div", { class: "ctitle" }, "Configuration"), kvList(r.config)] : null,
+    Object.keys(r.meta || {}).length ? [h("div", { class: "ctitle", style: "margin-top:10px" }, "Metadata"), kvList(r.meta)] : null,
+    lognames.map(n => [h("div", { class: "ctitle", style: "margin-top:10px" }, n), h("pre", { class: "log" }, logs[n])]));
+  DRAWER.classList.add("open"); DRAWER.scrollTop = 0;
+}
+function closeDrawer() { DRAWER.classList.remove("open"); }
+addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+
+// =================================================================================================
+// navigation
+// =================================================================================================
+function buildNav() {
+  const nav = document.getElementById("nav"); nav.innerHTML = "";
+  nav.append(h("a", { href: "#overview", "data-p": "overview" }, h("span", { class: "id" }, "★"), "Overview"));
+  for (const [th, tl] of D.themes) {
+    if (th === "overview") continue;
+    const sts = D.studies.filter(x => x.theme === th); if (!sts.length) continue;
+    nav.append(h("div", { class: "theme" }, tl));
+    for (const st of sts) nav.append(h("a", { href: "#" + st.id, "data-p": st.id }, h("span", { class: "id" }, st.id), st.title));
+  }
+  nav.append(h("div", { class: "theme" }, "Index"));
+  nav.append(h("a", { href: "#methods", "data-p": "methods" }, h("span", { class: "id" }, "≡"), "All methods"));
+  nav.append(h("a", { href: "#runs", "data-p": "runs" }, h("span", { class: "id" }, "≡"), "All runs"));
+}
+function route() {
+  const id = (location.hash || "#overview").slice(1);
+  const page = PAGES[id] ? id : "overview";
+  CARDS.length = 0; closeDrawer(); TIP.style.display = "none";
+  const main = document.getElementById("main"); main.innerHTML = "";
+  PAGES[page](main);
+  document.querySelectorAll("nav.side a").forEach(a => a.classList.toggle("cur", a.dataset.p === page));
+  scrollTo(0, 0);
+}
+document.getElementById("hmeta").textContent = `Graham Widener & Claude Opus 5.5 · ${D.studies.length} studies · ${D.meta.n_runs} generation runs · built ${D.meta.built} from ${D.meta.results}/`;
+document.querySelectorAll("#themeSeg button").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.t)));
+let saved = "auto"; try { saved = localStorage.getItem("ws-theme") || "auto"; } catch (e) { }
+if (saved !== "auto") document.documentElement.setAttribute("data-theme", saved);
+document.querySelectorAll("#themeSeg button").forEach(b => b.classList.toggle("on", b.dataset.t === saved));
+buildNav();
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

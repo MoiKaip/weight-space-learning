@@ -1,0 +1,24 @@
+Hyper params 7.59M, datasets ['emnist_balanced']
+s1 step 500 imle 0.6504  t=50s
+s1 step 1000 imle 0.4396  t=99s
+s1 step 1500 imle 0.3670  t=147s
+  [after_stage1] emnist_balanced val acc of 32 samples: mean 0.3244 min 0.0275
+s2 step 500 loss 0.8456  t=166s
+s2 step 1000 loss 0.6318  t=185s
+  [s2_1000] emnist_balanced val acc of 32 samples: mean 0.8329 min 0.8313
+s2 step 1500 loss 0.4813  t=205s
+s2 step 2000 loss 0.4769  t=224s
+  [s2_2000] emnist_balanced val acc of 32 samples: mean 0.8414 min 0.8381
+s2 step 2500 loss 0.3993  t=244s
+s2 step 3000 loss 0.3851  t=263s
+  [s2_3000] emnist_balanced val acc of 32 samples: mean 0.8431 min 0.8414
+s2 step 3500 loss 0.3193  t=283s
+s2 step 4000 loss 0.3100  t=302s
+  [s2_4000] emnist_balanced val acc of 32 samples: mean 0.8455 min 0.8438
+s2 step 4500 loss 0.3298  t=322s
+s2 step 5000 loss 0.3282  t=342s
+  [s2_5000] emnist_balanced val acc of 32 samples: mean 0.8466 min 0.8447
+s2 step 5500 loss 0.2767  t=361s
+s2 step 6000 loss 0.2609  t=381s
+  [s2_6000] emnist_balanced val acc of 32 samples: mean 0.8489 min 0.8482
+[emnist_balanced/hyper_d6] n=100 test mean 0.8505 max 0.8521 min 0.8494 | bar 0.8400 | {"spread_l2": 1.4436, "ens10_acc": 0.8503, "ens10_gain": -0.0005}

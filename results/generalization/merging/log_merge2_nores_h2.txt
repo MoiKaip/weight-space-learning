@@ -1,0 +1,35 @@
+train combos [('mn', 'fm'), ('mn', 'km')], held out ('fm', 'km'), residual 0
+step 500 mn+fm ce 2.4013 kd 16.6809  (67s)
+step 1000 mn+fm ce 1.7248 kd 8.0413  (133s)
+step 1500 mn+fm ce 0.4948 kd 2.3142  (200s)
+step 2000 mn+km ce 0.6070 kd 3.0616  (268s)
+  [step 2000] mn+fm VAL 0.8647
+  [step 2000] mn+km VAL 0.8775
+  [step 2000] fm+km (held out) VAL 0.1045
+step 2500 mn+km ce 0.4431 kd 2.3820  (335s)
+step 3000 mn+km ce 0.2987 kd 1.7415  (402s)
+step 3500 mn+fm ce 0.2793 kd 1.0257  (469s)
+step 4000 mn+km ce 0.1892 kd 1.4134  (536s)
+  [step 4000] mn+fm VAL 0.9104
+  [step 4000] mn+km VAL 0.9424
+  [step 4000] fm+km (held out) VAL 0.0906
+step 4500 mn+fm ce 0.2066 kd 0.7507  (602s)
+step 5000 mn+fm ce 0.2080 kd 0.6337  (669s)
+step 5500 mn+km ce 0.1338 kd 0.9590  (735s)
+step 6000 mn+km ce 0.0567 kd 0.8766  (802s)
+  [step 6000] mn+fm VAL 0.9240
+  [step 6000] mn+km VAL 0.9531
+  [step 6000] fm+km (held out) VAL 0.0957
+step 6500 mn+fm ce 0.1369 kd 0.5545  (869s)
+step 7000 mn+km ce 0.0676 kd 0.8021  (935s)
+step 7500 mn+fm ce 0.2408 kd 0.5862  (1002s)
+step 8000 mn+fm ce 0.1678 kd 0.5604  (1068s)
+  [step 8000] mn+fm VAL 0.9268
+  [step 8000] mn+km VAL 0.9547
+  [step 8000] fm+km (held out) VAL 0.0895
+LOGGED {"name": "nores_h2", "kind": "generator", "held_out": false, "holdout": 2, "residual": 0, "gen_train_time": 1067.9067190999922, "time_per_model": 0.00393939062496429, "combo": "mn+fm", "n": 64, "union_acc": 0.9238085746765137, "union_min": 0.9227499961853027, "union_max": 0.9243999719619751, "first_acc": 0.9763140082359314, "second_acc": 0.8713030815124512, "faithful_A": 0.4685448408126831, "faithful_B": 0.46095889806747437, "pair_agree": 0.9962155222892761}
+LOGGED {"name": "nores_h2_ft_100", "kind": "generator+ft", "held_out": false, "holdout": 2, "residual": 0, "gen_train_time": 1067.9067190999922, "time_per_model": 0.012652895312839973, "steps": 100, "combo": "mn+fm", "n": 64, "union_acc": 0.9180077910423279, "union_min": 0.915649950504303, "union_max": 0.9200499653816223, "first_acc": 0.9716171622276306, "second_acc": 0.8643984198570251, "faithful_A": 0.4727502465248108, "faithful_B": 0.4606700837612152, "pair_agree": 0.9589022397994995}
+LOGGED {"name": "nores_h2", "kind": "generator", "held_out": false, "holdout": 2, "residual": 0, "gen_train_time": 1067.9067190999922, "time_per_model": 0.004793043749941717, "combo": "mn+km", "n": 64, "union_acc": 0.9199289083480835, "union_min": 0.9185000061988831, "union_max": 0.9203999638557434, "first_acc": 0.9737218618392944, "second_acc": 0.8661358952522278, "faithful_A": 0.47750192880630493, "faithful_B": 0.46864598989486694, "pair_agree": 0.9974122047424316}
+LOGGED {"name": "nores_h2_ft_100", "kind": "generator+ft", "held_out": false, "holdout": 2, "residual": 0, "gen_train_time": 1067.9067190999922, "time_per_model": 0.013589156249963708, "steps": 100, "combo": "mn+km", "n": 64, "union_acc": 0.9135101437568665, "union_min": 0.9086499810218811, "union_max": 0.916949987411499, "first_acc": 0.9680984020233154, "second_acc": 0.8589218258857727, "faithful_A": 0.47307586669921875, "faithful_B": 0.467105507850647, "pair_agree": 0.9480966329574585}
+LOGGED {"name": "nores_h2", "kind": "generator", "held_out": true, "holdout": 2, "residual": 0, "gen_train_time": 1067.9067190999922, "time_per_model": 0.004919971875096962, "combo": "fm+km", "n": 64, "union_acc": 0.06435937434434891, "union_min": 0.053700000047683716, "union_max": 0.08689999580383301, "first_acc": 0.00022187500144355, "second_acc": 0.12849687039852142, "faithful_A": 0.47940653562545776, "faithful_B": 0.4692304730415344, "pair_agree": 0.9377155900001526}
+LOGGED {"name": "nores_h2_ft_100", "kind": "generator+ft", "held_out": true, "holdout": 2, "residual": 0, "gen_train_time": 1067.9067190999922, "time_per_model": 0.01371474531288186, "steps": 100, "combo": "fm+km", "n": 64, "union_acc": 0.6059359312057495, "union_min": 0.5837500095367432, "union_max": 0.6298499703407288, "first_acc": 0.7065812349319458, "second_acc": 0.5052906274795532, "faithful_A": 0.47577741742134094, "faithful_B": 0.46845024824142456, "pair_agree": 0.8337644934654236}

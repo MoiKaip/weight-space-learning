@@ -1,0 +1,46 @@
+{
+  "zoo_mean": 0.8058586666666666,
+  "zoo_max": 0.8874,
+  "variants": {
+    "contrastive": {
+      "label": "contrastive (uncond)",
+      "mean": 0.4687079882621765,
+      "median": 0.47334998846054077,
+      "max": 0.7175999879837036,
+      "gt75": 0,
+      "gt80": 0,
+      "novelty": 0.5293187734319935,
+      "guidance": NaN
+    },
+    "contrastive_cond": {
+      "label": "contrastive (cond, CFG)",
+      "mean": 0.5091689877212048,
+      "median": 0.529449999332428,
+      "max": 0.837399959564209,
+      "gt75": 2,
+      "gt80": 1,
+      "novelty": 0.5132113057246486,
+      "guidance": 8.0
+    },
+    "recononly": {
+      "label": "recon-only (uncond)",
+      "mean": 0.48025198742747305,
+      "median": 0.5104999840259552,
+      "max": 0.8043999671936035,
+      "gt75": 1,
+      "gt80": 1,
+      "novelty": 0.5270059153516944,
+      "guidance": NaN
+    },
+    "recononly_cond": {
+      "label": "recon-only (cond, CFG)",
+      "mean": 0.5018149887025356,
+      "median": 0.4933999925851822,
+      "max": 0.7918999791145325,
+      "gt75": 3,
+      "gt80": 0,
+      "novelty": 0.5249341536021841,
+      "guidance": 5.0
+    }
+  }
+}

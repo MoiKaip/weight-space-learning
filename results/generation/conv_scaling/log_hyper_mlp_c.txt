@@ -1,0 +1,31 @@
+[00:30:01] mlp_c hypernetwork 7.88M params, 1738 tokens, bar 0.5232
+[00:33:21] s1 500 imle 0.8412
+[00:36:41] s1 1000 imle 0.7072
+[00:40:01] s1 1500 imle 0.6484
+[00:41:14] s2 500 loss 1.1298 batch acc 0.545
+[00:42:28] s2 1000 loss 0.8982 batch acc 0.513
+[00:43:42] s2 1500 loss 0.6631 batch acc 0.679
+[00:44:56] s2 2000 loss 0.6943 batch acc 0.590
+[00:46:09] s2 2500 loss 0.6172 batch acc 0.679
+[00:47:23] s2 3000 loss 0.5302 batch acc 0.684
+[00:48:36] s2 3500 loss 0.5647 batch acc 0.641
+[00:49:49] s2 4000 loss 0.4820 batch acc 0.723
+[00:51:03] s2 4500 loss 0.4861 batch acc 0.674
+[00:52:16] s2 5000 loss 0.4962 batch acc 0.683
+[00:53:30] s2 5500 loss 0.4943 batch acc 0.707
+[00:54:45] s2 6000 loss 0.4294 batch acc 0.739
+[00:55:59] s2 6500 loss 0.4285 batch acc 0.752
+[00:57:12] s2 7000 loss 0.4111 batch acc 0.688
+[00:58:25] s2 7500 loss 0.3767 batch acc 0.747
+[00:59:39] s2 8000 loss 0.3832 batch acc 0.704
+[01:00:52] s2 8500 loss 0.3621 batch acc 0.742
+[01:02:06] s2 9000 loss 0.3420 batch acc 0.766
+[01:03:20] s2 9500 loss 0.3455 batch acc 0.738
+[01:04:33] s2 10000 loss 0.3579 batch acc 0.757
+[01:05:46] s2 10500 loss 0.3459 batch acc 0.753
+[01:07:00] s2 11000 loss 0.3499 batch acc 0.765
+[01:08:13] s2 11500 loss 0.3201 batch acc 0.763
+[01:09:27] s2 12000 loss 0.3487 batch acc 0.746
+[01:09:28] [mlp_c/hyper_12k] n=100 test mean 0.5418 max 0.5437 min 0.5396 | bar 0.5231800079345703 | div {'spread_l2': 2.257291316986084, 'ens10_acc': 0.5403000116348267, 'ens10_gain': -0.0015700459480285645} | {'gen_train_time': 2365.5522318999865, 'sample_time_per_model': 0.004575665000011213, 'sample_time_single': 0.018691399949602783}
+[01:09:59] [mlp_c/hyper_12k_ft1000] n=100 test mean 0.5370 max 0.5412 min 0.5327 | bar 0.5231800079345703 | div {'spread_l2': 2.8882317543029785, 'ens10_acc': 0.5370999574661255, 'ens10_gain': 0.0008599162101745605} | {'gen_train_time': 2365.5522318999865, 'sample_time_per_model': 0.3051517550001154, 'sample_time_single': None}
+[01:10:31] [mlp_c/random_ft1000] n=100 test mean 0.4791 max 0.4861 min 0.4711 | bar 0.5231800079345703 | div {'spread_l2': 14.328401565551758, 'ens10_acc': 0.49059998989105225, 'ens10_gain': 0.012709975242614746} | {'gen_train_time': 0.0, 'sample_time_per_model': 0.31502514599997083, 'sample_time_single': None}

@@ -1,0 +1,253 @@
+[
+ {
+  "date": "2026-10-22 · setup",
+  "title": "Fresh start: 10 originals, one bar",
+  "text": [
+   "Trained 10 copies of a 784-128-64-10 FashionMNIST MLP (seeds 0-9, Adam 1e-3 cosine, 20 epochs). They land at 0.8903 ± 0.0009 test accuracy in 12.7 s of pure GPU training each, and output class names such as 'Ankle boot'.",
+   "Git Re-Basin alignment made the runs 42% closer in weight space and lifted the accuracy of the midpoint between two runs from 0.598 to 0.866, so after alignment the runs share one connected basin. That shared basin is what makes generation feasible."
+  ]
+ },
+ {
+  "date": "2026-10-22 · engineering",
+  "title": "A GPU memory trap",
+  "text": [
+   "The first DiT (1,034 tokens of 128 values, width 384, batch 32) needed 5.5 GB. With a game also using the GPU, Windows paged GPU memory to system RAM and one step took 6 s. Switching to 256-value tokens (586 tokens) and a 256-wide, 6-deep DiT brought it to about 3 GB and 0.15 s per step."
+  ]
+ },
+ {
+  "date": "2026-10-22 · run dit",
+  "title": "C · Weight DiT: real classifiers from noise, just under the bar",
+  "text": [
+   "A diffusion transformer working directly on aligned weight tokens (no autoencoder) generates classifiers with mean test accuracy 0.8627, median 0.873 and best 0.8875, against the bar of 0.8903. None of 100 cleared the bar.",
+   "Each model costs 0.15 s (about 85x faster than training), but the generator took 27.6 min to train, so it only pays off after about 132 models. Most of the gap to the bar is a tail of weaker samples (min 0.743): diffusion's small per-weight errors add up across 109k parameters."
+  ]
+ },
+ {
+  "date": "2026-10-22 · run hyper",
+  "title": "D · Hypernetwork: 0.4 points from the bar at 1 ms per model",
+  "text": [
+   "Stage 1 (IMLE on the zoo, 1,500 steps) alone already produces working classifiers: 0.729 mean validation accuracy. Stage 2 trains through the generated weights with classification loss and lifts this to 0.8863 mean test accuracy (median 0.8868, best 0.8892, worst 0.8627). Bar: 0.8903.",
+   "One classifier takes 1.1 ms in a batch (about 12,000x faster than training) and the whole generator trained in 7.1 min, so it pays for itself after about 34 classifiers. Samples are far more consistent than the DiT's: the spread is 2.6 points where the DiT's is 14.",
+   "The originals overfit (0.95 train vs 0.89 test accuracy), and the averaged predictions of all 10 originals score 0.8958 on test, above the bar. Next: train the hypernetwork against that ensemble's soft predictions (knowledge distillation) instead of the hard labels alone."
+  ]
+ },
+ {
+  "date": "2026-10-22 · run hyper_kd",
+  "title": "D2 · Distilling the zoo ensemble removes the weak tail",
+  "text": [
+   "Same hypernetwork and seed, with 70% of the stage-2 loss now a temperature-4 KL divergence to the averaged predictions of the 10 originals. Mean test accuracy barely moves (0.8863 to 0.8865), but the worst of 100 samples rises from 0.8627 to 0.8827 and the best from 0.8892 to 0.8898. Validation mean rose from 0.8924 to 0.8936.",
+   "The remaining gap looks like a ceiling, not noise. Two suspects: the IMLE prior keeps pulling samples toward zoo snapshots, which themselves top out near 0.89, and 3,000 functional steps of 8 models is less training than each original gets. D3 tests both at once."
+  ]
+ },
+ {
+  "date": "2026-10-22 · run hyper_kd_long",
+  "title": "D3 · Weaker prior + longer training: 0.12 points from the bar",
+  "text": [
+   "Cutting the IMLE prior weight from 0.5 to 0.1 and doubling the functional stage to 6,000 steps raised mean test accuracy from 0.8865 to 0.8891 (median 0.8892, best 0.8907, worst 0.8872). The bar is 0.8903; the worst original scores 0.8893.",
+   "On validation the generated models now beat the originals (0.8983 vs 0.8975), and every 1,000-step check was still improving. The generator took 11.5 min to train and makes a model in 1.2 ms. D4 doubles the functional stage again."
+  ]
+ },
+ {
+  "date": "2026-10-22 · engineering",
+  "title": "GPU power cap inflates some generator training times",
+  "text": [
+   "Twice during D4 the laptop GPU dropped from an 83 W to a 30 W power limit while on AC power (HP power profile or thermal management), slowing training 3-4x. The first D4 attempt was stopped and restarted; the second ran partly under the cap.",
+   "The 10 originals were timed at full power, so generator training times for runs under the cap are overstated and their break-even counts are pessimistic. Per-model generation times (milliseconds) are unaffected in any way that changes a verdict."
+  ]
+ },
+ {
+  "date": "2026-10-22 · run hyper_kd_12k",
+  "title": "D4 · First generator to match the trained originals",
+  "text": [
+   "Doubling the functional stage again (12,000 steps, distillation 0.7, IMLE prior 0.1) gives 100 generated classifiers at 0.8906 ± 0.0006 mean test accuracy, against 0.8903 ± 0.0009 for the 10 trained originals. 73 of 100 are at or above the bar, 1 beats the best original (0.8924 vs 0.8921), and 3 fall below the worst original. The 0.0003 lead is inside the originals' run-to-run noise, so the honest claim is that the generator matches training rather than beats it.",
+   "Each classifier takes 1.0 ms to produce in a batch, about 12,800x faster than the 12.7 s it takes to train one. Measured generator training was 2.2 h because most of the run was under the 30 W power cap; at full power the same run is about 20 min, which puts break-even near 95 classifiers instead of the measured 617.",
+   "The accuracy curve was still creeping up at 12k steps (validation 0.8983 at 6k, 0.8997 at 12k). D10 (20k steps) is in the overnight queue to see where it flattens."
+  ]
+ },
+ {
+  "date": "2026-10-23 · run pdiff",
+  "title": "A · p-diff fails at full-network generation: the autoencoder is the wall",
+  "text": [
+   "The 1-D conv autoencoder over the flat 109k-parameter vector plateaued at a reconstruction error of 0.30 (on standardized weights). Decoding the 10 originals through it gives only 0.37 test accuracy, and the latent diffusion inherits that ceiling: 100 generated models at 0.375 mean (best 0.54, worst 0.26).",
+   "This is consistent with how p-diff is used in its paper, where it generates only a small subset of parameters (the last normalization layers) of an otherwise fixed network. Flattening the weights destroys the neuron structure that the token-based methods keep."
+  ]
+ },
+ {
+  "date": "2026-10-23 · run sane (crashed)",
+  "title": "B · SANE reconstructs 23x better than p-diff, then hit a bug",
+  "text": [
+   "The SANE transformer autoencoder on neuron-chunk tokens reached a reconstruction error of 0.013, against p-diff's 0.30 on the same data. Keeping neurons as tokens with layer/neuron/chunk positions is the difference.",
+   "The run then crashed on a timer bug (training time was read before the timer stopped) before sampling, and the model was not saved. The bug is fixed and the sampling path was smoke-tested; the baseline is re-queued after the overnight runs, and B2 (more subsampling) runs overnight with the fix."
+  ]
+ },
+ {
+  "date": "2026-10-23 · runs x_dit_guided*",
+  "title": "E1 · Task-loss guidance trims the DiT's weak tail but lowers its ceiling",
+  "text": [
+   "Reusing the trained DiT, each DDIM step nudged the predicted weights along the gradient of the distillation loss on 512 training images. At scale 0.5: mean 0.8649 vs 0.8627 unguided, worst 0.838 vs 0.743, but best 0.8764 vs 0.8875. At scale 1.0 everything got worse (mean 0.8472): pushing harder moves the weights off what the diffusion model learned and the following denoising steps cannot recover. Scale 1.0 plus 100 guided refinement steps recovers to 0.8604.",
+   "Sampling cost rose only to about 0.12 s per model. Guidance is a cheap way to remove bad samples, not a way to reach the bar; the hypernetwork's end-to-end functional training is what closes the gap."
+  ]
+ },
+ {
+  "date": "2026-10-23 · runs hyper_m16, hyper_noprior",
+  "title": "D5 and D6 · Cheaper and better: 16 models per step, and no zoo prior",
+  "text": [
+   "D5 (16 generated models per functional step, 6k steps) reaches 0.8901 mean in 13.9 min of generator training at full GPU power, matching D4's accuracy with half the steps.",
+   "D6 drops the IMLE prior from stage 2 entirely and is the first run to clearly clear the bar: 0.8914 mean, every one of 100 samples at or above it (worst 0.8904, best 0.8925), in 10.7 min. Break-even is about 51 classifiers. The prior that kept samples near the zoo was holding accuracy back."
+  ]
+ },
+ {
+  "date": "2026-10-23 · diversity check",
+  "title": "The catch: accurate hypernetworks produce near-copies of one network",
+  "text": [
+   "Two independently trained originals sit 26.1 apart in weight space, and averaging 10 of them adds +0.55 accuracy points over a single one. The DiT's samples are just as spread out (25.1) and a 10-sample ensemble adds +1.94 points, so diffusion generates genuinely different classifiers.",
+   "The hypernetworks lose this as they get more accurate: spread 9.0 for the baseline, 1.4 to 2.1 for D3 to D6, and ensemble gain at zero. D4 and D6 meet the accuracy bar, but their 100 samples are effectively one network with small perturbations. If you only need copies of one good model, training one classifier (12.7 s) is far cheaper than training the generator (10+ min).",
+   "So the real target is accuracy and diversity together. Two new families are queued: E2 adds explicit diversity pressure to the hypernetwork (a negative-correlation loss on predictions and a weight-space spread hinge set to the originals' spacing), and E3 fine-tunes the diverse DiT with the task loss on its own clean-weight predictions. Spread and ensemble gain are now logged for every run and shown in the scoreboard."
+  ]
+ },
+ {
+  "date": "2026-10-23 · runs hyper_kd09, hyper_deep8, hyper_nostage1",
+  "title": "D7-D9 · Ablations: depth helps, the zoo matters, heavier distillation does not",
+  "text": [
+   "D7 (distillation weight 0.9 instead of 0.7) scores 0.8888, no better than D3's 0.8891. D8 (8 hypernetwork blocks instead of 6) scores 0.8908 with 78% of samples at or above the bar, so extra capacity helps.",
+   "D9 removes the IMLE stage that pre-trains the hypernetwork on the zoo and trains it only on the task. It reaches 0.8874, 0.17 points below the otherwise identical D3. The zoo of trained originals is a real ingredient, not decoration: it gives the hypernetwork a starting point in the right region of weight space.",
+   "Every one of these hypernetwork variants still collapses to near-copies of one network (spread 1.4-2.3 vs 26 for the originals; ensemble gain about zero)."
+  ]
+ },
+ {
+  "date": "2026-10-23 · engineering",
+  "title": "Overnight throttling: D9 and D10 timings are invalid",
+  "text": [
+   "From about 01:30 to 10:30 the GPU ran near idle clocks (210 MHz, 19 W) while the battery drained from 99% to 62%, so D9 took 9.1 h instead of about 11 min and the first part of D10 was similarly slowed. Their accuracy numbers are valid; their generator training times and break-even counts are not, and should be read as roughly 11 min (D9) and 35 min (D10) at full power."
+  ]
+ },
+ {
+  "date": "2026-10-23 · run hyper_kd_20k",
+  "title": "D10 · Most accurate generator so far, still one network",
+  "text": [
+   "20,000 functional steps (D4 recipe) gives 0.8920 mean test accuracy: 90% of 100 samples at or above the bar, best 0.8934 (above the best original's 0.8921). Accuracy keeps rising with training budget but with shrinking returns: 0.8891 at 6k, 0.8906 at 12k, 0.8920 at 20k steps.",
+   "Diversity is unchanged (spread 1.48, ensemble gain +0.03 points). Its timing is unreliable because the first part of the run was throttled."
+  ]
+ },
+ {
+  "date": "2026-10-23 · run sane_r4",
+  "title": "B2 · SANE compresses classifiers almost losslessly; sampling is its weak point",
+  "text": [
+   "The SANE transformer autoencoder reconstructs the 10 originals at 0.8900 test accuracy (originals 0.8903), against 0.37 for p-diff's flat conv autoencoder. Tokenizing by neuron with layer/neuron/chunk positions is what makes weight compression work.",
+   "Sampling is the bottleneck. Per-token KDE draws, which mix tokens from different anchor models, give 0.778 mean with no selection. Four rounds of keeping the best of 1,000 by validation accuracy raises this to 0.8476 (range 0.835-0.863) at 56 ms per kept model. Its samples are moderately diverse (spread 12.5, ensemble gain +2.8 points): between the hypernetworks and the DiT.",
+   "Next idea (E4): instead of random KDE draws, train a hypernetwork that outputs SANE latents and push the task loss through the frozen decoder. Smoke test: 0.71 after only 10 training steps."
+  ]
+ },
+ {
+  "date": "2026-10-23 · run pdiff_ae10k",
+  "title": "A2 · A better autoencoder lifts p-diff almost one-for-one",
+  "text": [
+   "Training p-diff's autoencoder twice as long cut its error from 0.30 to 0.25 and raised the accuracy of reconstructed originals from 0.37 to 0.50; generated models rose with it, from 0.375 to 0.534 mean (best 0.67). This confirms the autoencoder is p-diff's ceiling, and the flat 1-D design is far from SANE's near-lossless 0.89."
+  ]
+ },
+ {
+  "date": "2026-10-23 · compare.py",
+  "title": "Generated weights are an excellent head start",
+  "text": [
+   "Training from scratch takes 9.1 s on average to reach the bar. Fine-tuning a single DiT sample (0.863 on its own) gets there in about 0.67 s, and the hypernetwork samples start at or just under the bar. SANE and p-diff samples, though, do not reach it within the 2-epoch fine-tuning budget.",
+   "Because the DiT's samples are genuinely different networks, 'sample a diverse starting point, then fine-tune briefly' could deliver both accuracy and diversity. E5 tests that by fine-tuning 100 samples together for 100, 300 or 1,000 steps, with random initializations put through the same fine-tune as a control."
+  ]
+ },
+ {
+  "date": "2026-10-23 · run sane (re-run)",
+  "title": "B · SANE baseline: selection effort barely matters",
+  "text": [
+   "The re-run baseline (2 rounds of 500 KDE draws) reconstructs the originals at 0.8899 and its kept samples score 0.8432 mean (0.7795 with no selection). B2's doubled effort (4 rounds of 1,000) only reaches 0.8476. Searching harder with random KDE draws gives diminishing returns, so the sampler itself is SANE's limit; E4 replaces it with a trained latent hypernetwork."
+  ]
+ },
+ {
+  "date": "2026-10-23 · runs x_dit_func, x_dit_func_g1",
+  "title": "E3 · Task-tuning the diffusion model keeps diversity but barely moves accuracy",
+  "text": [
+   "Fine-tuning the DiT for 4,000 steps with its diffusion loss plus a task loss on its own clean-weight prediction gives 0.8640 (weight 0.1) and 0.8647 (weight 1.0) mean, against 0.8627 before. Spread stays at about 25.7, as varied as real training, and an ensemble of 10 E3 samples scores 0.8939, above the bar and above any single original.",
+   "The diffusion loss keeps the model faithful to the zoo's distribution, which caps how far the task loss can move it."
+  ]
+ },
+ {
+  "date": "2026-10-23 · runs x_hyper_ncl, x_hyper_ncl2, x_hyper_spread, x_hyper_spread_ncl",
+  "title": "E2 · Forcing hypernetwork samples apart fails, and shows weight distance can be faked",
+  "text": [
+   "Negative correlation at weight 0.5 changes nothing (spread 2.2, ensemble gain 0): when all samples predict the same thing, its gradient is exactly zero, so it cannot break a collapse. At weight 2.0 it breaks it the wrong way, rewarding some samples for being deliberately wrong (mean 0.8465, worst 0.609).",
+   "The weight-space spread penalty pushes samples 50 apart, twice the distance between independently trained originals, yet a 10-sample ensemble still gains only +0.08 points. The hypernetwork moved weights that do not change predictions. Weight distance is a gameable stand-in for diversity; only functional measures such as ensemble gain count.",
+   "Suspected root cause: distillation trains every sample toward the same teacher function. E6 (hyper-bagging) gives each sample a different bootstrap view of the data instead, with and without distillation."
+  ]
+ },
+ {
+  "date": "2026-10-23 · run x_dit_guided_s02",
+  "title": "E1d · Gentle guidance: the best accurate-and-diverse result so far",
+  "text": [
+   "Lowering the task-loss guidance from 0.5 to 0.2 lifts the DiT's samples to 0.8806 mean (best 0.8872, worst 0.8655) at 0.125 s each, while keeping real diversity: spread 21.1 and a 10-sample ensemble gain of +1.05 points, more than the originals' +0.55.",
+   "This corrects the earlier conclusion that guidance only trims the tail: the first settings were simply too strong. A sweep around 0.2 and a combination with the task-tuned DiT from E3 are queued."
+  ]
+ },
+ {
+  "date": "2026-10-23 · runs x_sane_latent*",
+  "title": "E4 · A hypernetwork in SANE's latent space trains faster but lands in the same place",
+  "text": [
+   "Writing SANE's 64-value token codes and decoding them with the frozen SANE decoder, the latent hypernetwork reaches 0.8901 mean (49% of samples at or above the bar) in 9.4 min, against 13.9 min for the weight-space hypernetwork with the same recipe (D5, also 0.8901). The decoder already produces realistic weights, so the hypernetwork starts from 0.71 after stage 1.",
+   "It collapses the same way (spread 3.6, ensemble gain +0.07 points), and adding negative correlation changes nothing (E4b). A 10x stronger latent prior (E4c) trades accuracy for some real diversity, 0.8852 with +0.33 points of ensemble gain, almost exactly the point the original weight-space hypernetwork reached (0.8863, +0.34). The output space changes the speed, not the accuracy-diversity tradeoff; the training objective is what sets it."
+  ]
+ },
+ {
+  "date": "2026-10-23 · runs x_ft_*",
+  "title": "E5 · Diverse samples + a short batched fine-tune: 0.16 points from the bar, diversity intact",
+  "text": [
+   "All 100 DiT samples were fine-tuned together as one tensor (plain cross-entropy, Adam, shared image batch). After 1,000 steps they average 0.8887 (best 0.8928, 16% at or above the bar) at 0.24 s per classifier, 53x faster than training one. Their spread stays at 25.4, matching independently trained networks, and a 10-sample ensemble gains +0.47 points, close to the originals' +0.55. This is the first result that is both nearly as accurate as training and genuinely diverse.",
+   "The random-initialization control makes the generator's contribution clear: the same 100, 300 and 1,000-step fine-tunes from ordinary random weights reach only 0.721, 0.795 and 0.838. Even weak generators help: p-diff's 0.53 samples reach 0.8828 after 1,000 steps (+4.5 points over random) and SANE's reach 0.8841 after 300.",
+   "Queue 7 tries to close the last 0.16 points: longer fine-tunes, a separate image batch per model (like independent training runs), and starting from the gently guided samples (E1d, 0.8806) instead of plain DiT samples."
+  ]
+ },
+ {
+  "date": "2026-10-23 · guidance sweep",
+  "title": "E1e-h · Lighter guidance is better: scale 0.1 gives 0.8842",
+  "text": [
+   "Mean test accuracy by guidance scale: 0 (plain DiT) 0.8627, 0.1 0.8842, 0.2 0.8806, 0.3 0.8745, 0.5 0.8649, 1.0 0.8472. The peak is at a very light touch. At 0.1 the best sample (0.8905) clears the bar, the worst is 0.868, each takes 0.12 s, and a 10-sample ensemble still gains +0.79 points, more than the originals' +0.55.",
+   "Removing the 30 refinement steps at the end barely matters (0.8790 vs 0.8806 at scale 0.2), and neither does guiding from the first step (0.8797) or guiding the task-tuned E3 model (0.8799). The gain comes from light guidance during the last part of sampling. Scales 0.05 and 0.03, and batched fine-tunes starting from the scale-0.1 samples, are queued."
+  ]
+ },
+ {
+  "date": "2026-10-23 · runs x_hyper_bag*",
+  "title": "E6 · Hyper-bagging does not stop the collapse; distillation was not the cause",
+  "text": [
+   "Giving every generated classifier one of 32 (or 8) bootstrap reweightings of the training data, entered through a learned view embedding, leaves the samples near-identical: spread 2.6-4.6 and ensemble gain about zero in all three runs. Without distillation the mean is 0.8851; with it, 0.8904 (58% at or above the bar). Distillation is a free half point of accuracy, not the source of the collapse.",
+   "The explanation that fits every hypernetwork run: when the only objective is task loss averaged over random seeds, the optimum is to make every seed output the same best network, and different data views barely change that optimum. Diversity survives only when the objective explicitly matches a distribution of real models (diffusion training, or a strong IMLE prior), which is why the DiT-based routes stay diverse and the hypernetworks do not."
+  ]
+ },
+ {
+  "date": "2026-10-23 · queue 7 (x_ft_*_3000, *_ind)",
+  "title": "Diverse generators + 3,000-step fine-tune: 0.05 points from the bar",
+  "text": [
+   "Gently guided DiT samples fine-tuned for 3,000 steps with a separate image batch per model average 0.8898 (32% at or above the bar, worst 0.8870) at 0.38 s per classifier, 33x faster than training. Plain DiT samples with the same fine-tune reach 0.8895 with spread 26.0 and ensemble gain +0.52 points, essentially the diversity of ten independently trained networks.",
+   "The gap to the bar (0.0005) is now about 2 standard errors of the originals' mean. Independent batches per model barely matter (0.8895 vs 0.8892 shared), because the generated starting points are already diverse. The generator's contribution shrinks as fine-tuning grows, from +5 points at 1,000 steps to +2.7 at 3,000 (random-init control: 0.8623), so these results sit between 'generate' and 'train from a good start'. 6,000-step versions are queued."
+  ]
+ },
+ {
+  "date": "2026-10-23 · queue 8",
+  "title": "Guidance peaks near 0.05-0.1; long fine-tunes wash out the starting point",
+  "text": [
+   "Guidance scales 0.03, 0.05, 0.1 and 0.2 give 0.8828, 0.8839, 0.8842 and 0.8806 mean: the best setting is a very light touch around 0.05-0.1, with lower values drifting back toward the unguided 0.8627.",
+   "Fine-tuning the scale-0.1 samples for 3,000 steps gives 0.8898 with independent batches (35% at or above the bar) and 0.8894 with a shared batch, the same as starting from scale 0.2 (0.8898) and close to plain DiT samples (0.8895). At this length the fine-tune dominates and the better starting point no longer shows."
+  ]
+ },
+ {
+  "date": "2026-10-23 · queue 9",
+  "title": "Diverse generator + 6,000-step fine-tune matches the bar",
+  "text": [
+   "Scale-0.1 guided DiT samples fine-tuned for 6,000 steps average 0.89030 against a bar of 0.89027 (51% at or above it), with spread 21.9 and ensemble gain +0.40 points. Plain DiT samples with the same fine-tune reach 0.89002 with spread 26.8, and a 10-sample ensemble scores 0.8971, above the ensemble of the 10 originals (0.8958). Random initializations given the same fine-tune reach only 0.8755."
+  ]
+ },
+ {
+  "date": "2026-10-23 · fairness check",
+  "title": "Correction: the fine-tune route's big speed-ups came from batching, not the generator",
+  "text": [
+   "The batched fine-tunes train all 100 models at once on the GPU, but the originals' 12.7 s was measured one model at a time. Training 100 models from random weights together, with the originals' exact recipe (Adam 1e-3, cosine, 7,800 steps), takes 0.64 s per model and reaches 0.8899, the same as DiT + 6,000-step fine-tune (0.8900 at 0.64 s). The earlier '53x' and '20x' figures for the fine-tune route therefore measured batching, not the generator.",
+   "At equal batched time the generated starting points still help, but modestly: at about 0.24 s per model, DiT + 1,000 steps gives 0.8885 against 0.8806 for 3,000 steps from scratch, roughly a 2.4x saving to reach that accuracy, with full diversity. By the full schedule the advantage is gone.",
+   "The hypernetwork's claim survives the fair comparison: 0.8914-0.8920 at 1 ms per model is about 640x faster than batched training at the same accuracy. But its generator takes 10-35 min to train, which only pays off after roughly 1,000 classifiers against batched training, and its samples are near-copies of one network."
+  ]
+ }
+]

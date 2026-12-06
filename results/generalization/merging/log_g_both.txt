@@ -1,0 +1,56 @@
+MergeNet params 5.06M
+step 20 reg 0.4482 ce 1.8682 kd 10.0777  (3s)
+step 250 reg 0.4693 ce 0.7498 kd 3.2424  (33s)
+step 500 reg 0.4855 ce 0.4615 kd 2.1485  (67s)
+step 750 reg 0.4921 ce 0.4073 kd 1.8418  (100s)
+step 1000 reg 0.4957 ce 0.4032 kd 1.6526  (133s)
+  [step 1000] union VAL acc of 16 test-pair merges: mean 0.8633 min 0.8458
+step 1250 reg 0.4980 ce 0.3719 kd 1.5886  (167s)
+step 1500 reg 0.4901 ce 0.3048 kd 1.4375  (201s)
+step 1750 reg 0.4977 ce 0.3751 kd 1.5022  (234s)
+step 2000 reg 0.4928 ce 0.3334 kd 1.3711  (268s)
+  [step 2000] union VAL acc of 16 test-pair merges: mean 0.8785 min 0.8585
+step 2250 reg 0.4898 ce 0.3538 kd 1.2789  (301s)
+step 2500 reg 0.4889 ce 0.2322 kd 1.1592  (335s)
+step 2750 reg 0.4727 ce 0.2784 kd 1.0761  (368s)
+step 3000 reg 0.4696 ce 0.2741 kd 1.0185  (402s)
+  [step 3000] union VAL acc of 16 test-pair merges: mean 0.8820 min 0.8593
+step 3250 reg 0.4787 ce 0.3156 kd 1.0879  (436s)
+step 3500 reg 0.4753 ce 0.2327 kd 0.9938  (470s)
+step 3750 reg 0.4717 ce 0.2531 kd 0.9728  (505s)
+step 4000 reg 0.4649 ce 0.2495 kd 0.9328  (539s)
+  [step 4000] union VAL acc of 16 test-pair merges: mean 0.8811 min 0.8568
+step 4250 reg 0.4647 ce 0.2433 kd 0.7925  (574s)
+step 4500 reg 0.4513 ce 0.1880 kd 0.8122  (608s)
+step 4750 reg 0.4579 ce 0.2150 kd 0.7821  (643s)
+step 5000 reg 0.4557 ce 0.1988 kd 0.7752  (677s)
+  [step 5000] union VAL acc of 16 test-pair merges: mean 0.8789 min 0.8487
+step 5250 reg 0.4607 ce 0.1795 kd 0.7256  (712s)
+step 5500 reg 0.4458 ce 0.2068 kd 0.6608  (746s)
+step 5750 reg 0.4520 ce 0.2022 kd 0.6847  (781s)
+step 6000 reg 0.4472 ce 0.2069 kd 0.7189  (815s)
+  [step 6000] union VAL acc of 16 test-pair merges: mean 0.8793 min 0.8523
+step 6250 reg 0.4456 ce 0.2160 kd 0.6667  (850s)
+step 6500 reg 0.4437 ce 0.1908 kd 0.6742  (884s)
+step 6750 reg 0.4503 ce 0.1908 kd 0.6145  (917s)
+step 7000 reg 0.4460 ce 0.1650 kd 0.5979  (951s)
+  [step 7000] union VAL acc of 16 test-pair merges: mean 0.8737 min 0.8418
+step 7250 reg 0.4456 ce 0.1893 kd 0.6023  (985s)
+step 7500 reg 0.4464 ce 0.1741 kd 0.5847  (1018s)
+step 7750 reg 0.4380 ce 0.2256 kd 0.6118  (1052s)
+step 8000 reg 0.4471 ce 0.1664 kd 0.6064  (1085s)
+  [step 8000] union VAL acc of 16 test-pair merges: mean 0.8740 min 0.8367
+step 8250 reg 0.4414 ce 0.1670 kd 0.5537  (1119s)
+step 8500 reg 0.4409 ce 0.2312 kd 0.6214  (1152s)
+step 8750 reg 0.4323 ce 0.1834 kd 0.6103  (1186s)
+step 9000 reg 0.4444 ce 0.1528 kd 0.5373  (1219s)
+  [step 9000] union VAL acc of 16 test-pair merges: mean 0.8715 min 0.8379
+step 9250 reg 0.4352 ce 0.1569 kd 0.5210  (1253s)
+step 9500 reg 0.4428 ce 0.2110 kd 0.5425  (1286s)
+step 9750 reg 0.4447 ce 0.1268 kd 0.5398  (1320s)
+step 10000 reg 0.4410 ce 0.2332 kd 0.5868  (1353s)
+  [step 10000] union VAL acc of 16 test-pair merges: mean 0.8709 min 0.8339
+LOGGED {"time": "2026-10-24T16:38:53", "name": "g_both", "kind": "generator", "note": "regression to C_ij + CE + parent distillation", "gen_train_time": 1353.3662224000145, "time_per_model": 0.004230939062381367, "time_single": 0.00617380000767298, "n": 64, "union_acc": 0.8685851097106934, "union_std": 0.01247042790055275, "union_min": 0.830049991607666, "union_max": 0.8893499970436096, "mnist_acc": 0.9253953099250793, "fmnist_acc": 0.8117749691009521, "faithful_A": 0.5346779823303223, "faithful_B": 0.5069555044174194, "agree_own_A": 0.9392905831336975, "agree_other_A": 0.9379891157150269, "agree_own_B": 0.8546327352523804, "agree_other_B": 0.8526515960693359, "pair_agree": 0.8437522053718567, "ens10_acc": 0.9157499670982361, "ens10_gain": 0.05162501335144043}
+LOGGED {"time": "2026-10-24T16:38:54", "name": "g_both_ft_100", "kind": "generator+ft", "note": "g_both merges + 100 steps of joint training", "steps": 100, "base": "g_both", "time_per_model": 0.013257509374852816, "n": 64, "union_acc": 0.916098415851593, "union_std": 0.0013529201969504356, "union_min": 0.9125999808311462, "union_max": 0.9188500046730042, "mnist_acc": 0.9667671322822571, "fmnist_acc": 0.8654296398162842, "faithful_A": 0.5564335584640503, "faithful_B": 0.5130496621131897, "agree_own_A": 0.9746140241622925, "agree_other_A": 0.9726125001907349, "agree_own_B": 0.9173187613487244, "agree_other_B": 0.9146718978881836, "pair_agree": 0.9385433793067932, "ens10_acc": 0.9284499883651733, "ens10_gain": 0.012240111827850342}
+LOGGED {"time": "2026-10-24T16:38:56", "name": "g_both_ft_300", "kind": "generator+ft", "note": "g_both merges + 300 steps of joint training", "steps": 300, "base": "g_both", "time_per_model": 0.030569092187306524, "n": 64, "union_acc": 0.9223788380622864, "union_std": 0.000996852875687182, "union_min": 0.9197999835014343, "union_max": 0.9242499470710754, "mnist_acc": 0.9713842868804932, "fmnist_acc": 0.8733733892440796, "faithful_A": 0.5610640645027161, "faithful_B": 0.5172274112701416, "agree_own_A": 0.978932797908783, "agree_other_A": 0.9767781496047974, "agree_own_B": 0.9284640550613403, "agree_other_B": 0.9253952503204346, "pair_agree": 0.9520444273948669, "ens10_acc": 0.9303500056266785, "ens10_gain": 0.008095085620880127}
+LOGGED {"time": "2026-10-24T16:39:02", "name": "g_both_ft_1000", "kind": "generator+ft", "note": "g_both merges + 1000 steps of joint training", "steps": 1000, "base": "g_both", "time_per_model": 0.09203918281264123, "n": 64, "union_acc": 0.9270100593566895, "union_std": 0.0009614405571483076, "union_min": 0.9248499870300293, "union_max": 0.929349958896637, "mnist_acc": 0.975039005279541, "fmnist_acc": 0.8789812326431274, "faithful_A": 0.5634483098983765, "faithful_B": 0.5210579037666321, "agree_own_A": 0.9825765490531921, "agree_other_A": 0.9803093671798706, "agree_own_B": 0.9376890063285828, "agree_other_B": 0.9342203140258789, "pair_agree": 0.9603810906410217, "ens10_acc": 0.9334499835968018, "ens10_gain": 0.006420016288757324}

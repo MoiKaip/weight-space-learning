@@ -1,0 +1,9 @@
+[20:40:14] cnn_c: 122,570 parameters, 682 tokens, 6000 steps
+[20:43:28] originals: test [0.7491999864578247, 0.7498999834060669, 0.7493000030517578, 0.7508999705314636, 0.7522000074386597, 0.75, 0.7471999526023865, 0.7407000064849854, 0.7386999726295471, 0.7500999569892883] -> bar 0.7478
+[20:43:48] one network alone: 21.0 s; 10 together: 191.2 s
+[20:43:48] aligning originals and snapshots to original 0
+[20:43:49] midpoint of originals 0,1: raw 0.1654, aligned 0.6480; mean distance raw 29.3 aligned 27.6
+[20:43:57] [cnn_c/zoo] n=10 test mean 0.7478 max 0.7522 min 0.7387 | bar 0.7478200197219849 | div {'spread_l2': 29.348567962646484, 'ens10_acc': 0.7975999712944031, 'ens10_gain': 0.04977995157241821} | {'gen_train_time': 0.0, 'sample_time_per_model': 20.95692060003057, 'sample_time_single': 20.95692060003057}
+[21:02:24] [cnn_c/scratch_full] n=50 test mean 0.7462 max 0.7545 min 0.7370 | bar 0.7478200197219849 | div {'spread_l2': 29.25396728515625, 'ens10_acc': 0.7906999588012695, 'ens10_gain': 0.0440099835395813} | {'gen_train_time': 0.0, 'sample_time_per_model': 21.98068985800026, 'sample_time_single': 20.95692060003057}
+[21:05:36] [cnn_c/scratch_1k] n=50 test mean 0.6167 max 0.6367 min 0.6001 | bar 0.7478200197219849 | div {'spread_l2': 17.636558532714844, 'ens10_acc': 0.6385999917984009, 'ens10_gain': 0.019869983196258545} | {'gen_train_time': 0.0, 'sample_time_per_model': 3.6937950180005283, 'sample_time_single': 3.4928201000050954}
+[22:17:26] [cnn_c/kd_full] n=50 test mean 0.7536 max 0.7591 min 0.7467 | bar 0.7478200197219849 | div {'spread_l2': 24.65980339050293, 'ens10_acc': 0.769599974155426, 'ens10_gain': 0.016460001468658447} | {'gen_train_time': 0.0, 'sample_time_per_model': 86.05473778199986, 'sample_time_single': 20.95692060003057}

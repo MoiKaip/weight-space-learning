@@ -1,0 +1,7 @@
+[fair_body_masked] 44 tasks, mean balanced acc 0.9715
+[fair_body_proto] 198 tasks, mean balanced acc 0.8893
+[fair_body_probe] 198 tasks, mean balanced acc 0.9338
+[fair_body_ft100] 198 tasks, mean balanced acc 0.9096
+[fair_scratch_1k] 198 tasks, mean balanced acc 0.8848
+[fair_scratch_5k] 198 tasks, mean balanced acc 0.8905
+fair baselines done

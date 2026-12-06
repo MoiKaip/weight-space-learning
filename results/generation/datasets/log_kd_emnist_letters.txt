@@ -1,0 +1,2 @@
+[emnist_letters/scratch_kd_3000] n=100 test mean 0.8824 max 0.8867 min 0.8779 | bar 0.9071 | {"spread_l2": 31.6202, "ens10_acc": 0.892, "ens10_gain": 0.0102}
+[emnist_letters/scratch_kd_full] n=100 test mean 0.9112 max 0.9136 min 0.9064 | bar 0.9071 | {"spread_l2": 40.9823, "ens10_acc": 0.9161, "ens10_gain": 0.0049}

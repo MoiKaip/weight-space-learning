@@ -1,0 +1,10 @@
+step 500 diff 0.3949 task 0.3742
+step 1000 diff 0.3750 task 0.3392
+step 1500 diff 0.3784 task 0.2620
+step 2000 diff 0.3267 task 0.2520
+step 2500 diff 0.3481 task 0.2120
+step 3000 diff 0.3358 task 0.1958
+step 3500 diff 0.3280 task 0.1778
+step 4000 diff 0.2800 task 0.1810
+[x_dit_func] n=100  test mean 0.8640  median 0.8759  max 0.8869  min 0.7700  | val mean 0.8699  >=zoo-mean 0.00
+[x_dit_func] timings {'gen_train_time': 1927.363030299981, 'finetune_time': 268.61242910000146, 'sample_time_per_model': 0.13101262599993788, 'sample_time_single': 0.5094840000019758}

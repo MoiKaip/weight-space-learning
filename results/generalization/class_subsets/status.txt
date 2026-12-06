@@ -1,0 +1,95 @@
+2026-10-28 19:39:59 ===== phase 4 queue start =====
+2026-10-28 19:39:59 start tasks
+2026-10-28 19:40:06 done  tasks (exit 0)
+2026-10-28 19:40:06 start zoo_ft
+2026-10-28 19:42:58 done  zoo_ft (exit 0)
+2026-10-28 19:42:58 start tokens
+2026-10-28 19:43:20 done  tokens (exit 0)
+2026-10-28 19:43:20 start baselines
+2026-10-28 19:48:42 done  baselines (exit 0)
+2026-10-28 19:48:42 start hyper
+2026-10-28 20:07:54 done  hyper (exit 0)
+2026-10-28 20:07:54 start tf
+2026-10-28 20:26:48 done  tf (exit 0)
+2026-10-28 20:26:48 start tf_staged
+2026-10-28 20:47:25 done  tf_staged (exit 0)
+2026-10-28 20:47:25 start summary1
+2026-10-28 20:47:28 done  summary1 (exit 0)
+2026-10-28 20:47:28 start tf_staged_all
+2026-10-28 21:07:43 done  tf_staged_all (exit 0)
+2026-10-28 21:07:43 start hyper_all
+2026-10-28 21:26:55 done  hyper_all (exit 0)
+2026-10-28 21:26:55 start ab_noramp
+2026-10-28 21:48:05 done  ab_noramp (exit 0)
+2026-10-28 21:48:05 start ab_inp
+2026-10-28 23:20:43 queue stopped by request after ab_inp (remaining staged ablations dropped: plateau confound)
+2026-10-28 23:33:01 done  ab_inp (queue shell had been stopped; finished on its own)
+2026-10-28 23:33:01 start diag_staged_none
+2026-10-28 23:38:25 done  diag_staged_none (exit 0)
+2026-10-28 23:38:25 start diag_staged_allclass
+2026-10-28 23:43:48 done  diag_staged_allclass (exit 0)
+2026-10-28 23:43:49 start diag_staged_random
+2026-10-28 23:49:11 done  diag_staged_random (exit 0)
+2026-10-28 23:49:13 start diag_tf_allclass
+2026-10-28 23:54:12 done  diag_tf_allclass (exit 0)
+2026-10-28 23:54:12 ===== diagnostics finished =====
+2026-10-29 11:36:00 ===== phase 4b queue start (shared starting body) =====
+2026-10-29 11:36:00 start tf_base
+2026-10-29 11:43:31 done  tf_base (exit 0)
+2026-10-29 11:43:31 start tf_staged_base
+2026-10-29 11:51:46 done  tf_staged_base (exit 0)
+2026-10-29 11:51:47 start hyper_base
+2026-10-29 11:59:49 done  hyper_base (exit 0)
+2026-10-29 11:59:49 start tf_staged_rbase
+2026-10-29 12:08:04 done  tf_staged_rbase (exit 0)
+2026-10-29 12:08:04 start tf_headonly
+2026-10-29 12:15:44 done  tf_headonly (exit 0)
+2026-10-29 12:15:44 start tf_staged_headonly
+2026-10-29 12:23:53 done  tf_staged_headonly (exit 0)
+2026-10-29 12:23:53 start summary_b1
+2026-10-29 12:23:57 done  summary_b1 (exit 0)
+2026-10-29 12:23:57 start tf_base_all
+2026-10-29 12:31:29 done  tf_base_all (exit 0)
+2026-10-29 12:31:29 start tf_staged_base_all
+2026-10-29 12:39:28 done  tf_staged_base_all (exit 0)
+2026-10-29 12:39:28 start b_noramp
+2026-10-29 12:47:50 done  b_noramp (exit 0)
+2026-10-29 12:47:50 start b_inp
+2026-10-29 12:55:49 done  b_inp (exit 0)
+2026-10-29 12:55:49 start b_hid
+2026-10-29 13:04:08 done  b_hid (exit 0)
+2026-10-29 13:04:08 start b_id
+2026-10-29 13:12:27 done  b_id (exit 0)
+2026-10-29 13:12:27 start b_noinfo
+2026-10-29 13:20:31 done  b_noinfo (exit 0)
+2026-10-29 13:20:31 start b_kd0
+2026-10-29 13:28:34 done  b_kd0 (exit 0)
+2026-10-29 13:28:34 start b_ftsrc
+2026-10-29 13:36:44 done  b_ftsrc (exit 0)
+2026-10-29 13:36:44 start tf_staged_base_30k
+2026-10-29 13:56:50 done  tf_staged_base_30k (exit 0)
+2026-10-29 13:56:50 start summary_b
+2026-10-29 13:56:53 done  summary_b (exit 0)
+2026-10-29 13:56:53 ===== phase 4b queue finished =====
+2026-10-29 18:55:30 ===== phase 4c queue start (fair test) =====
+2026-10-29 18:55:30 start fair_prep
+2026-10-29 18:57:33 done  fair_prep (exit 0)
+2026-10-29 18:57:33 start fair_baselines
+2026-10-29 19:03:57 done  fair_baselines (exit 0)
+2026-10-29 19:03:57 start fair_tf
+2026-10-29 19:39:35 done  fair_tf (exit 0)
+2026-10-29 19:39:35 start fair_tf_staged
+2026-10-29 20:18:40 done  fair_tf_staged (exit 0)
+2026-10-29 20:18:40 start fair_tf_px
+2026-10-29 20:55:25 done  fair_tf_px (exit 0)
+2026-10-29 20:55:25 start fair_summary1
+2026-10-29 20:55:29 done  fair_summary1 (exit 0)
+2026-10-29 20:55:29 start fair_base
+2026-10-29 21:15:23 done  fair_base (exit 0)
+2026-10-29 21:15:23 start fair_headonly
+2026-10-29 21:35:12 done  fair_headonly (exit 0)
+2026-10-29 21:35:12 start fair_rbase
+2026-10-29 21:55:12 done  fair_rbase (exit 0)
+2026-10-29 21:55:12 start fair_summary
+2026-10-29 21:55:15 done  fair_summary (exit 0)
+2026-10-29 21:55:15 ===== phase 4c queue finished =====

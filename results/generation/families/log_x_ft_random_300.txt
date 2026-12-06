@@ -1,0 +1,2 @@
+[x_ft_random_300] n=100  test mean 0.7947  median 0.7944  max 0.8012  min 0.7877  | val mean 0.8032  >=zoo-mean 0.00
+[x_ft_random_300] timings {'gen_train_time': 0.0, 'sample_time_per_model': 0.026448393000027864, 'sample_time_single': 2.6448393000027863, 'finetune_time_total': 2.6448393000027863, 'finetune_steps': 300}

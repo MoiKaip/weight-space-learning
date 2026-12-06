@@ -1,0 +1,9 @@
+[02:58:50] mnist: done
+[02:58:53] fmnist: done
+[02:58:55] kmnist: done
+[02:59:00] emnist_letters: done
+[02:59:05] emnist_balanced: done
+[02:59:25] cnn_f: done
+[03:00:28] cnn_c: done
+[03:00:33] mlp_c: done
+[03:00:33] saved results/stats.json and stats.md

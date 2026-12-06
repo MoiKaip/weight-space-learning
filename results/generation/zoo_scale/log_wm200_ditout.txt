@@ -1,0 +1,15 @@
+DiT params: 7.5M, train samples 2200, loss = outputs (T=2.0, ce=0.0) + 0.0 x weights
+step 500 out-loss 0.3823  x0_hat train-acc 0.892  weight error (not trained) 0.600
+step 1000 out-loss 0.2848  x0_hat train-acc 0.851  weight error (not trained) 0.676
+step 1500 out-loss 0.2152  x0_hat train-acc 0.928  weight error (not trained) 0.843
+step 2000 out-loss 0.1502  x0_hat train-acc 0.931  weight error (not trained) 0.648
+step 2500 out-loss 0.1618  x0_hat train-acc 0.927  weight error (not trained) 0.963
+step 3000 out-loss 0.1376  x0_hat train-acc 0.921  weight error (not trained) 0.986
+step 3500 out-loss 0.0982  x0_hat train-acc 0.940  weight error (not trained) 0.940
+step 4000 out-loss 0.0983  x0_hat train-acc 0.926  weight error (not trained) 0.939
+step 4500 out-loss 0.0879  x0_hat train-acc 0.935  weight error (not trained) 0.882
+step 5000 out-loss 0.0751  x0_hat train-acc 0.930  weight error (not trained) 1.000
+step 5500 out-loss 0.0769  x0_hat train-acc 0.958  weight error (not trained) 0.996
+step 6000 out-loss 0.0859  x0_hat train-acc 0.920  weight error (not trained) 1.022
+[wm200_ditout] n=100  test mean 0.8546  median 0.8554  max 0.8637  min 0.8397  | val mean 0.8629  >=zoo-mean 0.00
+[wm200_ditout] timings {'gen_train_time': 6055.9824028, 'sample_time_per_model': 0.6162543840002036, 'sample_time_single': 2.17135140002938}

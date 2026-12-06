@@ -1,0 +1,22 @@
+[
+ {
+  "title": "A hypernetwork matches trained accuracy about 640x faster per model, even against batched training.",
+  "text": "The zoo-primed hypernetwork (D) writes a full classifier in one forward pass: 0.8914 (D6) to 0.8920 (D10) mean test accuracy against 0.8903 for the trained originals, at about 1 ms per classifier. Training 100 models together on the GPU takes 0.64 s each, training one alone 12.7 s. The generator itself takes 10-35 minutes to train, so it only pays off when you need on the order of a thousand classifiers."
+ },
+ {
+  "title": "But accurate hypernetworks make near-copies of one network, and that seems built in.",
+  "text": "Their samples sit 1.5-4 apart in weight space against 26 for independently trained originals, and averaging 10 of them gains nothing. Forcing samples apart in weight space, rewarding disagreement, working in SANE's latent space and training each sample on different data all failed: a generator trained only on average task loss is best off making one network for every seed."
+ },
+ {
+  "title": "Diffusion keeps real diversity; with a fine-tune it matches the bar, but only modestly faster than fair training.",
+  "text": "The weight DiT's samples are as varied as independent training. Light task-loss guidance lifts them to 0.884 and a 6,000-step batched fine-tune to 0.8903, with ensembles beating the originals' ensemble. Against 100 models trained together from scratch, the honest speed-up is about 2x at short budgets and none at the full schedule; earlier, larger figures for this route compared against one-at-a-time training and are corrected in the findings log."
+ },
+ {
+  "title": "How you represent the weights matters more than which generative model you use.",
+  "text": "p-diff's flat 1-D autoencoder loses too much (reconstructed originals score only 0.37-0.50), so everything built on it fails. SANE's neuron-token transformer autoencoder is almost lossless (0.8900), and the token-based DiT and hypernetworks work well. Git Re-Basin alignment is what makes those tokens consistent across runs, and the zoo is a real ingredient: the hypernetwork without zoo pre-training loses 0.17 points."
+ },
+ {
+  "title": "Overall answer for the capstone question.",
+  "text": "Yes, a network can produce classifiers as accurate as trained ones far faster, but in this setting the fast route (hypernetwork) gives one network many times over, and the diverse route (diffusion + fine-tune) is only modestly faster than training models in parallel. Getting both at once remains the open problem; every attempt and its numbers are below."
+ }
+]

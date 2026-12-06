@@ -1,0 +1,20 @@
+{
+  "zoo_acc_mean": 0.8058586666666666,
+  "zoo_acc_max": 0.8874,
+  "random_acc_mean": 0.09788399677723646,
+  "tags": {
+    "contrastive": {
+      "gen_acc_mean": 0.4687079882621765,
+      "gen_acc_max": 0.7175999879837036,
+      "gen_acc_std": 0.12628965469944164,
+      "mean_max_sim": 0.5293187734319935,
+      "interp_min_acc": 0.7538999915122986
+    },
+    "recononly": {
+      "gen_acc_mean": 0.48025198742747305,
+      "gen_acc_max": 0.8043999671936035,
+      "gen_acc_std": 0.16013606207521408,
+      "mean_max_sim": 0.5270059153516944
+    }
+  }
+}

@@ -1,0 +1,3 @@
+max acc change after permutation: 0.0
+mean L2^2 to ref: before 986.0  after 572.9  (41.9% lower)
+midpoint acc  raw 0.5984  aligned 0.8662

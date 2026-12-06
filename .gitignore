@@ -1,0 +1,22 @@
+# heavy, regenerable outputs (zoos, generators, generated weights) and datasets
+work/
+data/
+*.pt
+*.pth
+*.npz
+
+# reproductions and smoke tests write here, never into the committed results/
+results_repro/
+results_smoke/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,11 @@
+2026-10-24 15:31:40 start g_reg
+2026-10-24 15:53:39 done  g_reg (exit 0)
+2026-10-24 15:53:39 start g_func
+2026-10-24 16:16:13 done  g_func (exit 0)
+2026-10-24 16:16:13 start g_both
+2026-10-24 16:39:03 done  g_both (exit 0)
+2026-10-24 16:39:03 start g_both_nores
+2026-10-24 17:02:16 done  g_both_nores (exit 0)
+2026-10-24 17:02:16 start g_ce
+2026-10-24 17:25:12 done  g_ce (exit 0)
+2026-10-24 17:25:12 queue 1 finished

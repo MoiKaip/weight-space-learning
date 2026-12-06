@@ -1,0 +1,26 @@
+spread target (median normalized distance between originals): 466.2
+HyperNet params 7.6M
+s1 step 500 imle 0.9911  t=49s
+s1 step 1000 imle 0.9847  t=98s
+s1 step 1500 imle 0.9872  t=147s
+  [after_stage1] val acc of 32 samples: mean 0.1018 min 0.0954
+s2 step 500 ce 7.9849 imle 2.5412  t=189s
+s2 step 1000 ce 6.1078 imle 3.6046  t=231s
+  [s2_1000] val acc of 32 samples: mean 0.4688 min 0.4303
+s2 step 1500 ce 2.7107 imle 2.7685  t=274s
+s2 step 2000 ce 1.5113 imle 2.2477  t=316s
+  [s2_2000] val acc of 32 samples: mean 0.7920 min 0.7863
+s2 step 2500 ce 1.2314 imle 2.2016  t=359s
+s2 step 3000 ce 0.7254 imle 2.1132  t=403s
+  [s2_3000] val acc of 32 samples: mean 0.8379 min 0.8344
+s2 step 3500 ce 0.5831 imle 2.0616  t=446s
+s2 step 4000 ce 0.4372 imle 2.0464  t=490s
+  [s2_4000] val acc of 32 samples: mean 0.8589 min 0.8567
+s2 step 4500 ce 0.4407 imle 2.0924  t=536s
+s2 step 5000 ce 0.4288 imle 2.1109  t=580s
+  [s2_5000] val acc of 32 samples: mean 0.8634 min 0.8615
+s2 step 5500 ce 0.3545 imle 2.0463  t=623s
+s2 step 6000 ce 0.4522 imle 2.0119  t=667s
+  [s2_6000] val acc of 32 samples: mean 0.8659 min 0.8640
+[raw200aug_hyper] n=100  test mean 0.8582  median 0.8582  max 0.8601  min 0.8563  | val mean 0.8661  >=zoo-mean 0.00
+[raw200aug_hyper] timings {'gen_train_time': 667.1489006000338, 'sample_time_per_model': 0.0010471940005663783, 'sample_time_single': 0.016022800002247095}

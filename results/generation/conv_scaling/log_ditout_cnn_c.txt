@@ -1,0 +1,19 @@
+[22:58:17] cnn_c output-loss DiT 7.51M params, 110 training networks, bar 0.7478
+[23:00:18] step 500 loss 1.8788 x0_hat batch acc 0.595
+[23:02:19] step 1000 loss 1.2734 x0_hat batch acc 0.675
+[23:04:21] step 1500 loss 1.1961 x0_hat batch acc 0.712
+[23:06:22] step 2000 loss 0.8632 x0_hat batch acc 0.755
+[23:08:23] step 2500 loss 0.6950 x0_hat batch acc 0.787
+[23:10:23] step 3000 loss 0.8236 x0_hat batch acc 0.771
+[23:12:31] step 3500 loss 0.6591 x0_hat batch acc 0.808
+[23:14:53] step 4000 loss 0.6247 x0_hat batch acc 0.798
+[23:17:15] step 4500 loss 0.6722 x0_hat batch acc 0.773
+[23:19:40] step 5000 loss 0.5664 x0_hat batch acc 0.777
+[23:21:53] step 5500 loss 0.6168 x0_hat batch acc 0.778
+[23:23:59] step 6000 loss 0.5312 x0_hat batch acc 0.837
+[23:26:03] step 6500 loss 0.5200 x0_hat batch acc 0.838
+[23:28:06] step 7000 loss 0.5051 x0_hat batch acc 0.828
+[23:30:12] step 7500 loss 0.5167 x0_hat batch acc 0.800
+[23:32:18] step 8000 loss 0.5495 x0_hat batch acc 0.818
+[23:32:43] [cnn_c/ditout] n=100 test mean 0.6399 max 0.6719 min 0.5968 | bar 0.7478200197219849 | div {'spread_l2': 26.297748565673828, 'ens10_acc': 0.7116999626159668, 'ens10_gain': 0.06735998392105103} | {'gen_train_time': 2040.8333575999714, 'sample_time_per_model': 0.08718484400014859, 'sample_time_single': 0.26882530003786087}
+[23:39:19] [cnn_c/ditout_ft1000] n=100 test mean 0.7479 max 0.7547 min 0.7412 | bar 0.7478200197219849 | div {'spread_l2': 26.057790756225586, 'ens10_acc': 0.78329998254776, 'ens10_gain': 0.03435999155044556} | {'gen_train_time': 2040.8333575999714, 'sample_time_per_model': 3.9009045990003504, 'sample_time_single': None}

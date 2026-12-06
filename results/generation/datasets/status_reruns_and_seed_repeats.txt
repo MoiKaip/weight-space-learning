@@ -1,0 +1,57 @@
+2026-11-03 19:50:06 ===== phase 5 queue start =====
+2026-11-03 19:50:06 start am200_hyper
+2026-11-03 20:00:58 done  am200_hyper (exit 0)
+2026-11-03 20:00:58 start raw200aug_hyper
+2026-11-03 20:12:12 done  raw200aug_hyper (exit 0)
+2026-11-03 20:12:12 start raw200aug_dit
+2026-11-03 20:28:10 ===== PAUSED by Graham; raw200aug_dit interrupted (will re-run from scratch) =====
+2026-11-03 20:45:29 ===== phase 5 queue start =====
+2026-11-03 20:45:29 skip  am200_hyper (already done)
+2026-11-03 20:45:29 skip  raw200aug_hyper (already done)
+2026-11-03 20:45:29 start raw200aug_dit
+2026-11-03 21:45:14 done  raw200aug_dit (exit 0)
+2026-11-03 21:45:14 start raw200aug_dit_g01
+2026-11-03 21:45:35 done  raw200aug_dit_g01 (exit 0)
+2026-11-03 21:45:35 start raw200aug_dit_g01_ft1000
+2026-11-03 21:45:48 done  raw200aug_dit_g01_ft1000 (exit 0)
+2026-11-03 21:45:49 start wm50_pdiff
+2026-11-03 23:34:15 done  wm50_pdiff (exit 0)
+2026-11-03 23:34:15 start hyper_12k_s1_mnist
+2026-11-03 23:44:03 done  hyper_12k_s1_mnist (exit 0)
+2026-11-03 23:44:03 start hyper_12k_s1_fmnist
+2026-11-03 23:53:52 done  hyper_12k_s1_fmnist (exit 0)
+2026-11-03 23:53:52 start hyper_12k_s1_kmnist
+2026-11-04 00:03:42 done  hyper_12k_s1_kmnist (exit 0)
+2026-11-04 00:03:42 start hyper_12k_s1_emnist_letters
+2026-11-04 07:52:37 done  hyper_12k_s1_emnist_letters (exit 0)
+2026-11-04 07:52:37 start hyper_12k_s1_emnist_balanced
+2026-11-04 08:02:39 done  hyper_12k_s1_emnist_balanced (exit 0)
+2026-11-04 08:02:39 start hyper_12k_s2_mnist
+2026-11-04 08:12:53 done  hyper_12k_s2_mnist (exit 0)
+2026-11-04 08:12:53 start hyper_12k_s2_fmnist
+2026-11-04 08:22:56 done  hyper_12k_s2_fmnist (exit 0)
+2026-11-04 08:22:56 start hyper_12k_s2_kmnist
+2026-11-04 08:33:30 done  hyper_12k_s2_kmnist (exit 0)
+2026-11-04 08:33:30 start hyper_12k_s2_emnist_letters
+2026-11-04 08:44:08 done  hyper_12k_s2_emnist_letters (exit 0)
+2026-11-04 08:44:08 start hyper_12k_s2_emnist_balanced
+2026-11-04 08:51:06 ===== PAUSED by Graham; hyper_12k_s2_emnist_balanced interrupted (re-runs on resume) =====
+2026-11-04 11:45:12 ===== phase 5 queue start =====
+2026-11-04 11:45:13 skip  am200_hyper (already done)
+2026-11-04 11:45:13 skip  raw200aug_hyper (already done)
+2026-11-04 11:45:13 skip  raw200aug_dit (already done)
+2026-11-04 11:45:13 skip  raw200aug_dit_g01 (already done)
+2026-11-04 11:45:13 skip  raw200aug_dit_g01_ft1000 (already done)
+2026-11-04 11:45:13 skip  wm50_pdiff (already done)
+2026-11-04 11:45:13 skip  hyper_12k_s1_mnist (already done)
+2026-11-04 11:45:13 skip  hyper_12k_s1_fmnist (already done)
+2026-11-04 11:45:13 skip  hyper_12k_s1_kmnist (already done)
+2026-11-04 11:45:13 skip  hyper_12k_s1_emnist_letters (already done)
+2026-11-04 11:45:13 skip  hyper_12k_s1_emnist_balanced (already done)
+2026-11-04 11:45:13 skip  hyper_12k_s2_mnist (already done)
+2026-11-04 11:45:13 skip  hyper_12k_s2_fmnist (already done)
+2026-11-04 11:45:13 skip  hyper_12k_s2_kmnist (already done)
+2026-11-04 11:45:13 skip  hyper_12k_s2_emnist_letters (already done)
+2026-11-04 11:45:14 start hyper_12k_s2_emnist_balanced
+2026-11-04 11:55:17 done  hyper_12k_s2_emnist_balanced (exit 0)
+2026-11-04 11:55:17 ===== phase 5 queue finished =====

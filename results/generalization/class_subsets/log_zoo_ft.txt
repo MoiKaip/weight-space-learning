@@ -1,0 +1,7 @@
+[mnist] zoo 0.9800 -> ft1000 0.9799  (2.9s for 10)
+[fmnist] zoo 0.8902 -> ft1000 0.8903  (2.5s for 10)
+[kmnist] zoo 0.8959 -> ft1000 0.8954  (2.6s for 10)
+[emnist_letters] zoo 0.9071 -> ft1000 0.9066  (2.5s for 10)
+[emnist_balanced] zoo 0.8400 -> ft1000 0.8391  (2.5s for 10)
+[allclass] 5 x 784-128-64-103, 57420 steps
+[allclass] 103-way test acc 0.7040 -> ft1000 0.7028  (138s + 2s)

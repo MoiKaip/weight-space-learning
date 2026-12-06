@@ -1,0 +1,12 @@
+# Versions the experiments were run with (Python 3.11, CUDA 12.4 build of PyTorch).
+# Install PyTorch for your CUDA version first if needed: https://pytorch.org/get-started/locally/
+torch==2.6.0
+torchvision==0.21.0
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+
+# only for the prototype (P0): latent-space plots
+pandas
+umap-learn

@@ -1,0 +1,4802 @@
+{
+ "holdout": [
+  7,
+  19,
+  28,
+  42,
+  53,
+  55,
+  68,
+  72,
+  75,
+  82,
+  84,
+  93
+ ],
+ "holdout_names": [
+  "mnist:7",
+  "fmnist:Ankle boot",
+  "kmnist:re",
+  "emnist_letters:m",
+  "emnist_letters:x",
+  "emnist_letters:z",
+  "emnist_balanced:C",
+  "emnist_balanced:G",
+  "emnist_balanced:J",
+  "emnist_balanced:Q",
+  "emnist_balanced:S",
+  "emnist_balanced:b"
+ ],
+ "classes": [
+  {
+   "gid": 0,
+   "ds": "mnist",
+   "di": 0,
+   "local": 0,
+   "name": "0",
+   "key": "0"
+  },
+  {
+   "gid": 1,
+   "ds": "mnist",
+   "di": 0,
+   "local": 1,
+   "name": "1",
+   "key": "1"
+  },
+  {
+   "gid": 2,
+   "ds": "mnist",
+   "di": 0,
+   "local": 2,
+   "name": "2",
+   "key": "2"
+  },
+  {
+   "gid": 3,
+   "ds": "mnist",
+   "di": 0,
+   "local": 3,
+   "name": "3",
+   "key": "3"
+  },
+  {
+   "gid": 4,
+   "ds": "mnist",
+   "di": 0,
+   "local": 4,
+   "name": "4",
+   "key": "4"
+  },
+  {
+   "gid": 5,
+   "ds": "mnist",
+   "di": 0,
+   "local": 5,
+   "name": "5",
+   "key": "5"
+  },
+  {
+   "gid": 6,
+   "ds": "mnist",
+   "di": 0,
+   "local": 6,
+   "name": "6",
+   "key": "6"
+  },
+  {
+   "gid": 7,
+   "ds": "mnist",
+   "di": 0,
+   "local": 7,
+   "name": "7",
+   "key": "7"
+  },
+  {
+   "gid": 8,
+   "ds": "mnist",
+   "di": 0,
+   "local": 8,
+   "name": "8",
+   "key": "8"
+  },
+  {
+   "gid": 9,
+   "ds": "mnist",
+   "di": 0,
+   "local": 9,
+   "name": "9",
+   "key": "9"
+  },
+  {
+   "gid": 10,
+   "ds": "fmnist",
+   "di": 1,
+   "local": 0,
+   "name": "T-shirt/top",
+   "key": null
+  },
+  {
+   "gid": 11,
+   "ds": "fmnist",
+   "di": 1,
+   "local": 1,
+   "name": "Trouser",
+   "key": null
+  },
+  {
+   "gid": 12,
+   "ds": "fmnist",
+   "di": 1,
+   "local": 2,
+   "name": "Pullover",
+   "key": null
+  },
+  {
+   "gid": 13,
+   "ds": "fmnist",
+   "di": 1,
+   "local": 3,
+   "name": "Dress",
+   "key": null
+  },
+  {
+   "gid": 14,
+   "ds": "fmnist",
+   "di": 1,
+   "local": 4,
+   "name": "Coat",
+   "key": null
+  },
+  {
+   "gid": 15,
+   "ds": "fmnist",
+   "di": 1,
+   "local": 5,
+   "name": "Sandal",
+   "key": null
+  },
+  {
+   "gid": 16,
+   "ds": "fmnist",
+   "di": 1,
+   "local": 6,
+   "name": "Shirt",
+   "key": null
+  },
+  {
+   "gid": 17,
+   "ds": "fmnist",
+   "di": 1,
+   "local": 7,
+   "name": "Sneaker",
+   "key": null
+  },
+  {
+   "gid": 18,
+   "ds": "fmnist",
+   "di": 1,
+   "local": 8,
+   "name": "Bag",
+   "key": null
+  },
+  {
+   "gid": 19,
+   "ds": "fmnist",
+   "di": 1,
+   "local": 9,
+   "name": "Ankle boot",
+   "key": null
+  },
+  {
+   "gid": 20,
+   "ds": "kmnist",
+   "di": 2,
+   "local": 0,
+   "name": "o",
+   "key": null
+  },
+  {
+   "gid": 21,
+   "ds": "kmnist",
+   "di": 2,
+   "local": 1,
+   "name": "ki",
+   "key": null
+  },
+  {
+   "gid": 22,
+   "ds": "kmnist",
+   "di": 2,
+   "local": 2,
+   "name": "su",
+   "key": null
+  },
+  {
+   "gid": 23,
+   "ds": "kmnist",
+   "di": 2,
+   "local": 3,
+   "name": "tsu",
+   "key": null
+  },
+  {
+   "gid": 24,
+   "ds": "kmnist",
+   "di": 2,
+   "local": 4,
+   "name": "na",
+   "key": null
+  },
+  {
+   "gid": 25,
+   "ds": "kmnist",
+   "di": 2,
+   "local": 5,
+   "name": "ha",
+   "key": null
+  },
+  {
+   "gid": 26,
+   "ds": "kmnist",
+   "di": 2,
+   "local": 6,
+   "name": "ma",
+   "key": null
+  },
+  {
+   "gid": 27,
+   "ds": "kmnist",
+   "di": 2,
+   "local": 7,
+   "name": "ya",
+   "key": null
+  },
+  {
+   "gid": 28,
+   "ds": "kmnist",
+   "di": 2,
+   "local": 8,
+   "name": "re",
+   "key": null
+  },
+  {
+   "gid": 29,
+   "ds": "kmnist",
+   "di": 2,
+   "local": 9,
+   "name": "wo",
+   "key": null
+  },
+  {
+   "gid": 30,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 0,
+   "name": "a",
+   "key": "a"
+  },
+  {
+   "gid": 31,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 1,
+   "name": "b",
+   "key": "b"
+  },
+  {
+   "gid": 32,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 2,
+   "name": "c",
+   "key": "c"
+  },
+  {
+   "gid": 33,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 3,
+   "name": "d",
+   "key": "d"
+  },
+  {
+   "gid": 34,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 4,
+   "name": "e",
+   "key": "e"
+  },
+  {
+   "gid": 35,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 5,
+   "name": "f",
+   "key": "f"
+  },
+  {
+   "gid": 36,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 6,
+   "name": "g",
+   "key": "g"
+  },
+  {
+   "gid": 37,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 7,
+   "name": "h",
+   "key": "h"
+  },
+  {
+   "gid": 38,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 8,
+   "name": "i",
+   "key": "i"
+  },
+  {
+   "gid": 39,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 9,
+   "name": "j",
+   "key": "j"
+  },
+  {
+   "gid": 40,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 10,
+   "name": "k",
+   "key": "k"
+  },
+  {
+   "gid": 41,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 11,
+   "name": "l",
+   "key": "l"
+  },
+  {
+   "gid": 42,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 12,
+   "name": "m",
+   "key": "m"
+  },
+  {
+   "gid": 43,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 13,
+   "name": "n",
+   "key": "n"
+  },
+  {
+   "gid": 44,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 14,
+   "name": "o",
+   "key": "o"
+  },
+  {
+   "gid": 45,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 15,
+   "name": "p",
+   "key": "p"
+  },
+  {
+   "gid": 46,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 16,
+   "name": "q",
+   "key": "q"
+  },
+  {
+   "gid": 47,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 17,
+   "name": "r",
+   "key": "r"
+  },
+  {
+   "gid": 48,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 18,
+   "name": "s",
+   "key": "s"
+  },
+  {
+   "gid": 49,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 19,
+   "name": "t",
+   "key": "t"
+  },
+  {
+   "gid": 50,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 20,
+   "name": "u",
+   "key": "u"
+  },
+  {
+   "gid": 51,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 21,
+   "name": "v",
+   "key": "v"
+  },
+  {
+   "gid": 52,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 22,
+   "name": "w",
+   "key": "w"
+  },
+  {
+   "gid": 53,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 23,
+   "name": "x",
+   "key": "x"
+  },
+  {
+   "gid": 54,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 24,
+   "name": "y",
+   "key": "y"
+  },
+  {
+   "gid": 55,
+   "ds": "emnist_letters",
+   "di": 3,
+   "local": 25,
+   "name": "z",
+   "key": "z"
+  },
+  {
+   "gid": 56,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 0,
+   "name": "0",
+   "key": "0"
+  },
+  {
+   "gid": 57,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 1,
+   "name": "1",
+   "key": "1"
+  },
+  {
+   "gid": 58,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 2,
+   "name": "2",
+   "key": "2"
+  },
+  {
+   "gid": 59,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 3,
+   "name": "3",
+   "key": "3"
+  },
+  {
+   "gid": 60,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 4,
+   "name": "4",
+   "key": "4"
+  },
+  {
+   "gid": 61,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 5,
+   "name": "5",
+   "key": "5"
+  },
+  {
+   "gid": 62,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 6,
+   "name": "6",
+   "key": "6"
+  },
+  {
+   "gid": 63,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 7,
+   "name": "7",
+   "key": "7"
+  },
+  {
+   "gid": 64,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 8,
+   "name": "8",
+   "key": "8"
+  },
+  {
+   "gid": 65,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 9,
+   "name": "9",
+   "key": "9"
+  },
+  {
+   "gid": 66,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 10,
+   "name": "A",
+   "key": "a"
+  },
+  {
+   "gid": 67,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 11,
+   "name": "B",
+   "key": "b"
+  },
+  {
+   "gid": 68,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 12,
+   "name": "C",
+   "key": "c"
+  },
+  {
+   "gid": 69,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 13,
+   "name": "D",
+   "key": "d"
+  },
+  {
+   "gid": 70,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 14,
+   "name": "E",
+   "key": "e"
+  },
+  {
+   "gid": 71,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 15,
+   "name": "F",
+   "key": "f"
+  },
+  {
+   "gid": 72,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 16,
+   "name": "G",
+   "key": "g"
+  },
+  {
+   "gid": 73,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 17,
+   "name": "H",
+   "key": "h"
+  },
+  {
+   "gid": 74,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 18,
+   "name": "I",
+   "key": "i"
+  },
+  {
+   "gid": 75,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 19,
+   "name": "J",
+   "key": "j"
+  },
+  {
+   "gid": 76,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 20,
+   "name": "K",
+   "key": "k"
+  },
+  {
+   "gid": 77,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 21,
+   "name": "L",
+   "key": "l"
+  },
+  {
+   "gid": 78,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 22,
+   "name": "M",
+   "key": "m"
+  },
+  {
+   "gid": 79,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 23,
+   "name": "N",
+   "key": "n"
+  },
+  {
+   "gid": 80,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 24,
+   "name": "O",
+   "key": "o"
+  },
+  {
+   "gid": 81,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 25,
+   "name": "P",
+   "key": "p"
+  },
+  {
+   "gid": 82,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 26,
+   "name": "Q",
+   "key": "q"
+  },
+  {
+   "gid": 83,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 27,
+   "name": "R",
+   "key": "r"
+  },
+  {
+   "gid": 84,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 28,
+   "name": "S",
+   "key": "s"
+  },
+  {
+   "gid": 85,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 29,
+   "name": "T",
+   "key": "t"
+  },
+  {
+   "gid": 86,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 30,
+   "name": "U",
+   "key": "u"
+  },
+  {
+   "gid": 87,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 31,
+   "name": "V",
+   "key": "v"
+  },
+  {
+   "gid": 88,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 32,
+   "name": "W",
+   "key": "w"
+  },
+  {
+   "gid": 89,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 33,
+   "name": "X",
+   "key": "x"
+  },
+  {
+   "gid": 90,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 34,
+   "name": "Y",
+   "key": "y"
+  },
+  {
+   "gid": 91,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 35,
+   "name": "Z",
+   "key": "z"
+  },
+  {
+   "gid": 92,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 36,
+   "name": "a",
+   "key": "a"
+  },
+  {
+   "gid": 93,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 37,
+   "name": "b",
+   "key": "b"
+  },
+  {
+   "gid": 94,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 38,
+   "name": "d",
+   "key": "d"
+  },
+  {
+   "gid": 95,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 39,
+   "name": "e",
+   "key": "e"
+  },
+  {
+   "gid": 96,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 40,
+   "name": "f",
+   "key": "f"
+  },
+  {
+   "gid": 97,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 41,
+   "name": "g",
+   "key": "g"
+  },
+  {
+   "gid": 98,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 42,
+   "name": "h",
+   "key": "h"
+  },
+  {
+   "gid": 99,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 43,
+   "name": "n",
+   "key": "n"
+  },
+  {
+   "gid": 100,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 44,
+   "name": "q",
+   "key": "q"
+  },
+  {
+   "gid": 101,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 45,
+   "name": "r",
+   "key": "r"
+  },
+  {
+   "gid": 102,
+   "ds": "emnist_balanced",
+   "di": 4,
+   "local": 46,
+   "name": "t",
+   "key": "t"
+  }
+ ],
+ "tasks": [
+  {
+   "tid": "t000",
+   "kind": "within",
+   "split": "seen",
+   "size": 2,
+   "ds": "mnist",
+   "gids": [
+    3,
+    4
+   ]
+  },
+  {
+   "tid": "t001",
+   "kind": "within",
+   "split": "heldout",
+   "size": 2,
+   "ds": "mnist",
+   "gids": [
+    0,
+    7
+   ]
+  },
+  {
+   "tid": "t002",
+   "kind": "within",
+   "split": "seen",
+   "size": 2,
+   "ds": "mnist",
+   "gids": [
+    3,
+    9
+   ]
+  },
+  {
+   "tid": "t003",
+   "kind": "within",
+   "split": "heldout",
+   "size": 2,
+   "ds": "mnist",
+   "gids": [
+    1,
+    7
+   ]
+  },
+  {
+   "tid": "t004",
+   "kind": "within",
+   "split": "seen",
+   "size": 2,
+   "ds": "mnist",
+   "gids": [
+    6,
+    9
+   ]
+  },
+  {
+   "tid": "t005",
+   "kind": "within",
+   "split": "heldout",
+   "size": 2,
+   "ds": "mnist",
+   "gids": [
+    7,
+    9
+   ]
+  },
+  {
+   "tid": "t006",
+   "kind": "within",
+   "split": "seen",
+   "size": 2,
+   "ds": "mnist",
+   "gids": [
+    2,
+    6
+   ]
+  },
+  {
+   "tid": "t007",
+   "kind": "within",
+   "split": "heldout",
+   "size": 2,
+   "ds": "mnist",
+   "gids": [
+    5,
+    7
+   ]
+  },
+  {
+   "tid": "t008",
+   "kind": "within",
+   "split": "seen",
+   "size": 5,
+   "ds": "mnist",
+   "gids": [
+    1,
+    3,
+    4,
+    5,
+    8
+   ]
+  },
+  {
+   "tid": "t009",
+   "kind": "within",
+   "split": "heldout",
+   "size": 5,
+   "ds": "mnist",
+   "gids": [
+    0,
+    1,
+    4,
+    7,
+    9
+   ]
+  },
+  {
+   "tid": "t010",
+   "kind": "within",
+   "split": "seen",
+   "size": 5,
+   "ds": "mnist",
+   "gids": [
+    2,
+    3,
+    5,
+    8,
+    9
+   ]
+  },
+  {
+   "tid": "t011",
+   "kind": "within",
+   "split": "heldout",
+   "size": 5,
+   "ds": "mnist",
+   "gids": [
+    0,
+    3,
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "tid": "t012",
+   "kind": "within",
+   "split": "seen",
+   "size": 5,
+   "ds": "mnist",
+   "gids": [
+    0,
+    1,
+    2,
+    8,
+    9
+   ]
+  },
+  {
+   "tid": "t013",
+   "kind": "within",
+   "split": "heldout",
+   "size": 5,
+   "ds": "mnist",
+   "gids": [
+    0,
+    1,
+    2,
+    3,
+    7
+   ]
+  },
+  {
+   "tid": "t014",
+   "kind": "within",
+   "split": "seen",
+   "size": 5,
+   "ds": "mnist",
+   "gids": [
+    1,
+    3,
+    4,
+    5,
+    8
+   ]
+  },
+  {
+   "tid": "t015",
+   "kind": "within",
+   "split": "heldout",
+   "size": 5,
+   "ds": "mnist",
+   "gids": [
+    1,
+    5,
+    6,
+    7,
+    9
+   ]
+  },
+  {
+   "tid": "t016",
+   "kind": "full",
+   "split": "heldout",
+   "size": 10,
+   "ds": "mnist",
+   "gids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "tid": "t017",
+   "kind": "within",
+   "split": "seen",
+   "size": 2,
+   "ds": "fmnist",
+   "gids": [
+    13,
+    14
+   ]
+  },
+  {
+   "tid": "t018",
+   "kind": "within",
+   "split": "heldout",
+   "size": 2,
+   "ds": "fmnist",
+   "gids": [
+    11,
+    19
+   ]
+  },
+  {
+   "tid": "t019",
+   "kind": "within",
+   "split": "seen",
+   "size": 2,
+   "ds": "fmnist",
+   "gids": [
+    10,
+    12
+   ]
+  },
+  {
+   "tid": "t020",
+   "kind": "within",
+   "split": "heldout",
+   "size": 2,
+   "ds": "fmnist",
+   "gids": [
+    12,
+    19
+   ]
+  },
+  {
+   "tid": "t021",
+   "kind": "within",
+   "split": "seen",
+   "size": 2,
+   "ds": "fmnist",
+   "gids": [
+    10,
+    14
+   ]
+  },
+  {
+   "tid": "t022",
+   "kind": "within",
+   "split": "heldout",
+   "size": 2,
+   "ds": "fmnist",
+   "gids": [
+    18,
+    19
+   ]
+  },
+  {
+   "tid": "t023",
+   "kind": "within",
+   "split": "seen",
+   "size": 2,
+   "ds": "fmnist",
+   "gids": [
+    12,
+    17
+   ]
+  },
+  {
+   "tid": "t024",
+   "kind": "within",
+   "split": "heldout",
+   "size": 2,
+   "ds": "fmnist",
+   "gids": [
+    12,
+    19
+   ]
+  },
+  {
+   "tid": "t025",
+   "kind": "within",
+   "split": "seen",
+   "size": 5,
+   "ds": "fmnist",
+   "gids": [
+    10,
+    11,
+    13,
+    16,
+    17
+   ]
+  },
+  {
+   "tid": "t026",
+   "kind": "within",
+   "split": "heldout",
+   "size": 5,
+   "ds": "fmnist",
+   "gids": [
+    11,
+    13,
+    15,
+    16,
+    19
+   ]
+  },
+  {
+   "tid": "t027",
+   "kind": "within",
+   "split": "seen",
+   "size": 5,
+   "ds": "fmnist",
+   "gids": [
+    10,
+    11,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "tid": "t028",
+   "kind": "within",
+   "split": "heldout",
+   "size": 5,
+   "ds": "fmnist",
+   "gids": [
+    10,
+    11,
+    16,
+    17,
+    19
+   ]
+  },
+  {
+   "tid": "t029",
+   "kind": "within",
+   "split": "seen",
+   "size": 5,
+   "ds": "fmnist",
+   "gids": [
+    11,
+    12,
+    13,
+    14,
+    17
+   ]
+  },
+  {
+   "tid": "t030",
+   "kind": "within",
+   "split": "heldout",
+   "size": 5,
+   "ds": "fmnist",
+   "gids": [
+    12,
+    13,
+    16,
+    17,
+    19
+   ]
+  },
+  {
+   "tid": "t031",
+   "kind": "within",
+   "split": "seen",
+   "size": 5,
+   "ds": "fmnist",
+   "gids": [
+    12,
+    13,
+    14,
+    15,
+    18
+   ]
+  },
+  {
+   "tid": "t032",
+   "kind": "within",
+   "split": "heldout",
+   "size": 5,
+   "ds": "fmnist",
+   "gids": [
+    13,
+    14,
+    15,
+    17,
+    19
+   ]
+  },
+  {
+   "tid": "t033",
+   "kind": "full",
+   "split": "heldout",
+   "size": 10,
+   "ds": "fmnist",
+   "gids": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "tid": "t034",
+   "kind": "within",
+   "split": "seen",
+   "size": 2,
+   "ds": "kmnist",
+   "gids": [
+    21,
+    29
+   ]
+  },
+  {
+   "tid": "t035",
+   "kind": "within",
+   "split": "heldout",
+   "size": 2,
+   "ds": "kmnist",
+   "gids": [
+    25,
+    28
+   ]
+  },
+  {
+   "tid": "t036",
+   "kind": "within",
+   "split": "seen",
+   "size": 2,
+   "ds": "kmnist",
+   "gids": [
+    23,
+    27
+   ]
+  },
+  {
+   "tid": "t037",
+   "kind": "within",
+   "split": "heldout",
+   "size": 2,
+   "ds": "kmnist",
+   "gids": [
+    21,
+    28
+   ]
+  },
+  {
+   "tid": "t038",
+   "kind": "within",
+   "split": "seen",
+   "size": 2,
+   "ds": "kmnist",
+   "gids": [
+    20,
+    27
+   ]
+  },
+  {
+   "tid": "t039",
+   "kind": "within",
+   "split": "heldout",
+   "size": 2,
+   "ds": "kmnist",
+   "gids": [
+    26,
+    28
+   ]
+  },
+  {
+   "tid": "t040",
+   "kind": "within",
+   "split": "seen",
+   "size": 2,
+   "ds": "kmnist",
+   "gids": [
+    23,
+    24
+   ]
+  },
+  {
+   "tid": "t041",
+   "kind": "within",
+   "split": "heldout",
+   "size": 2,
+   "ds": "kmnist",
+   "gids": [
+    25,
+    28
+   ]
+  },
+  {
+   "tid": "t042",
+   "kind": "within",
+   "split": "seen",
+   "size": 5,
+   "ds": "kmnist",
+   "gids": [
+    20,
+    22,
+    24,
+    25,
+    26
+   ]
+  },
+  {
+   "tid": "t043",
+   "kind": "within",
+   "split": "heldout",
+   "size": 5,
+   "ds": "kmnist",
+   "gids": [
+    21,
+    22,
+    23,
+    24,
+    28
+   ]
+  },
+  {
+   "tid": "t044",
+   "kind": "within",
+   "split": "seen",
+   "size": 5,
+   "ds": "kmnist",
+   "gids": [
+    20,
+    22,
+    23,
+    26,
+    29
+   ]
+  },
+  {
+   "tid": "t045",
+   "kind": "within",
+   "split": "heldout",
+   "size": 5,
+   "ds": "kmnist",
+   "gids": [
+    21,
+    22,
+    23,
+    26,
+    28
+   ]
+  },
+  {
+   "tid": "t046",
+   "kind": "within",
+   "split": "seen",
+   "size": 5,
+   "ds": "kmnist",
+   "gids": [
+    22,
+    24,
+    25,
+    27,
+    29
+   ]
+  },
+  {
+   "tid": "t047",
+   "kind": "within",
+   "split": "heldout",
+   "size": 5,
+   "ds": "kmnist",
+   "gids": [
+    20,
+    23,
+    24,
+    28,
+    29
+   ]
+  },
+  {
+   "tid": "t048",
+   "kind": "within",
+   "split": "seen",
+   "size": 5,
+   "ds": "kmnist",
+   "gids": [
+    20,
+    22,
+    23,
+    25,
+    26
+   ]
+  },
+  {
+   "tid": "t049",
+   "kind": "within",
+   "split": "heldout",
+   "size": 5,
+   "ds": "kmnist",
+   "gids": [
+    23,
+    25,
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "tid": "t050",
+   "kind": "full",
+   "split": "heldout",
+   "size": 10,
+   "ds": "kmnist",
+   "gids": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "tid": "t051",
+   "kind": "within",
+   "split": "seen",
+   "size": 2,
+   "ds": "emnist_letters",
+   "gids": [
+    32,
+    45
+   ]
+  },
+  {
+   "tid": "t052",
+   "kind": "within",
+   "split": "heldout",
+   "size": 2,
+   "ds": "emnist_letters",
+   "gids": [
+    53,
+    54
+   ]
+  },
+  {
+   "tid": "t053",
+   "kind": "within",
+   "split": "seen",
+   "size": 2,
+   "ds": "emnist_letters",
+   "gids": [
+    44,
+    50
+   ]
+  },
+  {
+   "tid": "t054",
+   "kind": "within",
+   "split": "heldout",
+   "size": 2,
+   "ds": "emnist_letters",
+   "gids": [
+    30,
+    53
+   ]
+  },
+  {
+   "tid": "t055",
+   "kind": "within",
+   "split": "seen",
+   "size": 2,
+   "ds": "emnist_letters",
+   "gids": [
+    44,
+    52
+   ]
+  },
+  {
+   "tid": "t056",
+   "kind": "within",
+   "split": "heldout",
+   "size": 2,
+   "ds": "emnist_letters",
+   "gids": [
+    31,
+    55
+   ]
+  },
+  {
+   "tid": "t057",
+   "kind": "within",
+   "split": "seen",
+   "size": 2,
+   "ds": "emnist_letters",
+   "gids": [
+    33,
+    49
+   ]
+  },
+  {
+   "tid": "t058",
+   "kind": "within",
+   "split": "heldout",
+   "size": 2,
+   "ds": "emnist_letters",
+   "gids": [
+    42,
+    46
+   ]
+  },
+  {
+   "tid": "t059",
+   "kind": "within",
+   "split": "seen",
+   "size": 5,
+   "ds": "emnist_letters",
+   "gids": [
+    35,
+    48,
+    49,
+    51,
+    54
+   ]
+  },
+  {
+   "tid": "t060",
+   "kind": "within",
+   "split": "heldout",
+   "size": 5,
+   "ds": "emnist_letters",
+   "gids": [
+    31,
+    33,
+    47,
+    52,
+    55
+   ]
+  },
+  {
+   "tid": "t061",
+   "kind": "within",
+   "split": "seen",
+   "size": 5,
+   "ds": "emnist_letters",
+   "gids": [
+    30,
+    37,
+    45,
+    47,
+    52
+   ]
+  },
+  {
+   "tid": "t062",
+   "kind": "within",
+   "split": "heldout",
+   "size": 5,
+   "ds": "emnist_letters",
+   "gids": [
+    35,
+    37,
+    39,
+    49,
+    55
+   ]
+  },
+  {
+   "tid": "t063",
+   "kind": "within",
+   "split": "seen",
+   "size": 5,
+   "ds": "emnist_letters",
+   "gids": [
+    30,
+    37,
+    45,
+    48,
+    49
+   ]
+  },
+  {
+   "tid": "t064",
+   "kind": "within",
+   "split": "heldout",
+   "size": 5,
+   "ds": "emnist_letters",
+   "gids": [
+    34,
+    42,
+    43,
+    46,
+    50
+   ]
+  },
+  {
+   "tid": "t065",
+   "kind": "within",
+   "split": "seen",
+   "size": 5,
+   "ds": "emnist_letters",
+   "gids": [
+    36,
+    37,
+    40,
+    41,
+    45
+   ]
+  },
+  {
+   "tid": "t066",
+   "kind": "within",
+   "split": "heldout",
+   "size": 5,
+   "ds": "emnist_letters",
+   "gids": [
+    34,
+    44,
+    49,
+    51,
+    55
+   ]
+  },
+  {
+   "tid": "t067",
+   "kind": "within",
+   "split": "seen",
+   "size": 10,
+   "ds": "emnist_letters",
+   "gids": [
+    30,
+    31,
+    32,
+    34,
+    39,
+    41,
+    44,
+    45,
+    46,
+    54
+   ]
+  },
+  {
+   "tid": "t068",
+   "kind": "within",
+   "split": "heldout",
+   "size": 10,
+   "ds": "emnist_letters",
+   "gids": [
+    32,
+    33,
+    35,
+    37,
+    38,
+    42,
+    44,
+    50,
+    54,
+    55
+   ]
+  },
+  {
+   "tid": "t069",
+   "kind": "within",
+   "split": "seen",
+   "size": 10,
+   "ds": "emnist_letters",
+   "gids": [
+    32,
+    34,
+    39,
+    43,
+    44,
+    48,
+    49,
+    50,
+    52,
+    54
+   ]
+  },
+  {
+   "tid": "t070",
+   "kind": "within",
+   "split": "heldout",
+   "size": 10,
+   "ds": "emnist_letters",
+   "gids": [
+    33,
+    34,
+    36,
+    40,
+    47,
+    48,
+    52,
+    53,
+    54,
+    55
+   ]
+  },
+  {
+   "tid": "t071",
+   "kind": "within",
+   "split": "seen",
+   "size": 10,
+   "ds": "emnist_letters",
+   "gids": [
+    31,
+    32,
+    34,
+    35,
+    43,
+    44,
+    47,
+    49,
+    51,
+    54
+   ]
+  },
+  {
+   "tid": "t072",
+   "kind": "within",
+   "split": "heldout",
+   "size": 10,
+   "ds": "emnist_letters",
+   "gids": [
+    34,
+    35,
+    37,
+    40,
+    42,
+    43,
+    46,
+    51,
+    52,
+    55
+   ]
+  },
+  {
+   "tid": "t073",
+   "kind": "within",
+   "split": "seen",
+   "size": 10,
+   "ds": "emnist_letters",
+   "gids": [
+    30,
+    34,
+    35,
+    37,
+    39,
+    43,
+    46,
+    48,
+    52,
+    54
+   ]
+  },
+  {
+   "tid": "t074",
+   "kind": "within",
+   "split": "heldout",
+   "size": 10,
+   "ds": "emnist_letters",
+   "gids": [
+    30,
+    34,
+    35,
+    36,
+    39,
+    42,
+    44,
+    48,
+    51,
+    55
+   ]
+  },
+  {
+   "tid": "t075",
+   "kind": "within",
+   "split": "seen",
+   "size": 20,
+   "ds": "emnist_letters",
+   "gids": [
+    30,
+    31,
+    33,
+    35,
+    36,
+    37,
+    39,
+    40,
+    41,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    54
+   ]
+  },
+  {
+   "tid": "t076",
+   "kind": "within",
+   "split": "heldout",
+   "size": 20,
+   "ds": "emnist_letters",
+   "gids": [
+    31,
+    33,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55
+   ]
+  },
+  {
+   "tid": "t077",
+   "kind": "within",
+   "split": "seen",
+   "size": 20,
+   "ds": "emnist_letters",
+   "gids": [
+    30,
+    31,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    43,
+    44,
+    45,
+    46,
+    47,
+    49,
+    50,
+    52,
+    54
+   ]
+  },
+  {
+   "tid": "t078",
+   "kind": "within",
+   "split": "heldout",
+   "size": 20,
+   "ds": "emnist_letters",
+   "gids": [
+    30,
+    31,
+    32,
+    34,
+    35,
+    36,
+    37,
+    38,
+    40,
+    41,
+    42,
+    43,
+    44,
+    46,
+    47,
+    50,
+    51,
+    53,
+    54,
+    55
+   ]
+  },
+  {
+   "tid": "t079",
+   "kind": "within",
+   "split": "seen",
+   "size": 20,
+   "ds": "emnist_letters",
+   "gids": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    44,
+    45,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+   ]
+  },
+  {
+   "tid": "t080",
+   "kind": "within",
+   "split": "heldout",
+   "size": 20,
+   "ds": "emnist_letters",
+   "gids": [
+    30,
+    31,
+    32,
+    33,
+    37,
+    39,
+    40,
+    41,
+    42,
+    44,
+    45,
+    46,
+    47,
+    48,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55
+   ]
+  },
+  {
+   "tid": "t081",
+   "kind": "within",
+   "split": "seen",
+   "size": 20,
+   "ds": "emnist_letters",
+   "gids": [
+    30,
+    31,
+    33,
+    34,
+    36,
+    37,
+    39,
+    40,
+    41,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    54
+   ]
+  },
+  {
+   "tid": "t082",
+   "kind": "within",
+   "split": "heldout",
+   "size": 20,
+   "ds": "emnist_letters",
+   "gids": [
+    30,
+    32,
+    33,
+    34,
+    35,
+    37,
+    38,
+    39,
+    41,
+    42,
+    43,
+    46,
+    47,
+    48,
+    49,
+    50,
+    52,
+    53,
+    54,
+    55
+   ]
+  },
+  {
+   "tid": "t083",
+   "kind": "full",
+   "split": "heldout",
+   "size": 26,
+   "ds": "emnist_letters",
+   "gids": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55
+   ]
+  },
+  {
+   "tid": "t084",
+   "kind": "within",
+   "split": "seen",
+   "size": 2,
+   "ds": "emnist_balanced",
+   "gids": [
+    90,
+    97
+   ]
+  },
+  {
+   "tid": "t085",
+   "kind": "within",
+   "split": "heldout",
+   "size": 2,
+   "ds": "emnist_balanced",
+   "gids": [
+    84,
+    90
+   ]
+  },
+  {
+   "tid": "t086",
+   "kind": "within",
+   "split": "seen",
+   "size": 2,
+   "ds": "emnist_balanced",
+   "gids": [
+    69,
+    94
+   ]
+  },
+  {
+   "tid": "t087",
+   "kind": "within",
+   "split": "heldout",
+   "size": 2,
+   "ds": "emnist_balanced",
+   "gids": [
+    82,
+    89
+   ]
+  },
+  {
+   "tid": "t088",
+   "kind": "within",
+   "split": "seen",
+   "size": 2,
+   "ds": "emnist_balanced",
+   "gids": [
+    63,
+    86
+   ]
+  },
+  {
+   "tid": "t089",
+   "kind": "within",
+   "split": "heldout",
+   "size": 2,
+   "ds": "emnist_balanced",
+   "gids": [
+    68,
+    73
+   ]
+  },
+  {
+   "tid": "t090",
+   "kind": "within",
+   "split": "seen",
+   "size": 2,
+   "ds": "emnist_balanced",
+   "gids": [
+    70,
+    99
+   ]
+  },
+  {
+   "tid": "t091",
+   "kind": "within",
+   "split": "heldout",
+   "size": 2,
+   "ds": "emnist_balanced",
+   "gids": [
+    57,
+    75
+   ]
+  },
+  {
+   "tid": "t092",
+   "kind": "within",
+   "split": "seen",
+   "size": 5,
+   "ds": "emnist_balanced",
+   "gids": [
+    58,
+    96,
+    98,
+    99,
+    101
+   ]
+  },
+  {
+   "tid": "t093",
+   "kind": "within",
+   "split": "heldout",
+   "size": 5,
+   "ds": "emnist_balanced",
+   "gids": [
+    66,
+    75,
+    85,
+    100,
+    102
+   ]
+  },
+  {
+   "tid": "t094",
+   "kind": "within",
+   "split": "seen",
+   "size": 5,
+   "ds": "emnist_balanced",
+   "gids": [
+    69,
+    85,
+    89,
+    97,
+    99
+   ]
+  },
+  {
+   "tid": "t095",
+   "kind": "within",
+   "split": "heldout",
+   "size": 5,
+   "ds": "emnist_balanced",
+   "gids": [
+    65,
+    71,
+    72,
+    101,
+    102
+   ]
+  },
+  {
+   "tid": "t096",
+   "kind": "within",
+   "split": "seen",
+   "size": 5,
+   "ds": "emnist_balanced",
+   "gids": [
+    61,
+    74,
+    83,
+    98,
+    99
+   ]
+  },
+  {
+   "tid": "t097",
+   "kind": "within",
+   "split": "heldout",
+   "size": 5,
+   "ds": "emnist_balanced",
+   "gids": [
+    65,
+    68,
+    87,
+    91,
+    98
+   ]
+  },
+  {
+   "tid": "t098",
+   "kind": "within",
+   "split": "seen",
+   "size": 5,
+   "ds": "emnist_balanced",
+   "gids": [
+    62,
+    65,
+    69,
+    70,
+    101
+   ]
+  },
+  {
+   "tid": "t099",
+   "kind": "within",
+   "split": "heldout",
+   "size": 5,
+   "ds": "emnist_balanced",
+   "gids": [
+    65,
+    68,
+    85,
+    92,
+    94
+   ]
+  },
+  {
+   "tid": "t100",
+   "kind": "within",
+   "split": "seen",
+   "size": 10,
+   "ds": "emnist_balanced",
+   "gids": [
+    61,
+    64,
+    66,
+    67,
+    71,
+    74,
+    78,
+    86,
+    89,
+    98
+   ]
+  },
+  {
+   "tid": "t101",
+   "kind": "within",
+   "split": "heldout",
+   "size": 10,
+   "ds": "emnist_balanced",
+   "gids": [
+    59,
+    65,
+    74,
+    75,
+    81,
+    84,
+    85,
+    94,
+    97,
+    100
+   ]
+  },
+  {
+   "tid": "t102",
+   "kind": "within",
+   "split": "seen",
+   "size": 10,
+   "ds": "emnist_balanced",
+   "gids": [
+    57,
+    62,
+    63,
+    71,
+    81,
+    86,
+    90,
+    92,
+    98,
+    100
+   ]
+  },
+  {
+   "tid": "t103",
+   "kind": "within",
+   "split": "heldout",
+   "size": 10,
+   "ds": "emnist_balanced",
+   "gids": [
+    59,
+    60,
+    62,
+    75,
+    87,
+    88,
+    91,
+    93,
+    95,
+    98
+   ]
+  },
+  {
+   "tid": "t104",
+   "kind": "within",
+   "split": "seen",
+   "size": 10,
+   "ds": "emnist_balanced",
+   "gids": [
+    56,
+    58,
+    66,
+    67,
+    76,
+    77,
+    83,
+    85,
+    90,
+    102
+   ]
+  },
+  {
+   "tid": "t105",
+   "kind": "within",
+   "split": "heldout",
+   "size": 10,
+   "ds": "emnist_balanced",
+   "gids": [
+    56,
+    62,
+    69,
+    72,
+    76,
+    84,
+    85,
+    89,
+    97,
+    100
+   ]
+  },
+  {
+   "tid": "t106",
+   "kind": "within",
+   "split": "seen",
+   "size": 10,
+   "ds": "emnist_balanced",
+   "gids": [
+    60,
+    61,
+    69,
+    70,
+    71,
+    77,
+    79,
+    87,
+    89,
+    99
+   ]
+  },
+  {
+   "tid": "t107",
+   "kind": "within",
+   "split": "heldout",
+   "size": 10,
+   "ds": "emnist_balanced",
+   "gids": [
+    56,
+    57,
+    68,
+    69,
+    76,
+    77,
+    84,
+    85,
+    88,
+    97
+   ]
+  },
+  {
+   "tid": "t108",
+   "kind": "within",
+   "split": "seen",
+   "size": 20,
+   "ds": "emnist_balanced",
+   "gids": [
+    57,
+    58,
+    59,
+    61,
+    63,
+    64,
+    65,
+    69,
+    70,
+    73,
+    74,
+    81,
+    85,
+    86,
+    87,
+    90,
+    92,
+    95,
+    100,
+    102
+   ]
+  },
+  {
+   "tid": "t109",
+   "kind": "within",
+   "split": "heldout",
+   "size": 20,
+   "ds": "emnist_balanced",
+   "gids": [
+    57,
+    59,
+    64,
+    68,
+    71,
+    72,
+    75,
+    77,
+    78,
+    81,
+    82,
+    83,
+    84,
+    88,
+    90,
+    92,
+    94,
+    95,
+    97,
+    102
+   ]
+  },
+  {
+   "tid": "t110",
+   "kind": "within",
+   "split": "seen",
+   "size": 20,
+   "ds": "emnist_balanced",
+   "gids": [
+    64,
+    66,
+    67,
+    69,
+    71,
+    73,
+    74,
+    77,
+    78,
+    80,
+    85,
+    87,
+    90,
+    91,
+    94,
+    95,
+    97,
+    99,
+    100,
+    102
+   ]
+  },
+  {
+   "tid": "t111",
+   "kind": "within",
+   "split": "heldout",
+   "size": 20,
+   "ds": "emnist_balanced",
+   "gids": [
+    56,
+    60,
+    61,
+    65,
+    67,
+    68,
+    72,
+    79,
+    81,
+    82,
+    84,
+    87,
+    88,
+    92,
+    93,
+    95,
+    96,
+    97,
+    98,
+    101
+   ]
+  },
+  {
+   "tid": "t112",
+   "kind": "within",
+   "split": "seen",
+   "size": 20,
+   "ds": "emnist_balanced",
+   "gids": [
+    58,
+    59,
+    62,
+    63,
+    66,
+    69,
+    70,
+    73,
+    74,
+    77,
+    79,
+    80,
+    81,
+    86,
+    87,
+    90,
+    94,
+    97,
+    98,
+    100
+   ]
+  },
+  {
+   "tid": "t113",
+   "kind": "within",
+   "split": "heldout",
+   "size": 20,
+   "ds": "emnist_balanced",
+   "gids": [
+    56,
+    57,
+    61,
+    63,
+    65,
+    66,
+    68,
+    69,
+    72,
+    75,
+    76,
+    80,
+    82,
+    83,
+    90,
+    93,
+    94,
+    97,
+    99,
+    100
+   ]
+  },
+  {
+   "tid": "t114",
+   "kind": "within",
+   "split": "seen",
+   "size": 20,
+   "ds": "emnist_balanced",
+   "gids": [
+    56,
+    57,
+    58,
+    59,
+    62,
+    64,
+    65,
+    67,
+    69,
+    71,
+    79,
+    81,
+    83,
+    85,
+    86,
+    89,
+    90,
+    92,
+    96,
+    102
+   ]
+  },
+  {
+   "tid": "t115",
+   "kind": "within",
+   "split": "heldout",
+   "size": 20,
+   "ds": "emnist_balanced",
+   "gids": [
+    58,
+    65,
+    68,
+    70,
+    71,
+    72,
+    74,
+    75,
+    76,
+    80,
+    81,
+    82,
+    86,
+    87,
+    88,
+    91,
+    93,
+    97,
+    100,
+    101
+   ]
+  },
+  {
+   "tid": "t116",
+   "kind": "full",
+   "split": "heldout",
+   "size": 47,
+   "ds": "emnist_balanced",
+   "gids": [
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102
+   ]
+  },
+  {
+   "tid": "t117",
+   "kind": "big",
+   "split": "heldout",
+   "size": 67,
+   "ds": null,
+   "gids": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102
+   ]
+  },
+  {
+   "tid": "t118",
+   "kind": "cross",
+   "split": "seen",
+   "size": 2,
+   "ds": null,
+   "gids": [
+    43,
+    86
+   ]
+  },
+  {
+   "tid": "t119",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 2,
+   "ds": null,
+   "gids": [
+    30,
+    84
+   ]
+  },
+  {
+   "tid": "t120",
+   "kind": "cross",
+   "split": "seen",
+   "size": 2,
+   "ds": null,
+   "gids": [
+    8,
+    18
+   ]
+  },
+  {
+   "tid": "t121",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 2,
+   "ds": null,
+   "gids": [
+    9,
+    82
+   ]
+  },
+  {
+   "tid": "t122",
+   "kind": "cross",
+   "split": "seen",
+   "size": 2,
+   "ds": null,
+   "gids": [
+    25,
+    36
+   ]
+  },
+  {
+   "tid": "t123",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 2,
+   "ds": null,
+   "gids": [
+    53,
+    61
+   ]
+  },
+  {
+   "tid": "t124",
+   "kind": "cross",
+   "split": "seen",
+   "size": 2,
+   "ds": null,
+   "gids": [
+    45,
+    79
+   ]
+  },
+  {
+   "tid": "t125",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 2,
+   "ds": null,
+   "gids": [
+    28,
+    102
+   ]
+  },
+  {
+   "tid": "t126",
+   "kind": "cross",
+   "split": "seen",
+   "size": 2,
+   "ds": null,
+   "gids": [
+    16,
+    47
+   ]
+  },
+  {
+   "tid": "t127",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 2,
+   "ds": null,
+   "gids": [
+    56,
+    84
+   ]
+  },
+  {
+   "tid": "t128",
+   "kind": "cross",
+   "split": "seen",
+   "size": 2,
+   "ds": null,
+   "gids": [
+    25,
+    102
+   ]
+  },
+  {
+   "tid": "t129",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 2,
+   "ds": null,
+   "gids": [
+    7,
+    64
+   ]
+  },
+  {
+   "tid": "t130",
+   "kind": "cross",
+   "split": "seen",
+   "size": 2,
+   "ds": null,
+   "gids": [
+    49,
+    91
+   ]
+  },
+  {
+   "tid": "t131",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 2,
+   "ds": null,
+   "gids": [
+    18,
+    93
+   ]
+  },
+  {
+   "tid": "t132",
+   "kind": "cross",
+   "split": "seen",
+   "size": 2,
+   "ds": null,
+   "gids": [
+    10,
+    73
+   ]
+  },
+  {
+   "tid": "t133",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 2,
+   "ds": null,
+   "gids": [
+    28,
+    40
+   ]
+  },
+  {
+   "tid": "t134",
+   "kind": "cross",
+   "split": "seen",
+   "size": 5,
+   "ds": null,
+   "gids": [
+    9,
+    27,
+    41,
+    64,
+    74
+   ]
+  },
+  {
+   "tid": "t135",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 5,
+   "ds": null,
+   "gids": [
+    42,
+    57,
+    69,
+    70,
+    95
+   ]
+  },
+  {
+   "tid": "t136",
+   "kind": "cross",
+   "split": "seen",
+   "size": 5,
+   "ds": null,
+   "gids": [
+    29,
+    49,
+    58,
+    94,
+    101
+   ]
+  },
+  {
+   "tid": "t137",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 5,
+   "ds": null,
+   "gids": [
+    18,
+    19,
+    45,
+    61,
+    91
+   ]
+  },
+  {
+   "tid": "t138",
+   "kind": "cross",
+   "split": "seen",
+   "size": 5,
+   "ds": null,
+   "gids": [
+    2,
+    17,
+    39,
+    47,
+    76
+   ]
+  },
+  {
+   "tid": "t139",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 5,
+   "ds": null,
+   "gids": [
+    2,
+    11,
+    35,
+    55,
+    59
+   ]
+  },
+  {
+   "tid": "t140",
+   "kind": "cross",
+   "split": "seen",
+   "size": 5,
+   "ds": null,
+   "gids": [
+    10,
+    12,
+    15,
+    16,
+    86
+   ]
+  },
+  {
+   "tid": "t141",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 5,
+   "ds": null,
+   "gids": [
+    56,
+    60,
+    79,
+    93,
+    101
+   ]
+  },
+  {
+   "tid": "t142",
+   "kind": "cross",
+   "split": "seen",
+   "size": 5,
+   "ds": null,
+   "gids": [
+    10,
+    24,
+    33,
+    37,
+    39
+   ]
+  },
+  {
+   "tid": "t143",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 5,
+   "ds": null,
+   "gids": [
+    6,
+    18,
+    66,
+    71,
+    93
+   ]
+  },
+  {
+   "tid": "t144",
+   "kind": "cross",
+   "split": "seen",
+   "size": 5,
+   "ds": null,
+   "gids": [
+    4,
+    5,
+    97,
+    98,
+    99
+   ]
+  },
+  {
+   "tid": "t145",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 5,
+   "ds": null,
+   "gids": [
+    43,
+    53,
+    67,
+    91,
+    96
+   ]
+  },
+  {
+   "tid": "t146",
+   "kind": "cross",
+   "split": "seen",
+   "size": 5,
+   "ds": null,
+   "gids": [
+    30,
+    39,
+    46,
+    61,
+    81
+   ]
+  },
+  {
+   "tid": "t147",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 5,
+   "ds": null,
+   "gids": [
+    7,
+    20,
+    34,
+    71,
+    90
+   ]
+  },
+  {
+   "tid": "t148",
+   "kind": "cross",
+   "split": "seen",
+   "size": 5,
+   "ds": null,
+   "gids": [
+    3,
+    12,
+    44,
+    61,
+    102
+   ]
+  },
+  {
+   "tid": "t149",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 5,
+   "ds": null,
+   "gids": [
+    4,
+    12,
+    26,
+    72,
+    98
+   ]
+  },
+  {
+   "tid": "t150",
+   "kind": "cross",
+   "split": "seen",
+   "size": 10,
+   "ds": null,
+   "gids": [
+    2,
+    6,
+    41,
+    44,
+    48,
+    49,
+    50,
+    70,
+    74,
+    100
+   ]
+  },
+  {
+   "tid": "t151",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 10,
+   "ds": null,
+   "gids": [
+    15,
+    19,
+    44,
+    50,
+    63,
+    77,
+    82,
+    87,
+    96,
+    98
+   ]
+  },
+  {
+   "tid": "t152",
+   "kind": "cross",
+   "split": "seen",
+   "size": 10,
+   "ds": null,
+   "gids": [
+    4,
+    12,
+    45,
+    64,
+    79,
+    91,
+    94,
+    96,
+    98,
+    102
+   ]
+  },
+  {
+   "tid": "t153",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 10,
+   "ds": null,
+   "gids": [
+    2,
+    6,
+    11,
+    29,
+    32,
+    44,
+    84,
+    85,
+    93,
+    100
+   ]
+  },
+  {
+   "tid": "t154",
+   "kind": "cross",
+   "split": "seen",
+   "size": 10,
+   "ds": null,
+   "gids": [
+    12,
+    13,
+    15,
+    25,
+    32,
+    37,
+    57,
+    94,
+    97,
+    101
+   ]
+  },
+  {
+   "tid": "t155",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 10,
+   "ds": null,
+   "gids": [
+    5,
+    28,
+    31,
+    37,
+    38,
+    56,
+    60,
+    71,
+    72,
+    95
+   ]
+  },
+  {
+   "tid": "t156",
+   "kind": "cross",
+   "split": "seen",
+   "size": 10,
+   "ds": null,
+   "gids": [
+    5,
+    16,
+    18,
+    30,
+    31,
+    49,
+    50,
+    78,
+    87,
+    101
+   ]
+  },
+  {
+   "tid": "t157",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 10,
+   "ds": null,
+   "gids": [
+    0,
+    4,
+    11,
+    14,
+    19,
+    27,
+    44,
+    64,
+    93,
+    97
+   ]
+  },
+  {
+   "tid": "t158",
+   "kind": "cross",
+   "split": "seen",
+   "size": 10,
+   "ds": null,
+   "gids": [
+    3,
+    8,
+    12,
+    17,
+    20,
+    51,
+    74,
+    90,
+    92,
+    101
+   ]
+  },
+  {
+   "tid": "t159",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 10,
+   "ds": null,
+   "gids": [
+    0,
+    7,
+    9,
+    13,
+    30,
+    50,
+    61,
+    64,
+    75,
+    90
+   ]
+  },
+  {
+   "tid": "t160",
+   "kind": "cross",
+   "split": "seen",
+   "size": 10,
+   "ds": null,
+   "gids": [
+    4,
+    17,
+    21,
+    52,
+    59,
+    61,
+    66,
+    90,
+    91,
+    95
+   ]
+  },
+  {
+   "tid": "t161",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 10,
+   "ds": null,
+   "gids": [
+    1,
+    2,
+    3,
+    8,
+    9,
+    24,
+    28,
+    42,
+    66,
+    101
+   ]
+  },
+  {
+   "tid": "t162",
+   "kind": "cross",
+   "split": "seen",
+   "size": 10,
+   "ds": null,
+   "gids": [
+    2,
+    4,
+    5,
+    9,
+    14,
+    31,
+    34,
+    49,
+    71,
+    86
+   ]
+  },
+  {
+   "tid": "t163",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 10,
+   "ds": null,
+   "gids": [
+    9,
+    20,
+    28,
+    30,
+    39,
+    44,
+    52,
+    53,
+    78,
+    91
+   ]
+  },
+  {
+   "tid": "t164",
+   "kind": "cross",
+   "split": "seen",
+   "size": 10,
+   "ds": null,
+   "gids": [
+    22,
+    35,
+    45,
+    58,
+    61,
+    63,
+    64,
+    76,
+    90,
+    101
+   ]
+  },
+  {
+   "tid": "t165",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 10,
+   "ds": null,
+   "gids": [
+    2,
+    14,
+    19,
+    34,
+    45,
+    57,
+    59,
+    67,
+    84,
+    102
+   ]
+  },
+  {
+   "tid": "t166",
+   "kind": "cross",
+   "split": "seen",
+   "size": 20,
+   "ds": null,
+   "gids": [
+    3,
+    9,
+    10,
+    13,
+    15,
+    17,
+    39,
+    43,
+    46,
+    48,
+    50,
+    58,
+    64,
+    66,
+    73,
+    80,
+    89,
+    91,
+    96,
+    101
+   ]
+  },
+  {
+   "tid": "t167",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 20,
+   "ds": null,
+   "gids": [
+    2,
+    4,
+    5,
+    7,
+    19,
+    20,
+    24,
+    26,
+    28,
+    29,
+    33,
+    41,
+    45,
+    55,
+    68,
+    86,
+    87,
+    89,
+    96,
+    102
+   ]
+  },
+  {
+   "tid": "t168",
+   "kind": "cross",
+   "split": "seen",
+   "size": 20,
+   "ds": null,
+   "gids": [
+    2,
+    5,
+    13,
+    23,
+    31,
+    33,
+    43,
+    51,
+    57,
+    60,
+    64,
+    77,
+    78,
+    86,
+    89,
+    92,
+    96,
+    97,
+    98,
+    101
+   ]
+  },
+  {
+   "tid": "t169",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 20,
+   "ds": null,
+   "gids": [
+    3,
+    7,
+    19,
+    21,
+    22,
+    38,
+    40,
+    41,
+    47,
+    54,
+    56,
+    61,
+    65,
+    66,
+    70,
+    72,
+    75,
+    82,
+    85,
+    89
+   ]
+  },
+  {
+   "tid": "t170",
+   "kind": "cross",
+   "split": "seen",
+   "size": 20,
+   "ds": null,
+   "gids": [
+    5,
+    8,
+    14,
+    17,
+    22,
+    23,
+    25,
+    29,
+    31,
+    49,
+    52,
+    58,
+    62,
+    69,
+    73,
+    76,
+    81,
+    83,
+    92,
+    99
+   ]
+  },
+  {
+   "tid": "t171",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 20,
+   "ds": null,
+   "gids": [
+    7,
+    10,
+    12,
+    18,
+    19,
+    24,
+    26,
+    27,
+    40,
+    58,
+    59,
+    61,
+    66,
+    68,
+    72,
+    75,
+    79,
+    80,
+    86,
+    89
+   ]
+  },
+  {
+   "tid": "t172",
+   "kind": "cross",
+   "split": "seen",
+   "size": 20,
+   "ds": null,
+   "gids": [
+    1,
+    2,
+    3,
+    4,
+    8,
+    12,
+    14,
+    15,
+    24,
+    33,
+    34,
+    47,
+    48,
+    51,
+    54,
+    56,
+    62,
+    77,
+    91,
+    98
+   ]
+  },
+  {
+   "tid": "t173",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 20,
+   "ds": null,
+   "gids": [
+    2,
+    3,
+    10,
+    15,
+    20,
+    23,
+    32,
+    55,
+    61,
+    63,
+    64,
+    75,
+    77,
+    82,
+    84,
+    85,
+    90,
+    93,
+    94,
+    102
+   ]
+  },
+  {
+   "tid": "t174",
+   "kind": "cross",
+   "split": "seen",
+   "size": 20,
+   "ds": null,
+   "gids": [
+    12,
+    13,
+    15,
+    17,
+    22,
+    25,
+    26,
+    37,
+    40,
+    48,
+    49,
+    56,
+    57,
+    59,
+    65,
+    69,
+    71,
+    81,
+    90,
+    97
+   ]
+  },
+  {
+   "tid": "t175",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 20,
+   "ds": null,
+   "gids": [
+    2,
+    4,
+    8,
+    10,
+    12,
+    13,
+    14,
+    28,
+    32,
+    42,
+    50,
+    62,
+    63,
+    71,
+    72,
+    75,
+    80,
+    82,
+    88,
+    90
+   ]
+  },
+  {
+   "tid": "t176",
+   "kind": "cross",
+   "split": "seen",
+   "size": 20,
+   "ds": null,
+   "gids": [
+    10,
+    11,
+    16,
+    20,
+    21,
+    22,
+    25,
+    49,
+    58,
+    59,
+    63,
+    65,
+    67,
+    73,
+    80,
+    88,
+    89,
+    90,
+    91,
+    97
+   ]
+  },
+  {
+   "tid": "t177",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 20,
+   "ds": null,
+   "gids": [
+    0,
+    4,
+    7,
+    11,
+    14,
+    19,
+    21,
+    35,
+    47,
+    54,
+    55,
+    59,
+    66,
+    67,
+    69,
+    72,
+    80,
+    82,
+    87,
+    99
+   ]
+  },
+  {
+   "tid": "t178",
+   "kind": "cross",
+   "split": "seen",
+   "size": 20,
+   "ds": null,
+   "gids": [
+    2,
+    9,
+    11,
+    22,
+    25,
+    41,
+    47,
+    48,
+    61,
+    62,
+    79,
+    80,
+    85,
+    90,
+    91,
+    92,
+    94,
+    99,
+    100,
+    102
+   ]
+  },
+  {
+   "tid": "t179",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 20,
+   "ds": null,
+   "gids": [
+    7,
+    13,
+    19,
+    28,
+    30,
+    46,
+    47,
+    51,
+    52,
+    60,
+    65,
+    67,
+    68,
+    70,
+    76,
+    80,
+    86,
+    93,
+    98,
+    102
+   ]
+  },
+  {
+   "tid": "t180",
+   "kind": "cross",
+   "split": "seen",
+   "size": 20,
+   "ds": null,
+   "gids": [
+    0,
+    2,
+    3,
+    13,
+    22,
+    23,
+    25,
+    30,
+    36,
+    37,
+    48,
+    54,
+    63,
+    64,
+    69,
+    70,
+    80,
+    85,
+    89,
+    100
+   ]
+  },
+  {
+   "tid": "t181",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 20,
+   "ds": null,
+   "gids": [
+    1,
+    5,
+    7,
+    10,
+    14,
+    28,
+    29,
+    45,
+    46,
+    53,
+    54,
+    66,
+    68,
+    69,
+    71,
+    72,
+    74,
+    78,
+    92,
+    99
+   ]
+  },
+  {
+   "tid": "t182",
+   "kind": "cross",
+   "split": "seen",
+   "size": 40,
+   "ds": null,
+   "gids": [
+    2,
+    3,
+    5,
+    6,
+    8,
+    10,
+    12,
+    15,
+    16,
+    17,
+    18,
+    24,
+    26,
+    27,
+    32,
+    33,
+    38,
+    39,
+    43,
+    48,
+    49,
+    51,
+    52,
+    54,
+    56,
+    57,
+    60,
+    65,
+    66,
+    71,
+    77,
+    81,
+    83,
+    86,
+    89,
+    92,
+    95,
+    97,
+    98,
+    100
+   ]
+  },
+  {
+   "tid": "t183",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 40,
+   "ds": null,
+   "gids": [
+    1,
+    3,
+    5,
+    6,
+    7,
+    8,
+    12,
+    15,
+    19,
+    20,
+    21,
+    23,
+    24,
+    27,
+    28,
+    29,
+    31,
+    37,
+    42,
+    44,
+    47,
+    51,
+    53,
+    54,
+    55,
+    58,
+    60,
+    65,
+    71,
+    72,
+    74,
+    75,
+    76,
+    81,
+    82,
+    84,
+    92,
+    94,
+    97,
+    100
+   ]
+  },
+  {
+   "tid": "t184",
+   "kind": "cross",
+   "split": "seen",
+   "size": 40,
+   "ds": null,
+   "gids": [
+    2,
+    4,
+    12,
+    14,
+    15,
+    17,
+    23,
+    24,
+    25,
+    26,
+    27,
+    29,
+    30,
+    35,
+    36,
+    37,
+    38,
+    39,
+    41,
+    46,
+    48,
+    50,
+    51,
+    56,
+    57,
+    59,
+    62,
+    64,
+    69,
+    70,
+    76,
+    79,
+    83,
+    85,
+    89,
+    91,
+    94,
+    95,
+    99,
+    102
+   ]
+  },
+  {
+   "tid": "t185",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 40,
+   "ds": null,
+   "gids": [
+    4,
+    6,
+    7,
+    10,
+    13,
+    15,
+    19,
+    21,
+    23,
+    24,
+    25,
+    26,
+    28,
+    37,
+    38,
+    39,
+    42,
+    44,
+    51,
+    53,
+    54,
+    55,
+    56,
+    58,
+    64,
+    65,
+    66,
+    68,
+    70,
+    72,
+    76,
+    77,
+    84,
+    85,
+    88,
+    92,
+    93,
+    99,
+    101,
+    102
+   ]
+  },
+  {
+   "tid": "t186",
+   "kind": "cross",
+   "split": "seen",
+   "size": 40,
+   "ds": null,
+   "gids": [
+    4,
+    8,
+    10,
+    16,
+    21,
+    23,
+    24,
+    25,
+    26,
+    29,
+    37,
+    39,
+    41,
+    43,
+    44,
+    46,
+    48,
+    49,
+    50,
+    51,
+    57,
+    58,
+    61,
+    62,
+    65,
+    66,
+    69,
+    70,
+    71,
+    74,
+    78,
+    81,
+    83,
+    88,
+    90,
+    91,
+    92,
+    96,
+    97,
+    101
+   ]
+  },
+  {
+   "tid": "t187",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 40,
+   "ds": null,
+   "gids": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    13,
+    14,
+    17,
+    18,
+    19,
+    20,
+    21,
+    25,
+    28,
+    29,
+    33,
+    42,
+    44,
+    52,
+    53,
+    55,
+    64,
+    66,
+    68,
+    71,
+    72,
+    74,
+    76,
+    77,
+    83,
+    84,
+    85,
+    90,
+    93,
+    99,
+    100,
+    101,
+    102
+   ]
+  },
+  {
+   "tid": "t188",
+   "kind": "cross",
+   "split": "seen",
+   "size": 40,
+   "ds": null,
+   "gids": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    17,
+    18,
+    20,
+    25,
+    29,
+    32,
+    34,
+    39,
+    46,
+    48,
+    50,
+    60,
+    67,
+    69,
+    71,
+    73,
+    76,
+    80,
+    85,
+    87,
+    88,
+    90,
+    91,
+    94,
+    96,
+    97,
+    99,
+    101,
+    102
+   ]
+  },
+  {
+   "tid": "t189",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 40,
+   "ds": null,
+   "gids": [
+    1,
+    3,
+    7,
+    9,
+    10,
+    12,
+    14,
+    15,
+    18,
+    19,
+    22,
+    24,
+    26,
+    35,
+    37,
+    42,
+    44,
+    53,
+    54,
+    55,
+    58,
+    60,
+    64,
+    66,
+    68,
+    69,
+    70,
+    74,
+    75,
+    77,
+    79,
+    81,
+    82,
+    84,
+    87,
+    88,
+    92,
+    93,
+    95,
+    101
+   ]
+  },
+  {
+   "tid": "t190",
+   "kind": "cross",
+   "split": "seen",
+   "size": 40,
+   "ds": null,
+   "gids": [
+    2,
+    11,
+    12,
+    15,
+    16,
+    17,
+    20,
+    21,
+    23,
+    24,
+    25,
+    26,
+    29,
+    38,
+    39,
+    43,
+    44,
+    46,
+    48,
+    50,
+    57,
+    59,
+    60,
+    62,
+    63,
+    64,
+    65,
+    66,
+    70,
+    76,
+    81,
+    83,
+    85,
+    90,
+    92,
+    94,
+    96,
+    97,
+    98,
+    101
+   ]
+  },
+  {
+   "tid": "t191",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 40,
+   "ds": null,
+   "gids": [
+    6,
+    7,
+    10,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    24,
+    26,
+    27,
+    28,
+    34,
+    35,
+    42,
+    52,
+    55,
+    59,
+    60,
+    61,
+    66,
+    68,
+    72,
+    75,
+    76,
+    79,
+    80,
+    81,
+    82,
+    85,
+    86,
+    87,
+    89,
+    92,
+    93,
+    94,
+    97,
+    100,
+    102
+   ]
+  },
+  {
+   "tid": "t192",
+   "kind": "cross",
+   "split": "seen",
+   "size": 40,
+   "ds": null,
+   "gids": [
+    0,
+    1,
+    2,
+    6,
+    8,
+    10,
+    11,
+    12,
+    14,
+    16,
+    17,
+    18,
+    20,
+    21,
+    23,
+    24,
+    30,
+    31,
+    33,
+    35,
+    38,
+    39,
+    40,
+    48,
+    51,
+    52,
+    60,
+    63,
+    73,
+    77,
+    79,
+    81,
+    83,
+    85,
+    86,
+    90,
+    95,
+    97,
+    99,
+    100
+   ]
+  },
+  {
+   "tid": "t193",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 40,
+   "ds": null,
+   "gids": [
+    1,
+    6,
+    7,
+    13,
+    14,
+    15,
+    16,
+    18,
+    19,
+    20,
+    21,
+    42,
+    47,
+    50,
+    51,
+    53,
+    56,
+    58,
+    60,
+    61,
+    64,
+    65,
+    68,
+    71,
+    72,
+    75,
+    76,
+    79,
+    80,
+    81,
+    82,
+    84,
+    85,
+    90,
+    92,
+    93,
+    94,
+    96,
+    98,
+    99
+   ]
+  },
+  {
+   "tid": "t194",
+   "kind": "cross",
+   "split": "seen",
+   "size": 40,
+   "ds": null,
+   "gids": [
+    10,
+    13,
+    14,
+    16,
+    17,
+    18,
+    20,
+    21,
+    22,
+    24,
+    25,
+    26,
+    30,
+    32,
+    38,
+    41,
+    43,
+    51,
+    52,
+    54,
+    56,
+    57,
+    58,
+    59,
+    61,
+    62,
+    63,
+    65,
+    67,
+    73,
+    76,
+    80,
+    81,
+    83,
+    85,
+    86,
+    89,
+    91,
+    94,
+    102
+   ]
+  },
+  {
+   "tid": "t195",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 40,
+   "ds": null,
+   "gids": [
+    1,
+    3,
+    4,
+    6,
+    7,
+    9,
+    11,
+    19,
+    23,
+    26,
+    27,
+    28,
+    29,
+    30,
+    41,
+    42,
+    51,
+    54,
+    55,
+    56,
+    58,
+    67,
+    68,
+    69,
+    71,
+    72,
+    73,
+    74,
+    75,
+    80,
+    82,
+    83,
+    84,
+    85,
+    89,
+    94,
+    95,
+    98,
+    99,
+    102
+   ]
+  },
+  {
+   "tid": "t196",
+   "kind": "cross",
+   "split": "seen",
+   "size": 40,
+   "ds": null,
+   "gids": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    18,
+    20,
+    23,
+    26,
+    27,
+    30,
+    31,
+    32,
+    36,
+    37,
+    43,
+    46,
+    51,
+    56,
+    58,
+    63,
+    69,
+    70,
+    74,
+    76,
+    78,
+    80,
+    81,
+    86,
+    90,
+    95,
+    96,
+    102
+   ]
+  },
+  {
+   "tid": "t197",
+   "kind": "cross",
+   "split": "heldout",
+   "size": 40,
+   "ds": null,
+   "gids": [
+    0,
+    1,
+    2,
+    4,
+    6,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    19,
+    22,
+    26,
+    28,
+    42,
+    45,
+    49,
+    52,
+    53,
+    55,
+    64,
+    67,
+    68,
+    70,
+    71,
+    72,
+    75,
+    77,
+    80,
+    82,
+    83,
+    84,
+    86,
+    87,
+    90,
+    92,
+    94,
+    95,
+    101
+   ]
+  }
+ ]
+}

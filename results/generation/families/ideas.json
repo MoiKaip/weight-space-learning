@@ -1,0 +1,347 @@
+[
+ {
+  "run": "hyper_kd",
+  "title": "D2 · Distill the zoo ensemble",
+  "text": "Train the hypernetwork against the averaged soft predictions of all 10 originals (0.8958 test as an ensemble) instead of hard labels alone. Removed the weak tail: worst sample 0.863 to 0.883."
+ },
+ {
+  "run": "hyper_kd_long",
+  "title": "D3 · Weaker zoo prior, longer functional training",
+  "text": "IMLE weight 0.5 to 0.1 so samples can improve past the zoo snapshots; functional stage 3k to 6k steps."
+ },
+ {
+  "run": "hyper_kd_12k",
+  "title": "D4 · Functional stage doubled again",
+  "text": "12k functional steps; tests whether the D3 curve was still climbing."
+ },
+ {
+  "run": "x_dit_guided",
+  "title": "E1 · Task-loss guided diffusion sampling",
+  "state": "queued",
+  "text": "Reuse the trained DiT unchanged; at each DDIM step, score the predicted weights on training images with the distillation loss and nudge them along its gradient. Aims to cut the DiT's weak tail without retraining."
+ },
+ {
+  "run": "x_dit_guided_s2",
+  "title": "E1b · Stronger guidance",
+  "state": "queued",
+  "text": "Guidance step doubled (scale 1.0)."
+ },
+ {
+  "run": "x_dit_guided_r100",
+  "title": "E1c · Stronger guidance + 100 refinement steps",
+  "state": "queued",
+  "text": "Scale 1.0 and 100 guided steps after diffusion ends; trades sample time for accuracy."
+ },
+ {
+  "run": "hyper_m16",
+  "title": "D5 · 16 models per functional step",
+  "state": "queued",
+  "text": "Twice as many generated classifiers per gradient step: more signal on the whole distribution, slower steps."
+ },
+ {
+  "run": "hyper_noprior",
+  "title": "D6 · No zoo prior in stage 2",
+  "state": "queued",
+  "text": "Ablation: drop the IMLE term entirely. Tests whether the prior is what keeps samples diverse."
+ },
+ {
+  "run": "hyper_kd09",
+  "title": "D7 · Heavier distillation",
+  "state": "queued",
+  "text": "Distillation weight 0.7 to 0.9."
+ },
+ {
+  "run": "hyper_deep8",
+  "title": "D8 · Deeper hypernetwork",
+  "state": "queued",
+  "text": "8 transformer blocks instead of 6."
+ },
+ {
+  "run": "hyper_nostage1",
+  "title": "D9 · No zoo pre-training",
+  "state": "queued",
+  "text": "Ablation: skip IMLE stage 1. Tests whether the zoo matters at all, or a hypernetwork trained only on the task does as well."
+ },
+ {
+  "run": "hyper_kd_20k",
+  "title": "D10 · 20k functional steps",
+  "state": "queued",
+  "text": "Longest training budget; where does the improvement flatten?"
+ },
+ {
+  "run": "sane_r4",
+  "title": "B2 · More SANE subsampling",
+  "state": "queued",
+  "text": "4 rounds of 1,000 KDE draws, keeping the best by validation accuracy each round."
+ },
+ {
+  "run": "pdiff_ae10k",
+  "title": "A2 · Longer p-diff autoencoder",
+  "state": "queued",
+  "text": "Autoencoder trained 2x longer, testing whether reconstruction fidelity is p-diff's ceiling."
+ },
+ {
+  "run": "x_dit_func",
+  "title": "E3 · Functionally fine-tuned diffusion",
+  "state": "queued",
+  "text": "Continue training the DiT with its diffusion loss plus 0.1 x the distillation loss on its own clean-weight prediction at low noise. Aims to keep the DiT's diversity while raising accuracy."
+ },
+ {
+  "run": "x_dit_func_g1",
+  "title": "E3b · Stronger task loss in the diffusion fine-tune",
+  "state": "queued",
+  "text": "Task-loss weight 1.0 instead of 0.1."
+ },
+ {
+  "run": "x_hyper_ncl",
+  "title": "E2 · Hypernetwork with negative-correlation diversity",
+  "state": "queued",
+  "text": "Reward each generated model for disagreeing with the group's average prediction while staying correct (beta 0.5), on the D5 recipe."
+ },
+ {
+  "run": "x_hyper_ncl2",
+  "title": "E2b · Stronger negative correlation",
+  "state": "queued",
+  "text": "Beta 2.0."
+ },
+ {
+  "run": "x_hyper_spread",
+  "title": "E2c · Weight-space spread hinge",
+  "state": "queued",
+  "text": "Penalize pairs of generated models that are closer than two independently trained originals."
+ },
+ {
+  "run": "x_hyper_spread_ncl",
+  "title": "E2d · Spread hinge + negative correlation",
+  "state": "queued",
+  "text": "Both diversity terms together."
+ },
+ {
+  "run": "x_dit_guided_s02",
+  "title": "E1d · Gentler guidance",
+  "state": "queued",
+  "text": "Guidance scale 0.2."
+ },
+ {
+  "run": "sane",
+  "title": "B · SANE baseline (re-run)",
+  "state": "queued",
+  "text": "Re-run after the timer-bug crash; first attempt reached reconstruction error 0.013."
+ },
+ {
+  "run": "x_sane_latent",
+  "title": "E4 · Functional hypernetwork in SANE's latent space",
+  "state": "queued",
+  "text": "Noise -> transformer -> SANE per-token latents -> frozen SANE decoder -> weights; IMLE against zoo encodings, then distillation task loss through the decoder. Hope: the decoder keeps samples realistic and varied."
+ },
+ {
+  "run": "x_sane_latent_ncl",
+  "title": "E4b · E4 + negative-correlation diversity",
+  "state": "queued",
+  "text": "Beta 0.5."
+ },
+ {
+  "run": "x_sane_latent_lam1",
+  "title": "E4c · E4 with a stronger latent prior",
+  "state": "queued",
+  "text": "Latent IMLE weight 1.0 instead of 0.1."
+ },
+ {
+  "run": "x_ft_dit_100",
+  "title": "E5 · DiT samples + 100-step batched fine-tune",
+  "state": "queued",
+  "text": "Fine-tune 100 DiT samples together for 100 steps with plain cross-entropy; does diversity survive while accuracy reaches the bar?"
+ },
+ {
+  "run": "x_ft_random_100",
+  "title": "E5 control · random init + 100-step fine-tune",
+  "state": "queued",
+  "text": "Same fine-tune from ordinary random initializations, to show how much the generator itself contributes."
+ },
+ {
+  "run": "x_ft_dit_300",
+  "title": "E5 · DiT samples + 300-step batched fine-tune",
+  "state": "queued",
+  "text": "Fine-tune 100 DiT samples together for 300 steps with plain cross-entropy; does diversity survive while accuracy reaches the bar?"
+ },
+ {
+  "run": "x_ft_random_300",
+  "title": "E5 control · random init + 300-step fine-tune",
+  "state": "queued",
+  "text": "Same fine-tune from ordinary random initializations, to show how much the generator itself contributes."
+ },
+ {
+  "run": "x_ft_dit_1000",
+  "title": "E5 · DiT samples + 1000-step batched fine-tune",
+  "state": "queued",
+  "text": "Fine-tune 100 DiT samples together for 1000 steps with plain cross-entropy; does diversity survive while accuracy reaches the bar?"
+ },
+ {
+  "run": "x_ft_random_1000",
+  "title": "E5 control · random init + 1000-step fine-tune",
+  "state": "queued",
+  "text": "Same fine-tune from ordinary random initializations, to show how much the generator itself contributes."
+ },
+ {
+  "run": "x_ft_sane_300",
+  "title": "E5 · SANE samples + 300-step fine-tune",
+  "state": "queued",
+  "text": "Same idea starting from SANE (B2) samples."
+ },
+ {
+  "run": "x_ft_pdiff_1000",
+  "title": "E5 · p-diff samples + 1000-step fine-tune",
+  "state": "queued",
+  "text": "Same idea starting from p-diff (A2) samples."
+ },
+ {
+  "run": "x_dit_guided_s01",
+  "title": "E1e · Guidance scale 0.1",
+  "state": "queued",
+  "text": "Sweep below the 0.2 sweet spot."
+ },
+ {
+  "run": "x_dit_guided_s03",
+  "title": "E1f · Guidance scale 0.3",
+  "state": "queued",
+  "text": "Sweep above the 0.2 sweet spot."
+ },
+ {
+  "run": "x_dit_guided_s02_r0",
+  "title": "E1g · Scale 0.2 without refinement",
+  "state": "queued",
+  "text": "Is the gain from guidance during diffusion, or from the 30 refinement steps at the end?"
+ },
+ {
+  "run": "x_dit_guided_s02_all",
+  "title": "E1h · Scale 0.2 on every step",
+  "state": "queued",
+  "text": "Guide from the very first denoising step instead of only the last 60%."
+ },
+ {
+  "run": "x_func_guided_s02",
+  "title": "E1+E3 · Gentle guidance on the task-tuned DiT",
+  "state": "queued",
+  "text": "Combine the two diffusion improvements."
+ },
+ {
+  "run": "x_hyper_bag",
+  "title": "E6 · Hyper-bagging",
+  "state": "queued",
+  "text": "Each generated classifier is trained on one of 32 bootstrap reweightings of the training data, entered through a learned view embedding. No distillation. Aims for samples that make different mistakes, like bagged models."
+ },
+ {
+  "run": "x_hyper_bag_kd",
+  "title": "E6b · Hyper-bagging with distillation",
+  "state": "queued",
+  "text": "Same, with distillation 0.7: tests whether distillation is what collapses diversity."
+ },
+ {
+  "run": "x_hyper_bag_v8",
+  "title": "E6c · Hyper-bagging with 8 views",
+  "state": "queued",
+  "text": "Fewer, more distinct views."
+ },
+ {
+  "run": "x_ft_dit_3000",
+  "title": "E5b · DiT + 3000-step fine-tune",
+  "state": "queued",
+  "text": "Longer shared-batch fine-tune."
+ },
+ {
+  "run": "x_ft_dit_1000_ind",
+  "title": "E5c · DiT + 1000 steps, independent batches",
+  "state": "queued",
+  "text": "Each of the 100 models gets its own random image batch each step, like separate training runs."
+ },
+ {
+  "run": "x_ft_dit_3000_ind",
+  "title": "E5d · DiT + 3000 steps, independent batches",
+  "state": "queued",
+  "text": "Longer version."
+ },
+ {
+  "run": "x_ft_random_3000_ind",
+  "title": "E5 control · random + 3000 steps, independent",
+  "state": "queued",
+  "text": "Control for E5d."
+ },
+ {
+  "run": "x_ft_guided_1000_ind",
+  "title": "E5e · Guided DiT (E1d) + 1000 steps, independent",
+  "state": "queued",
+  "text": "Start from the better gently guided samples."
+ },
+ {
+  "run": "x_ft_guided_3000_ind",
+  "title": "E5f · Guided DiT (E1d) + 3000 steps, independent",
+  "state": "queued",
+  "text": "Longer version."
+ },
+ {
+  "run": "x_ft_func_1000_ind",
+  "title": "E5g · Task-tuned DiT (E3) + 1000 steps, independent",
+  "state": "queued",
+  "text": "Start from E3's samples."
+ },
+ {
+  "run": "x_ft_pdiff_3000_ind",
+  "title": "E5h · p-diff (A2) + 3000 steps, independent",
+  "state": "queued",
+  "text": "How far does the weakest generator get?"
+ },
+ {
+  "run": "x_dit_guided_s005",
+  "title": "E1i · Guidance scale 0.05",
+  "state": "queued",
+  "text": "Is the peak below 0.1?"
+ },
+ {
+  "run": "x_dit_guided_s003",
+  "title": "E1j · Guidance scale 0.03",
+  "state": "queued",
+  "text": "Lower still."
+ },
+ {
+  "run": "x_ft_s01_1000_ind",
+  "title": "E5i · Scale-0.1 guided samples + 1000 steps, independent",
+  "state": "queued",
+  "text": "Fine-tune the best diverse starting point so far."
+ },
+ {
+  "run": "x_ft_s01_3000_ind",
+  "title": "E5j · Scale-0.1 guided samples + 3000 steps, independent",
+  "state": "queued",
+  "text": "Longer version."
+ },
+ {
+  "run": "x_ft_s01_3000",
+  "title": "E5k · Scale-0.1 guided samples + 3000 steps, shared batch",
+  "state": "queued",
+  "text": "Shared-batch version for comparison."
+ },
+ {
+  "run": "x_ft_dit_6000_ind",
+  "title": "E5l · DiT + 6000 steps, independent",
+  "state": "queued",
+  "text": "Longest fine-tune of plain DiT samples."
+ },
+ {
+  "run": "x_ft_s01_6000_ind",
+  "title": "E5m · Scale-0.1 guided + 6000 steps, independent",
+  "state": "queued",
+  "text": "Longest fine-tune of the best guided samples."
+ },
+ {
+  "run": "x_ft_guided_6000_ind",
+  "title": "E5n · Scale-0.2 guided + 6000 steps, independent",
+  "state": "queued",
+  "text": "Longest fine-tune of the E1d samples."
+ },
+ {
+  "run": "x_ft_random_6000_ind",
+  "title": "E5 control · random + 6000 steps, independent",
+  "state": "queued",
+  "text": "Control for the 6,000-step runs."
+ }
+]

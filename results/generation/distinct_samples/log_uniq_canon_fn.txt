@@ -1,0 +1,28 @@
+spread target (median normalized distance between originals): 395.9
+HyperNet params 7.6M
+uniq: canonical radius r = 19.29 (median canonical distance between the 10 originals)
+s1 step 500 imle 0.7389  t=48s
+s1 step 1000 imle 0.7234  t=94s
+s1 step 1500 imle 0.7236  t=141s
+  [after_stage1] val acc of 32 samples: mean 0.7337 min 0.5995
+s2 step 500 ce 1.1582 imle 1.0514  t=204s  uniq {'canon_dist': 35.21, 'fn': 2.6628}
+s2 step 1000 ce 0.7168 imle 1.6199  t=271s  uniq {'canon_dist': 84.52, 'fn': 1.9547}
+  [s2_1000] val acc of 32 samples: mean 0.8741 min 0.8639
+s2 step 1500 ce 0.5589 imle 1.9685  t=337s  uniq {'canon_dist': 75.23, 'fn': 1.5364}
+s2 step 2000 ce 0.3922 imle 2.4608  t=403s  uniq {'canon_dist': 138.96, 'fn': 1.8351}
+  [s2_2000] val acc of 32 samples: mean 0.8785 min 0.8760
+s2 step 2500 ce 0.2947 imle 2.0587  t=471s  uniq {'canon_dist': 115.88, 'fn': 1.4233}
+s2 step 3000 ce 0.3948 imle 2.4666  t=538s  uniq {'canon_dist': 122.53, 'fn': 1.4101}
+  [s2_3000] val acc of 32 samples: mean 0.8802 min 0.8780
+s2 step 3500 ce 0.2379 imle 2.4652  t=605s  uniq {'canon_dist': 144.72, 'fn': 1.4416}
+s2 step 4000 ce 0.1894 imle 2.6522  t=672s  uniq {'canon_dist': 184.8, 'fn': 1.697}
+  [s2_4000] val acc of 32 samples: mean 0.8852 min 0.8836
+s2 step 4500 ce 0.1790 imle 2.6222  t=739s  uniq {'canon_dist': 221.25, 'fn': 1.3578}
+s2 step 5000 ce 0.1841 imle 2.3435  t=806s  uniq {'canon_dist': 208.83, 'fn': 1.3345}
+  [s2_5000] val acc of 32 samples: mean 0.8877 min 0.8860
+s2 step 5500 ce 0.1535 imle 2.7859  t=871s  uniq {'canon_dist': 164.34, 'fn': 1.3953}
+s2 step 6000 ce 0.1478 imle 2.5691  t=938s  uniq {'canon_dist': 196.52, 'fn': 1.3835}
+  [s2_6000] val acc of 32 samples: mean 0.8882 min 0.8866
+uniqueness {'r': 19.28547477722168, 'originals_canon_dist': 18.86562156677246, 'canon_dist_mean': 184.77464294433594, 'canon_dist_min': 5.14447546005249, 'frac_pairs_within_r': 0.011111111380159855, 'nearest_zoo_mean': 246.23992919921875, 'frac_within_r_of_zoo': 0.0, 'n': 100}
+[uniq_canon_fn] n=100  test mean 0.8812  median 0.8812  max 0.8831  min 0.8796  | val mean 0.8882  >=zoo-mean 0.00
+[uniq_canon_fn] timings {'gen_train_time': 938.156276899972, 'sample_time_per_model': 0.0008808720001252368, 'sample_time_single': 0.016051199985668063}

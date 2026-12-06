@@ -1,0 +1,132 @@
+=== [1/6] Alignment (Git Re-Basin) ===
+Reference model: id=63 acc=0.8874
+  aligned 50/300  (1s)
+  aligned 100/300  (1s)
+  aligned 150/300  (2s)
+  aligned 200/300  (2s)
+  aligned 250/300  (3s)
+  aligned 300/300  (4s)
+
+Saved aligned zoo -> ~\OneDrive\Documents\Capstone\weight_diffusion\data\model_zoo\zoo_aligned.pt
+Mean L2^2 to reference:  before=2129.81  after=1684.12  (reduction 20.9%)
+=== [2/6] Contrastive autoencoder (alpha=0.5) ===
+[contrastive] zoo 300x111146  alpha=0.5  latent=256  noise_std=0.1  device=cuda
+  ep   0  rec=2.1157  con=4.1834  z_std=0.2759  (1s)
+  ep  10  rec=1.5594  con=3.3317  z_std=0.5847  (6s)
+  ep  20  rec=1.4425  con=3.1259  z_std=0.6649  (12s)
+  ep  30  rec=1.3412  con=3.0670  z_std=0.7627  (17s)
+  ep  40  rec=1.2590  con=3.0228  z_std=0.8163  (23s)
+  ep  50  rec=1.1105  con=2.9705  z_std=0.8806  (28s)
+  ep  60  rec=1.0391  con=2.9796  z_std=0.8979  (34s)
+  ep  70  rec=1.2711  con=2.9787  z_std=0.9525  (39s)
+  ep  80  rec=0.9584  con=2.9469  z_std=0.9567  (45s)
+  ep  90  rec=0.8397  con=2.9645  z_std=0.9949  (51s)
+  ep 100  rec=0.7916  con=2.9368  z_std=0.9959  (57s)
+  ep 110  rec=0.7590  con=2.9376  z_std=1.0459  (62s)
+  ep 120  rec=0.7943  con=2.9216  z_std=1.0787  (68s)
+  ep 130  rec=0.6237  con=2.8968  z_std=1.1108  (74s)
+  ep 140  rec=0.5720  con=2.9169  z_std=1.1228  (80s)
+  ep 150  rec=0.5346  con=2.9140  z_std=1.1287  (86s)
+  ep 160  rec=0.5654  con=2.9021  z_std=1.1548  (92s)
+  ep 170  rec=0.4754  con=2.9101  z_std=1.1750  (99s)
+  ep 180  rec=0.4194  con=2.8950  z_std=1.1806  (106s)
+  ep 190  rec=0.3957  con=2.8839  z_std=1.1940  (112s)
+  ep 199  rec=0.3773  con=2.9065  z_std=1.1773  (118s)
+[contrastive] raw-weight recon MSE = 1.657658e-03
+[contrastive] latent std (mean over dims) = 1.1773
+[contrastive] saved -> ~\OneDrive\Documents\Capstone\weight_diffusion\checkpoints\autoencoder_contrastive.pt
+=== [3/6] Reconstruction-only autoencoder (alpha=1.0, p-diff baseline) ===
+[recononly] zoo 300x111146  alpha=1.0  latent=256  noise_std=0.1  device=cuda
+  ep   0  rec=2.1240  con=0.0000  z_std=0.3191  (1s)
+  ep  10  rec=1.5365  con=0.0000  z_std=0.4060  (7s)
+  ep  20  rec=1.4872  con=0.0000  z_std=0.4297  (13s)
+  ep  30  rec=1.3846  con=0.0000  z_std=0.4689  (19s)
+  ep  40  rec=1.2685  con=0.0000  z_std=0.5752  (26s)
+  ep  50  rec=1.1326  con=0.0000  z_std=0.6149  (33s)
+  ep  60  rec=1.0984  con=0.0000  z_std=0.6158  (40s)
+  ep  70  rec=1.0187  con=0.0000  z_std=0.6591  (47s)
+  ep  80  rec=0.9704  con=0.0000  z_std=0.6905  (55s)
+  ep  90  rec=0.8472  con=0.0000  z_std=0.7444  (62s)
+  ep 100  rec=0.8607  con=0.0000  z_std=0.8101  (69s)
+  ep 110  rec=0.7221  con=0.0000  z_std=0.8724  (76s)
+  ep 120  rec=0.6418  con=0.0000  z_std=0.9050  (83s)
+  ep 130  rec=0.5882  con=0.0000  z_std=0.9203  (90s)
+  ep 140  rec=0.5429  con=0.0000  z_std=0.9391  (97s)
+  ep 150  rec=0.5408  con=0.0000  z_std=0.9951  (104s)
+  ep 160  rec=0.4526  con=0.0000  z_std=1.0146  (111s)
+  ep 170  rec=0.4053  con=0.0000  z_std=1.0265  (117s)
+  ep 180  rec=0.3758  con=0.0000  z_std=1.0541  (124s)
+  ep 190  rec=0.3245  con=0.0000  z_std=1.0636  (131s)
+  ep 199  rec=0.3091  con=0.0000  z_std=1.0751  (137s)
+[recononly] raw-weight recon MSE = 1.369724e-03
+[recononly] latent std (mean over dims) = 1.0751
+[recononly] saved -> ~\OneDrive\Documents\Capstone\weight_diffusion\checkpoints\autoencoder_recononly.pt
+=== [4/6] Latent diffusion (both) ===
+[diff:contrastive] latents 300x256  T=1000  device=cuda
+  ep    0  loss=0.9989  (0s)
+  ep   50  loss=0.7258  (1s)
+  ep  100  loss=0.6061  (2s)
+  ep  150  loss=0.5215  (2s)
+  ep  200  loss=0.4638  (3s)
+  ep  250  loss=0.3942  (4s)
+  ep  300  loss=0.3647  (5s)
+  ep  350  loss=0.3155  (5s)
+  ep  400  loss=0.3109  (6s)
+  ep  450  loss=0.2598  (7s)
+  ep  500  loss=0.2394  (8s)
+  ep  550  loss=0.2258  (9s)
+  ep  600  loss=0.1976  (9s)
+  ep  650  loss=0.1707  (10s)
+  ep  700  loss=0.1857  (11s)
+  ep  750  loss=0.1508  (12s)
+  ep  800  loss=0.1545  (13s)
+  ep  850  loss=0.1530  (13s)
+  ep  900  loss=0.1420  (14s)
+  ep  950  loss=0.1361  (15s)
+  ep  999  loss=0.1533  (16s)
+[diff:contrastive] saved -> ~\OneDrive\Documents\Capstone\weight_diffusion\checkpoints\diffusion_contrastive.pt
+[diff:recononly] latents 300x256  T=1000  device=cuda
+  ep    0  loss=0.9989  (0s)
+  ep   50  loss=0.7271  (1s)
+  ep  100  loss=0.6065  (1s)
+  ep  150  loss=0.5226  (2s)
+  ep  200  loss=0.4635  (3s)
+  ep  250  loss=0.3952  (3s)
+  ep  300  loss=0.3662  (4s)
+  ep  350  loss=0.3167  (5s)
+  ep  400  loss=0.3118  (6s)
+  ep  450  loss=0.2591  (6s)
+  ep  500  loss=0.2401  (7s)
+  ep  550  loss=0.2274  (8s)
+  ep  600  loss=0.1972  (8s)
+  ep  650  loss=0.1691  (9s)
+  ep  700  loss=0.1873  (10s)
+  ep  750  loss=0.1552  (10s)
+  ep  800  loss=0.1567  (11s)
+  ep  850  loss=0.1536  (12s)
+  ep  900  loss=0.1442  (12s)
+  ep  950  loss=0.1385  (13s)
+  ep  999  loss=0.1553  (14s)
+[diff:recononly] saved -> ~\OneDrive\Documents\Capstone\weight_diffusion\checkpoints\diffusion_recononly.pt
+=== [5/6] Generation (100 models each) ===
+[gen:contrastive] 100 models  acc mean=0.4687 max=0.7176 min=0.1741
+[gen:contrastive] saved -> ~\OneDrive\Documents\Capstone\weight_diffusion\results\generated_contrastive.pt
+[gen:recononly] 100 models  acc mean=0.4803 max=0.8044 min=0.1204
+[gen:recononly] saved -> ~\OneDrive\Documents\Capstone\weight_diffusion\results\generated_recononly.pt
+=== [6/6] Evaluation + figures ===
+~\capstone-venv\Lib\site-packages\umap\umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+Computing zoo wrong-prediction masks...
+random-init acc: mean=0.0979
+saved -> ~\OneDrive\Documents\Capstone\weight_diffusion\results\accuracy_and_novelty.png
+saved -> ~\OneDrive\Documents\Capstone\weight_diffusion\results\umap_contrastive.png
+saved -> ~\OneDrive\Documents\Capstone\weight_diffusion\results\interpolation_contrastive.png
+
+================ SUMMARY ================
+zoo:         acc mean=0.8059 max=0.8874
+random init: acc mean=0.0979
+[contrastive] gen acc mean=0.4687 max=0.7176 std=0.1263 | mean max-sim(novelty)=0.5293 | interp min acc=0.7539
+[recononly] gen acc mean=0.4803 max=0.8044 std=0.1601 | mean max-sim(novelty)=0.5270
+
+saved -> ~\OneDrive\Documents\Capstone\weight_diffusion\results\summary.json
+=== DONE. See results/ ===

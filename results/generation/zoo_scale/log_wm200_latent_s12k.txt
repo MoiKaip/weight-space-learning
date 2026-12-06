@@ -1,0 +1,43 @@
+latent hypernet params 5.2M
+s1 step 500 imle 0.9677
+s1 step 1000 imle 0.9723
+s1 step 1500 imle 0.9666
+  [after_stage1] val mean 0.8159 min 0.8118  t=118s
+s2 step 500 loss 0.3580 imle 1.1449  t=156s
+s2 step 1000 loss 0.3057 imle 1.0789  t=194s
+  [s2_1000] val mean 0.8895 min 0.8881  t=194s
+s2 step 1500 loss 0.2627 imle 1.0650  t=232s
+s2 step 2000 loss 0.2193 imle 1.0879  t=269s
+  [s2_2000] val mean 0.8916 min 0.8900  t=270s
+s2 step 2500 loss 0.2279 imle 1.0597  t=307s
+s2 step 3000 loss 0.2378 imle 1.0663  t=345s
+  [s2_3000] val mean 0.8929 min 0.8912  t=345s
+s2 step 3500 loss 0.2208 imle 1.0653  t=383s
+s2 step 4000 loss 0.2175 imle 1.0491  t=421s
+  [s2_4000] val mean 0.8929 min 0.8917  t=421s
+s2 step 4500 loss 0.2165 imle 1.0429  t=458s
+s2 step 5000 loss 0.1901 imle 1.0145  t=496s
+  [s2_5000] val mean 0.8944 min 0.8927  t=496s
+s2 step 5500 loss 0.2033 imle 1.0425  t=534s
+s2 step 6000 loss 0.2027 imle 1.0778  t=572s
+  [s2_6000] val mean 0.8957 min 0.8931  t=572s
+s2 step 6500 loss 0.1745 imle 1.0465  t=610s
+s2 step 7000 loss 0.1988 imle 1.0577  t=648s
+  [s2_7000] val mean 0.8963 min 0.8921  t=648s
+s2 step 7500 loss 0.2027 imle 1.0445  t=686s
+s2 step 8000 loss 0.1823 imle 1.1048  t=724s
+  [s2_8000] val mean 0.8967 min 0.8931  t=724s
+s2 step 8500 loss 0.1726 imle 1.0984  t=762s
+s2 step 9000 loss 0.1816 imle 1.0424  t=801s
+  [s2_9000] val mean 0.8973 min 0.8927  t=801s
+s2 step 9500 loss 0.1973 imle 1.1035  t=840s
+s2 step 10000 loss 0.1850 imle 1.0354  t=878s
+  [s2_10000] val mean 0.8980 min 0.8944  t=878s
+s2 step 10500 loss 0.2040 imle 1.1047  t=917s
+s2 step 11000 loss 0.1840 imle 1.0991  t=955s
+  [s2_11000] val mean 0.8973 min 0.8921  t=955s
+s2 step 11500 loss 0.1727 imle 1.1415  t=993s
+s2 step 12000 loss 0.1936 imle 1.0276  t=1031s
+  [s2_12000] val mean 0.8979 min 0.8904  t=1032s
+[wm200_latent_s12k] n=100  test mean 0.8910  median 0.8915  max 0.8930  min 0.8837  | val mean 0.8980  >=zoo-mean 0.84
+[wm200_latent_s12k] timings {'gen_train_time': 2493.77282329998, 'latent_hyper_time': 1031.5281141999876, 'sample_time_per_model': 0.0011997459997655823, 'sample_time_single': 0.01270319998729974}

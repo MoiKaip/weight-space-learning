@@ -1,0 +1,24 @@
+Hyper params 7.59M, datasets ['emnist_letters']
+s1 step 500 imle 0.6391  t=50s
+s1 step 1000 imle 0.3955  t=98s
+s1 step 1500 imle 0.3843  t=145s
+  [after_stage1] emnist_letters val acc of 32 samples: mean 0.4602 min 0.1844
+s2 step 500 loss 0.6796  t=164s
+s2 step 1000 loss 0.5007  t=183s
+  [s2_1000] emnist_letters val acc of 32 samples: mean 0.9041 min 0.9026
+s2 step 1500 loss 0.4264  t=202s
+s2 step 2000 loss 0.3744  t=221s
+  [s2_2000] emnist_letters val acc of 32 samples: mean 0.9135 min 0.9120
+s2 step 2500 loss 0.3287  t=240s
+s2 step 3000 loss 0.3097  t=260s
+  [s2_3000] emnist_letters val acc of 32 samples: mean 0.9156 min 0.9141
+s2 step 3500 loss 0.2832  t=279s
+s2 step 4000 loss 0.2665  t=299s
+  [s2_4000] emnist_letters val acc of 32 samples: mean 0.9190 min 0.9172
+s2 step 4500 loss 0.2727  t=319s
+s2 step 5000 loss 0.2402  t=339s
+  [s2_5000] emnist_letters val acc of 32 samples: mean 0.9211 min 0.9201
+s2 step 5500 loss 0.2100  t=358s
+s2 step 6000 loss 0.2520  t=378s
+  [s2_6000] emnist_letters val acc of 32 samples: mean 0.9209 min 0.9197
+[emnist_letters/hyper_d6] n=100 test mean 0.9158 max 0.9166 min 0.9151 | bar 0.9071 | {"spread_l2": 1.5936, "ens10_acc": 0.916, "ens10_gain": 0.0001}

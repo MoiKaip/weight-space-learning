@@ -1,0 +1,43 @@
+=== COND DIFFUSION contrastive ===
+[cdiff:contrastive_cond] latents 300x256  acc[0.323,0.887] p_uncond=0.15  device=cuda
+  ep    0  loss=0.9956  (0s)
+  ep  100  loss=0.6382  (2s)
+  ep  200  loss=0.4967  (4s)
+  ep  300  loss=0.3941  (5s)
+  ep  400  loss=0.2969  (7s)
+  ep  500  loss=0.2500  (9s)
+  ep  600  loss=0.1947  (11s)
+  ep  700  loss=0.1758  (13s)
+  ep  800  loss=0.1574  (14s)
+  ep  900  loss=0.1462  (16s)
+  ep  999  loss=0.1329  (18s)
+[cdiff:contrastive_cond] saved -> ~\OneDrive\Documents\Capstone\weight_diffusion\checkpoints\diffusion_contrastive_cond.pt
+=== COND DIFFUSION recononly ===
+[cdiff:recononly_cond] latents 300x256  acc[0.323,0.887] p_uncond=0.15  device=cuda
+  ep    0  loss=0.9955  (0s)
+  ep  100  loss=0.6404  (2s)
+  ep  200  loss=0.4982  (4s)
+  ep  300  loss=0.3964  (6s)
+  ep  400  loss=0.2976  (7s)
+  ep  500  loss=0.2530  (9s)
+  ep  600  loss=0.1970  (11s)
+  ep  700  loss=0.1770  (13s)
+  ep  800  loss=0.1603  (15s)
+  ep  900  loss=0.1457  (16s)
+  ep  999  loss=0.1360  (18s)
+[cdiff:recononly_cond] saved -> ~\OneDrive\Documents\Capstone\weight_diffusion\checkpoints\diffusion_recononly_cond.pt
+=== COND GEN contrastive ===
+[cgen:contrastive_cond] target_c=1.0  guidance sweep:
+  w= 0.0: mean=0.4746 med=0.4775 max=0.7564 >0.75:  1 >0.80:  0
+  w= 1.5: mean=0.5000 med=0.5110 max=0.8273 >0.75:  2 >0.80:  1
+  w= 3.0: mean=0.4962 med=0.4902 max=0.7701 >0.75:  3 >0.80:  0
+  w= 5.0: mean=0.5077 med=0.5176 max=0.8384 >0.75:  4 >0.80:  1
+[cgen:contrastive_cond] best guidance w=5.0 (mean 0.5077) -> ~\OneDrive\Documents\Capstone\weight_diffusion\results\generated_contrastive_cond.pt
+=== COND GEN recononly ===
+[cgen:recononly_cond] target_c=1.0  guidance sweep:
+  w= 0.0: mean=0.4912 med=0.5141 max=0.8147 >0.75:  5 >0.80:  1
+  w= 1.5: mean=0.4777 med=0.4802 max=0.7368 >0.75:  0 >0.80:  0
+  w= 3.0: mean=0.4619 med=0.4502 max=0.7410 >0.75:  0 >0.80:  0
+  w= 5.0: mean=0.5018 med=0.4934 max=0.7919 >0.75:  3 >0.80:  0
+[cgen:recononly_cond] best guidance w=5.0 (mean 0.5018) -> ~\OneDrive\Documents\Capstone\weight_diffusion\results\generated_recononly_cond.pt
+COND PIPELINE DONE exit=0

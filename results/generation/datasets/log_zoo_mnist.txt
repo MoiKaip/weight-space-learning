@@ -1,0 +1,9 @@
+[mnist] training 10 originals: 7800 steps, k=10
+  batched 19.5s for 10, alone 20.6s; snapshots (10, 195, 109386)
+  zoo: 0.9800 ± 0.0006; ensemble 0.9836; midpoint raw 0.657 aligned 0.970
+[mnist/zoo] n=10 test mean 0.9800 max 0.9810 min 0.9792 | bar 0.9800 | {"spread_l2": 23.6876, "ens10_acc": 0.9836, "ens10_gain": 0.0036}
+[mnist/scratch_1000] n=100 test mean 0.9591 max 0.9625 min 0.9544 | bar 0.9800 | {"spread_l2": 17.3185, "ens10_acc": 0.9607, "ens10_gain": 0.0018}
+[mnist/scratch_3000] n=100 test mean 0.9756 max 0.9786 min 0.9737 | bar 0.9800 | {"spread_l2": 21.9665, "ens10_acc": 0.9793, "ens10_gain": 0.0036}
+[mnist/scratch_full] n=100 test mean 0.9795 max 0.9816 min 0.9773 | bar 0.9800 | {"spread_l2": 28.5399, "ens10_acc": 0.9824, "ens10_gain": 0.0027}
+[mnist/random_ft_1000] n=100 test mean 0.9325 max 0.9386 min 0.9269 | bar 0.9800 | {"spread_l2": 14.3081, "ens10_acc": 0.935, "ens10_gain": 0.002}
+[mnist/random_ft_3000] n=100 test mean 0.9599 max 0.9629 min 0.9549 | bar 0.9800 | {"spread_l2": 16.3993, "ens10_acc": 0.9615, "ens10_gain": 0.0019}

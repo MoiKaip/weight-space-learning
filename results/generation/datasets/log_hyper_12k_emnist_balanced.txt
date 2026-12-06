@@ -1,0 +1,42 @@
+Hyper params 7.59M, datasets ['emnist_balanced']
+s1 step 500 imle 0.6504  t=48s
+s1 step 1000 imle 0.4394  t=96s
+s1 step 1500 imle 0.3527  t=143s
+  [after_stage1] emnist_balanced val acc of 32 samples: mean 0.3255 min 0.0283
+s2 step 500 loss 0.9559  t=162s
+s2 step 1000 loss 0.6739  t=181s
+  [s2_1000] emnist_balanced val acc of 32 samples: mean 0.8320 min 0.8297
+s2 step 1500 loss 0.5406  t=200s
+s2 step 2000 loss 0.4848  t=219s
+  [s2_2000] emnist_balanced val acc of 32 samples: mean 0.8415 min 0.8387
+s2 step 2500 loss 0.4333  t=238s
+s2 step 3000 loss 0.4149  t=258s
+  [s2_3000] emnist_balanced val acc of 32 samples: mean 0.8413 min 0.8398
+s2 step 3500 loss 0.3587  t=277s
+s2 step 4000 loss 0.3616  t=296s
+  [s2_4000] emnist_balanced val acc of 32 samples: mean 0.8457 min 0.8441
+s2 step 4500 loss 0.3855  t=315s
+s2 step 5000 loss 0.3700  t=335s
+  [s2_5000] emnist_balanced val acc of 32 samples: mean 0.8442 min 0.8429
+s2 step 5500 loss 0.3186  t=354s
+s2 step 6000 loss 0.3123  t=373s
+  [s2_6000] emnist_balanced val acc of 32 samples: mean 0.8471 min 0.8457
+s2 step 6500 loss 0.3061  t=393s
+s2 step 7000 loss 0.3315  t=412s
+  [s2_7000] emnist_balanced val acc of 32 samples: mean 0.8452 min 0.8434
+s2 step 7500 loss 0.3015  t=431s
+s2 step 8000 loss 0.2689  t=451s
+  [s2_8000] emnist_balanced val acc of 32 samples: mean 0.8496 min 0.8487
+s2 step 8500 loss 0.2637  t=470s
+s2 step 9000 loss 0.3226  t=489s
+  [s2_9000] emnist_balanced val acc of 32 samples: mean 0.8489 min 0.8478
+s2 step 9500 loss 0.2964  t=509s
+s2 step 10000 loss 0.2471  t=528s
+  [s2_10000] emnist_balanced val acc of 32 samples: mean 0.8494 min 0.8486
+s2 step 10500 loss 0.2878  t=547s
+s2 step 11000 loss 0.2528  t=567s
+  [s2_11000] emnist_balanced val acc of 32 samples: mean 0.8496 min 0.8485
+s2 step 11500 loss 0.2738  t=586s
+s2 step 12000 loss 0.3121  t=605s
+  [s2_12000] emnist_balanced val acc of 32 samples: mean 0.8500 min 0.8490
+[emnist_balanced/hyper_12k] n=100 test mean 0.8516 max 0.8525 min 0.8506 | bar 0.8400 | {"spread_l2": 1.0499, "ens10_acc": 0.8516, "ens10_gain": 0.0001}

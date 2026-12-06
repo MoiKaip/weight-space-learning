@@ -1,0 +1,13 @@
+DiT params: 7.5M, train samples 1960
+step 1000 loss 358.3613
+step 2000 loss 267.4680
+step 3000 loss 232.3392
+step 4000 loss 207.9493
+step 5000 loss 188.9795
+step 6000 loss 159.1885
+step 7000 loss 186.8035
+step 8000 loss 185.4400
+step 9000 loss 138.1445
+step 10000 loss 160.3372
+[dit] n=100  test mean 0.8627  median 0.8729  max 0.8875  min 0.7429  | val mean 0.8687
+[dit] timings {'gen_train_time': 1658.7506011999794, 'sample_time_per_model': 0.15012025100004395, 'sample_time_single': 0.9648130999994464}

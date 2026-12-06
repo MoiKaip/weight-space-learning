@@ -1,0 +1,35 @@
+train combos [('mn', 'fm'), ('fm', 'km')], held out ('mn', 'km'), residual 1
+step 500 mn+fm ce 0.8162 kd 3.1866  (67s)
+step 1000 mn+fm ce 0.5120 kd 2.1459  (133s)
+step 1500 mn+fm ce 0.4071 kd 1.9439  (199s)
+step 2000 fm+km ce 0.5504 kd 2.3232  (266s)
+  [step 2000] mn+fm VAL 0.8748
+  [step 2000] mn+km (held out) VAL 0.6337
+  [step 2000] fm+km VAL 0.8262
+step 2500 fm+km ce 0.5082 kd 2.0494  (332s)
+step 3000 fm+km ce 0.3805 kd 1.8629  (399s)
+step 3500 mn+fm ce 0.3121 kd 1.2474  (465s)
+step 4000 fm+km ce 0.4598 kd 1.8302  (532s)
+  [step 4000] mn+fm VAL 0.8879
+  [step 4000] mn+km (held out) VAL 0.5579
+  [step 4000] fm+km VAL 0.8516
+step 4500 mn+fm ce 0.3007 kd 1.1453  (598s)
+step 5000 mn+fm ce 0.2590 kd 0.9592  (665s)
+step 5500 fm+km ce 0.3515 kd 1.4998  (731s)
+step 6000 fm+km ce 0.2794 kd 1.3589  (797s)
+  [step 6000] mn+fm VAL 0.8893
+  [step 6000] mn+km (held out) VAL 0.5529
+  [step 6000] fm+km VAL 0.8577
+step 6500 mn+fm ce 0.1998 kd 0.8478  (864s)
+step 7000 fm+km ce 0.3867 kd 1.4924  (930s)
+step 7500 mn+fm ce 0.2964 kd 0.8985  (997s)
+step 8000 mn+fm ce 0.2388 kd 0.9084  (1063s)
+  [step 8000] mn+fm VAL 0.8914
+  [step 8000] mn+km (held out) VAL 0.5505
+  [step 8000] fm+km VAL 0.8600
+LOGGED {"name": "res_h1", "kind": "generator", "held_out": false, "holdout": 1, "residual": 1, "gen_train_time": 1063.556029999978, "time_per_model": 0.003997804687514872, "combo": "mn+fm", "n": 64, "union_acc": 0.8897398114204407, "union_min": 0.8669999837875366, "union_max": 0.9070499539375305, "first_acc": 0.952634334564209, "second_acc": 0.8268452882766724, "faithful_A": 0.5031267404556274, "faithful_B": 0.46979382634162903, "pair_agree": 0.8905099630355835}
+LOGGED {"name": "res_h1_ft_100", "kind": "generator+ft", "held_out": false, "holdout": 1, "residual": 1, "gen_train_time": 1063.556029999978, "time_per_model": 0.012706646874903527, "steps": 100, "combo": "mn+fm", "n": 64, "union_acc": 0.9145437479019165, "union_min": 0.9106999635696411, "union_max": 0.9176499843597412, "first_acc": 0.9678733944892883, "second_acc": 0.8612140417098999, "faithful_A": 0.5073245167732239, "faithful_B": 0.47191375494003296, "pair_agree": 0.9415822625160217}
+LOGGED {"name": "res_h1", "kind": "generator", "held_out": true, "holdout": 1, "residual": 1, "gen_train_time": 1063.556029999978, "time_per_model": 0.0052672093747787585, "combo": "mn+km", "n": 64, "union_acc": 0.534734308719635, "union_min": 0.5008000135421753, "union_max": 0.5750499963760376, "first_acc": 0.934749960899353, "second_acc": 0.13471874594688416, "faithful_A": 0.5060995817184448, "faithful_B": 0.482124924659729, "pair_agree": 0.6490411758422852}
+LOGGED {"name": "res_h1_ft_100", "kind": "generator+ft", "held_out": true, "holdout": 1, "residual": 1, "gen_train_time": 1063.556029999978, "time_per_model": 0.013953050000054645, "steps": 100, "combo": "mn+km", "n": 64, "union_acc": 0.7816195487976074, "union_min": 0.7719500064849854, "union_max": 0.7966499924659729, "first_acc": 0.9467593431472778, "second_acc": 0.6164796948432922, "faithful_A": 0.507461428642273, "faithful_B": 0.48686712980270386, "pair_agree": 0.7822455763816833}
+LOGGED {"name": "res_h1", "kind": "generator", "held_out": false, "holdout": 1, "residual": 1, "gen_train_time": 1063.556029999978, "time_per_model": 0.005199101562538999, "combo": "fm+km", "n": 64, "union_acc": 0.8117601871490479, "union_min": 0.7901999950408936, "union_max": 0.8266499638557434, "first_acc": 0.8076218366622925, "second_acc": 0.8158984184265137, "faithful_A": 0.47901999950408936, "faithful_B": 0.48977673053741455, "pair_agree": 0.8127877116203308}
+LOGGED {"name": "res_h1_ft_100", "kind": "generator+ft", "held_out": false, "holdout": 1, "residual": 1, "gen_train_time": 1063.556029999978, "time_per_model": 0.014048165624899411, "steps": 100, "combo": "fm+km", "n": 64, "union_acc": 0.846245288848877, "union_min": 0.8406499624252319, "union_max": 0.8519999980926514, "first_acc": 0.850095272064209, "second_acc": 0.8423953056335449, "faithful_A": 0.485773503780365, "faithful_B": 0.4911552369594574, "pair_agree": 0.8785644769668579}

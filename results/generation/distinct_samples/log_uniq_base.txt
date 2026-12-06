@@ -1,0 +1,27 @@
+spread target (median normalized distance between originals): 395.9
+HyperNet params 7.6M
+s1 step 500 imle 0.7389  t=48s
+s1 step 1000 imle 0.7234  t=95s
+s1 step 1500 imle 0.7236  t=142s
+  [after_stage1] val acc of 32 samples: mean 0.7342 min 0.5966
+s2 step 500 ce 0.1967 imle 0.8045  t=183s
+s2 step 1000 ce 0.2159 imle 0.8217  t=224s
+  [s2_1000] val acc of 32 samples: mean 0.8872 min 0.8857
+s2 step 1500 ce 0.1569 imle 0.8378  t=265s
+s2 step 2000 ce 0.1235 imle 0.8492  t=306s
+  [s2_2000] val acc of 32 samples: mean 0.8892 min 0.8871
+s2 step 2500 ce 0.1095 imle 0.8570  t=346s
+s2 step 3000 ce 0.1153 imle 0.8660  t=387s
+  [s2_3000] val acc of 32 samples: mean 0.8933 min 0.8914
+s2 step 3500 ce 0.1071 imle 0.8711  t=428s
+s2 step 4000 ce 0.0991 imle 0.8757  t=469s
+  [s2_4000] val acc of 32 samples: mean 0.8951 min 0.8931
+s2 step 4500 ce 0.0900 imle 0.8793  t=510s
+s2 step 5000 ce 0.0650 imle 0.8789  t=550s
+  [s2_5000] val acc of 32 samples: mean 0.8975 min 0.8966
+s2 step 5500 ce 0.0725 imle 0.8749  t=591s
+s2 step 6000 ce 0.0768 imle 0.8802  t=631s
+  [s2_6000] val acc of 32 samples: mean 0.8975 min 0.8961
+uniqueness {'r': 19.28547477722168, 'originals_canon_dist': 18.86562156677246, 'canon_dist_mean': 1.2506262063980103, 'canon_dist_min': 0.813769519329071, 'frac_pairs_within_r': 1.0, 'nearest_zoo_mean': 12.41575813293457, 'frac_within_r_of_zoo': 1.0, 'n': 100}
+[uniq_base] n=100  test mean 0.8905  median 0.8905  max 0.8919  min 0.8887  | val mean 0.8975  >=zoo-mean 0.66
+[uniq_base] timings {'gen_train_time': 631.4267932000221, 'sample_time_per_model': 0.001074821000220254, 'sample_time_single': 0.012677000020630658}

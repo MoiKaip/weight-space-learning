@@ -1,0 +1,66 @@
+2026-10-25 11:31:29 ===== phase 2 queue start =====
+2026-10-25 11:31:29 start zoo_mnist
+2026-10-25 11:35:09 done  zoo_mnist (exit 0)
+2026-10-25 11:35:09 start hyper_d6_mnist
+2026-10-25 11:41:24 done  hyper_d6_mnist (exit 0)
+2026-10-25 11:41:24 start dit_mnist
+2026-10-25 12:05:05 done  dit_mnist (exit 0)
+2026-10-25 12:05:05 start zoo_kmnist
+2026-10-25 12:08:36 done  zoo_kmnist (exit 0)
+2026-10-25 12:08:36 start hyper_d6_kmnist
+2026-10-25 12:14:43 done  hyper_d6_kmnist (exit 0)
+2026-10-25 12:14:43 start dit_kmnist
+2026-10-25 12:37:26 done  dit_kmnist (exit 0)
+2026-10-25 12:37:26 start zoo_emnist_letters
+2026-10-25 12:43:33 done  zoo_emnist_letters (exit 0)
+2026-10-25 12:43:33 start hyper_d6_emnist_letters
+2026-10-25 12:49:57 done  hyper_d6_emnist_letters (exit 0)
+2026-10-25 12:49:57 start dit_emnist_letters
+2026-10-25 13:13:49 done  dit_emnist_letters (exit 0)
+2026-10-25 13:13:49 start zoo_emnist_balanced
+2026-10-25 13:19:47 done  zoo_emnist_balanced (exit 0)
+2026-10-25 13:19:47 start hyper_d6_emnist_balanced
+2026-10-25 13:26:14 done  hyper_d6_emnist_balanced (exit 0)
+2026-10-25 13:26:14 start dit_emnist_balanced
+2026-10-25 13:50:31 done  dit_emnist_balanced (exit 0)
+2026-10-25 13:50:31 start zoo_fmnist
+2026-10-25 13:54:00 done  zoo_fmnist (exit 0)
+2026-10-25 13:54:00 start hyper_d6_fmnist
+2026-10-25 14:00:08 done  hyper_d6_fmnist (exit 0)
+2026-10-25 14:00:08 start dit_fmnist
+2026-10-25 14:22:58 done  dit_fmnist (exit 0)
+2026-10-25 14:22:58 start merge2_res_h2
+2026-10-25 14:40:52 done  merge2_res_h2 (exit 0)
+2026-10-25 14:40:52 start merge2_res_h1
+2026-10-25 14:58:46 done  merge2_res_h1 (exit 0)
+2026-10-25 14:58:46 start merge2_res_h0
+2026-10-25 15:16:41 done  merge2_res_h0 (exit 0)
+2026-10-25 15:16:41 start merge2_nores_h2
+2026-10-25 15:34:40 done  merge2_nores_h2 (exit 0)
+2026-10-25 15:34:40 start transfer
+2026-10-25 15:39:12 done  transfer (exit 0)
+2026-10-25 15:39:12 start hyper_cond
+2026-10-25 15:57:23 done  hyper_cond (exit 0)
+2026-10-25 15:57:23 start hyper_12k_mnist
+2026-10-25 16:07:15 done  hyper_12k_mnist (exit 0)
+2026-10-25 16:07:15 start hyper_12k_kmnist
+2026-10-25 16:17:06 done  hyper_12k_kmnist (exit 0)
+2026-10-25 16:17:06 start hyper_12k_emnist_letters
+2026-10-25 16:27:09 done  hyper_12k_emnist_letters (exit 0)
+2026-10-25 16:27:09 start hyper_12k_emnist_balanced
+2026-10-25 16:37:21 done  hyper_12k_emnist_balanced (exit 0)
+2026-10-25 16:37:21 start hyper_12k_fmnist
+2026-10-25 16:47:05 done  hyper_12k_fmnist (exit 0)
+2026-10-25 16:47:05 ===== phase 2 queue finished =====
+2026-10-25 16:47:31 ===== queue 2 (distillation control) start =====
+2026-10-25 16:47:31 start kd_mnist
+2026-10-25 16:50:49 done  kd_mnist (exit 0)
+2026-10-25 16:50:49 start kd_fmnist
+2026-10-25 16:54:19 done  kd_fmnist (exit 0)
+2026-10-25 16:54:19 start kd_kmnist
+2026-10-25 16:57:50 done  kd_kmnist (exit 0)
+2026-10-25 16:57:50 start kd_emnist_letters
+2026-10-25 17:05:19 done  kd_emnist_letters (exit 0)
+2026-10-25 17:05:19 start kd_emnist_balanced
+2026-10-25 17:12:06 done  kd_emnist_balanced (exit 0)
+2026-10-25 17:12:06 ===== queue 2 finished =====

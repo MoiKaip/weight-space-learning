@@ -1,0 +1,2 @@
+[wm50_dit_g01_ft1000] n=100  test mean 0.8752  median 0.8751  max 0.8790  min 0.8699  | val mean 0.8827  >=zoo-mean 0.00
+[wm50_dit_g01_ft1000] timings {'gen_train_time': 1546.1818558999803, 'sample_time_per_model': 0.2224536399997305, 'sample_time_single': 10.096196500002407, 'finetune_time_total': 8.594291999994311, 'finetune_steps': 1000}

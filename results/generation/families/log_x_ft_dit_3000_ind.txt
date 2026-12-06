@@ -1,0 +1,2 @@
+[x_ft_dit_3000_ind] n=100  test mean 0.8895  median 0.8895  max 0.8922  min 0.8848  | val mean 0.8962  >=zoo-mean 0.26
+[x_ft_dit_3000_ind] timings {'gen_train_time': 1658.7506011999794, 'sample_time_per_model': 0.39789688900011244, 'sample_time_single': 25.742476900006295, 'finetune_time_total': 24.77766380000685, 'finetune_steps': 3000}

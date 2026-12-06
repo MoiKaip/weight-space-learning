@@ -1,0 +1,16 @@
+[emnist_letters] DiT params 7.53M, 2050 training checkpoints, 602 tokens
+step 1000 loss 0.5811  t=136s
+step 2000 loss 0.4153  t=271s
+step 3000 loss 0.3563  t=408s
+step 4000 loss 0.3261  t=543s
+step 5000 loss 0.2905  t=678s
+step 6000 loss 0.2414  t=812s
+step 7000 loss 0.2987  t=945s
+step 8000 loss 0.3017  t=1076s
+step 9000 loss 0.2162  t=1208s
+step 10000 loss 0.2505  t=1340s
+[emnist_letters/dit] n=100 test mean 0.7892 max 0.8783 min 0.3646 | bar 0.9071 | {"spread_l2": 35.774, "ens10_acc": 0.9108, "ens10_gain": 0.1144}
+[emnist_letters/dit_g01] n=100 test mean 0.8827 max 0.9016 min 0.8150 | bar 0.9071 | {"spread_l2": 36.8878, "ens10_acc": 0.914, "ens10_gain": 0.0294}
+[emnist_letters/dit_ft1000] n=100 test mean 0.8991 max 0.9059 min 0.8750 | bar 0.9071 | {"spread_l2": 35.8262, "ens10_acc": 0.9188, "ens10_gain": 0.02}
+[emnist_letters/dit_g01_ft1000] n=100 test mean 0.8999 max 0.9065 min 0.8810 | bar 0.9071 | {"spread_l2": 36.9974, "ens10_acc": 0.9185, "ens10_gain": 0.0185}
+[emnist_letters/dit_g01_ft3000] n=100 test mean 0.9046 max 0.9097 min 0.8951 | bar 0.9071 | {"spread_l2": 37.2967, "ens10_acc": 0.9209, "ens10_gain": 0.0163}

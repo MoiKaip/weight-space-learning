@@ -1,0 +1,30 @@
+AE params 0.7M
+ae step 1000 mse 0.7202
+ae step 2000 mse 0.6375
+ae step 3000 mse 0.6020
+ae step 4000 mse 0.5727
+ae step 5000 mse 0.5597
+ae step 6000 mse 0.5432
+ae step 7000 mse 0.5338
+ae step 8000 mse 0.5278
+ae step 9000 mse 0.5222
+ae step 10000 mse 0.5207
+ae step 11000 mse 0.5139
+ae step 12000 mse 0.5082
+ae step 13000 mse 0.5095
+ae step 14000 mse 0.5049
+ae step 15000 mse 0.5053
+ae step 16000 mse 0.5054
+ae step 17000 mse 0.5038
+ae step 18000 mse 0.4982
+ae step 19000 mse 0.5019
+ae step 20000 mse 0.5070
+AE reconstruction of the 10 finals: test acc 0.3586
+dm step 1000 loss 0.3989
+dm step 2000 loss 0.4419
+dm step 3000 loss 0.3765
+dm step 4000 loss 0.3871
+dm step 5000 loss 0.3844
+dm step 6000 loss 0.3243
+[wm200_pdiff_ae20k] n=100  test mean 0.3345  median 0.3411  max 0.5626  min 0.1000  | val mean 0.3350  >=zoo-mean 0.00
+[wm200_pdiff_ae20k] timings {'gen_train_time': 3011.669511999993, 'ae_train_time': 1995.9084856999689, 'dm_train_time': 1015.7610263000242, 'sample_time_per_model': 0.09222304599999916, 'sample_time_single': 0.6025979000260122}

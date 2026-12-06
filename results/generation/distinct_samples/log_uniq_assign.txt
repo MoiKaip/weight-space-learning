@@ -1,0 +1,28 @@
+spread target (median normalized distance between originals): 395.9
+HyperNet params 7.6M
+uniq: canonical radius r = 19.29 (median canonical distance between the 10 originals)
+s1 step 500 imle 0.7389  t=49s
+s1 step 1000 imle 0.7234  t=96s
+s1 step 1500 imle 0.7236  t=142s
+  [after_stage1] val acc of 32 samples: mean 0.7338 min 0.6002
+s2 step 500 ce 0.2686 imle 0.7661  t=185s  uniq {'assign': 0.3465}
+s2 step 1000 ce 0.2138 imle 0.7625  t=227s  uniq {'assign': 0.3142}
+  [s2_1000] val acc of 32 samples: mean 0.8885 min 0.8862
+s2 step 1500 ce 0.1943 imle 0.7702  t=270s  uniq {'assign': 0.3279}
+s2 step 2000 ce 0.1515 imle 0.7743  t=313s  uniq {'assign': 0.4194}
+  [s2_2000] val acc of 32 samples: mean 0.8870 min 0.8850
+s2 step 2500 ce 0.1335 imle 0.7760  t=355s  uniq {'assign': 0.3359}
+s2 step 3000 ce 0.1289 imle 0.7728  t=398s  uniq {'assign': 0.3729}
+  [s2_3000] val acc of 32 samples: mean 0.8930 min 0.8917
+s2 step 3500 ce 0.1254 imle 0.7769  t=441s  uniq {'assign': 0.3733}
+s2 step 4000 ce 0.1148 imle 0.7717  t=484s  uniq {'assign': 0.2867}
+  [s2_4000] val acc of 32 samples: mean 0.8944 min 0.8931
+s2 step 4500 ce 0.1053 imle 0.7784  t=527s  uniq {'assign': 0.2894}
+s2 step 5000 ce 0.0780 imle 0.7749  t=569s  uniq {'assign': 0.4528}
+  [s2_5000] val acc of 32 samples: mean 0.8947 min 0.8939
+s2 step 5500 ce 0.0942 imle 0.7825  t=612s  uniq {'assign': 0.2927}
+s2 step 6000 ce 0.0939 imle 0.7792  t=655s  uniq {'assign': 0.3164}
+  [s2_6000] val acc of 32 samples: mean 0.8946 min 0.8934
+uniqueness {'r': 19.28547477722168, 'originals_canon_dist': 18.86562156677246, 'canon_dist_mean': 1.1439026594161987, 'canon_dist_min': 0.7658141255378723, 'frac_pairs_within_r': 1.0, 'nearest_zoo_mean': 10.953472137451172, 'frac_within_r_of_zoo': 1.0, 'n': 100}
+[uniq_assign] n=100  test mean 0.8878  median 0.8878  max 0.8890  min 0.8868  | val mean 0.8947  >=zoo-mean 0.00
+[uniq_assign] timings {'gen_train_time': 654.5945202999865, 'sample_time_per_model': 0.0011070309998467566, 'sample_time_single': 0.013716099958401173}

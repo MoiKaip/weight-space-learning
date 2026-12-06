@@ -1,0 +1,44 @@
+spread target (median normalized distance between originals): 391.8
+HyperNet params 7.6M
+s1 step 500 imle 0.7331  t=47s
+s1 step 1000 imle 0.7102  t=94s
+s1 step 1500 imle 0.7109  t=141s
+  [after_stage1] val acc of 32 samples: mean 0.7017 min 0.1899
+s2 step 500 ce 0.3146 imle 0.7827  t=182s
+s2 step 1000 ce 0.2331 imle 0.8178  t=222s
+  [s2_1000] val acc of 32 samples: mean 0.8851 min 0.8832
+s2 step 1500 ce 0.1774 imle 0.8390  t=262s
+s2 step 2000 ce 0.1827 imle 0.8512  t=303s
+  [s2_2000] val acc of 32 samples: mean 0.8886 min 0.8851
+s2 step 2500 ce 0.1318 imle 0.8607  t=343s
+s2 step 3000 ce 0.1316 imle 0.8780  t=383s
+  [s2_3000] val acc of 32 samples: mean 0.8925 min 0.8911
+s2 step 3500 ce 0.1098 imle 0.8795  t=424s
+s2 step 4000 ce 0.1139 imle 0.8873  t=464s
+  [s2_4000] val acc of 32 samples: mean 0.8951 min 0.8932
+s2 step 4500 ce 0.1038 imle 0.9016  t=505s
+s2 step 5000 ce 0.1000 imle 0.9015  t=545s
+  [s2_5000] val acc of 32 samples: mean 0.8936 min 0.8922
+s2 step 5500 ce 0.0893 imle 0.9087  t=585s
+s2 step 6000 ce 0.0892 imle 0.9159  t=626s
+  [s2_6000] val acc of 32 samples: mean 0.8949 min 0.8939
+s2 step 6500 ce 0.0672 imle 0.9303  t=666s
+s2 step 7000 ce 0.0790 imle 0.9287  t=707s
+  [s2_7000] val acc of 32 samples: mean 0.8948 min 0.8941
+s2 step 7500 ce 0.0784 imle 0.9369  t=748s
+s2 step 8000 ce 0.0631 imle 0.9413  t=788s
+  [s2_8000] val acc of 32 samples: mean 0.8963 min 0.8954
+s2 step 8500 ce 0.0488 imle 0.9335  t=830s
+s2 step 9000 ce 0.0580 imle 0.9491  t=871s
+  [s2_9000] val acc of 32 samples: mean 0.8962 min 0.8952
+s2 step 9500 ce 0.0699 imle 0.9547  t=912s
+s2 step 10000 ce 0.0671 imle 0.9459  t=952s
+  [s2_10000] val acc of 32 samples: mean 0.8952 min 0.8939
+s2 step 10500 ce 0.0751 imle 0.9491  t=992s
+s2 step 11000 ce 0.0546 imle 0.9646  t=1033s
+  [s2_11000] val acc of 32 samples: mean 0.8955 min 0.8948
+s2 step 11500 ce 0.0440 imle 0.9535  t=1073s
+s2 step 12000 ce 0.0590 imle 0.9504  t=1114s
+  [s2_12000] val acc of 32 samples: mean 0.8955 min 0.8944
+[wm200_hyper_s12k] n=100  test mean 0.8924  median 0.8924  max 0.8936  min 0.8913  | val mean 0.8953  >=zoo-mean 1.00
+[wm200_hyper_s12k] timings {'gen_train_time': 1113.595050200005, 'sample_time_per_model': 0.0010369090002495796, 'sample_time_single': 0.012578499969094992}

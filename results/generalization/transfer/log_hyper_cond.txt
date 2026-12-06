@@ -1,0 +1,70 @@
+Hyper params 7.58M, datasets ['mnist', 'fmnist', 'kmnist']
+s1 step 500 imle 0.8490  t=47s
+s1 step 1000 imle 0.5860  t=94s
+s1 step 1500 imle 0.4886  t=139s
+s1 step 2000 imle 0.4474  t=186s
+s1 step 2500 imle 0.3303  t=231s
+s1 step 3000 imle 0.3081  t=276s
+s1 step 3500 imle 0.2792  t=322s
+s1 step 4000 imle 0.2728  t=367s
+s1 step 4500 imle 0.3148  t=412s
+  [after_stage1] mnist val acc of 32 samples: mean 0.8595 min 0.4574
+  [after_stage1] fmnist val acc of 32 samples: mean 0.7303 min 0.1652
+  [after_stage1] kmnist val acc of 32 samples: mean 0.8314 min 0.6627
+s2 step 500 loss 1.5349  t=431s
+s2 step 1000 loss 0.4720  t=449s
+s2 step 1500 loss 0.3355  t=467s
+s2 step 2000 loss 0.6037  t=486s
+s2 step 2500 loss 0.2999  t=504s
+s2 step 3000 loss 0.1984  t=523s
+  [s2_1000] mnist val acc of 32 samples: mean 0.9748 min 0.9735
+  [s2_1000] fmnist val acc of 32 samples: mean 0.8882 min 0.8867
+  [s2_1000] kmnist val acc of 32 samples: mean 0.9503 min 0.9494
+s2 step 3500 loss 0.3807  t=541s
+s2 step 4000 loss 0.1685  t=560s
+s2 step 4500 loss 0.1532  t=578s
+s2 step 5000 loss 0.2986  t=597s
+s2 step 5500 loss 0.1328  t=616s
+s2 step 6000 loss 0.1092  t=634s
+  [s2_2000] mnist val acc of 32 samples: mean 0.9779 min 0.9772
+  [s2_2000] fmnist val acc of 32 samples: mean 0.8922 min 0.8910
+  [s2_2000] kmnist val acc of 32 samples: mean 0.9535 min 0.9522
+s2 step 6500 loss 0.2263  t=653s
+s2 step 7000 loss 0.1325  t=672s
+s2 step 7500 loss 0.1047  t=690s
+s2 step 8000 loss 0.1333  t=709s
+s2 step 8500 loss 0.1417  t=727s
+s2 step 9000 loss 0.0650  t=746s
+  [s2_3000] mnist val acc of 32 samples: mean 0.9785 min 0.9780
+  [s2_3000] fmnist val acc of 32 samples: mean 0.8959 min 0.8944
+  [s2_3000] kmnist val acc of 32 samples: mean 0.9556 min 0.9550
+s2 step 9500 loss 0.1768  t=765s
+s2 step 10000 loss 0.0919  t=783s
+s2 step 10500 loss 0.0521  t=802s
+s2 step 11000 loss 0.0943  t=820s
+s2 step 11500 loss 0.0681  t=839s
+s2 step 12000 loss 0.0547  t=857s
+  [s2_4000] mnist val acc of 32 samples: mean 0.9783 min 0.9779
+  [s2_4000] fmnist val acc of 32 samples: mean 0.8968 min 0.8960
+  [s2_4000] kmnist val acc of 32 samples: mean 0.9560 min 0.9555
+s2 step 12500 loss 0.0776  t=876s
+s2 step 13000 loss 0.0811  t=894s
+s2 step 13500 loss 0.0315  t=913s
+s2 step 14000 loss 0.0780  t=931s
+s2 step 14500 loss 0.0848  t=950s
+s2 step 15000 loss 0.0307  t=969s
+  [s2_5000] mnist val acc of 32 samples: mean 0.9789 min 0.9785
+  [s2_5000] fmnist val acc of 32 samples: mean 0.8987 min 0.8980
+  [s2_5000] kmnist val acc of 32 samples: mean 0.9561 min 0.9556
+s2 step 15500 loss 0.0594  t=987s
+s2 step 16000 loss 0.0713  t=1006s
+s2 step 16500 loss 0.0245  t=1025s
+s2 step 17000 loss 0.0650  t=1043s
+s2 step 17500 loss 0.0662  t=1062s
+s2 step 18000 loss 0.0260  t=1080s
+  [s2_6000] mnist val acc of 32 samples: mean 0.9793 min 0.9789
+  [s2_6000] fmnist val acc of 32 samples: mean 0.8988 min 0.8978
+  [s2_6000] kmnist val acc of 32 samples: mean 0.9569 min 0.9564
+[mnist/hyper_cond] n=100 test mean 0.9814 max 0.9818 min 0.9807 | bar 0.9800 | {"spread_l2": 0.7263, "ens10_acc": 0.9813, "ens10_gain": -0.0001}
+[fmnist/hyper_cond] n=100 test mean 0.8931 max 0.8940 min 0.8917 | bar 0.8902 | {"spread_l2": 0.9166, "ens10_acc": 0.8927, "ens10_gain": -0.0002}
+[kmnist/hyper_cond] n=100 test mean 0.9004 max 0.9012 min 0.8996 | bar 0.8959 | {"spread_l2": 0.7832, "ens10_acc": 0.9004, "ens10_gain": 0.0}

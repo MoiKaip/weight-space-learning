@@ -1,0 +1,15 @@
+DiT params: 7.5M, train samples 2200
+step 1000 loss 0.7254
+step 2000 loss 0.6825
+step 3000 loss 0.6752
+step 4000 loss 0.6625
+step 5000 loss 0.6556
+step 6000 loss 0.6353
+step 7000 loss 0.6012
+step 8000 loss 0.6540
+step 9000 loss 0.5744
+step 10000 loss 0.6285
+step 11000 loss 0.6208
+step 12000 loss 0.6127
+[wmscale200_dit] n=100  test mean 0.3279  median 0.3195  max 0.4925  min 0.1550  | val mean 0.3284  >=zoo-mean 0.00
+[wmscale200_dit] timings {'gen_train_time': 7348.933317999996, 'sample_time_per_model': 0.1316248800000176, 'sample_time_single': 0.5328018000000156}

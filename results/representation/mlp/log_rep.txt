@@ -1,0 +1,40 @@
+[19:37:27] 400 runs x 9 checkpoints = 3600 networks; 320 training runs, 80 held-out runs
+[19:37:27] features: stats, spectral
+[19:38:10] features: probe outputs on 32 validation images
+[19:38:11] features: aligned (weight matching every network to the best final network)
+[19:38:45] aligned done
+[19:38:45] ridge on raw (kernel form)
+[19:39:02]   raw       linear test_acc=+0.141 gap=-0.358 log_step=+0.255 log_lr=+0.426 log_wd=-0.008 log_frac=+0.050 noise=+0.106 log_init=+0.034
+[19:39:18] boosted trees on raw PCA-64
+[19:39:37]   raw       trees  test_acc=+0.137 gap=+0.094 log_step=+0.365 log_lr=+0.721 log_wd=-0.097 log_frac=-0.105 noise=+0.405 log_init=+0.197
+[19:39:37] ridge on aligned (kernel form)
+[19:39:49]   aligned   linear test_acc=+0.485 gap=+0.547 log_step=+0.718 log_lr=+0.616 log_wd=-0.030 log_frac=+0.253 noise=+0.569 log_init=+0.434
+[19:44:43] boosted trees on aligned PCA-64
+[19:44:54]   aligned   trees  test_acc=+0.809 gap=+0.759 log_step=+0.881 log_lr=+0.924 log_wd=-0.217 log_frac=+0.384 noise=+0.767 log_init=+0.637
+[19:45:01]   stats     linear test_acc=+0.618 gap=+0.754 log_step=+0.684 log_lr=+0.661 log_wd=-0.041 log_frac=+0.204 noise=+0.522 log_init=+0.904
+[19:45:11]   stats     trees  test_acc=+0.786 gap=+0.777 log_step=+0.857 log_lr=+0.815 log_wd=-0.243 log_frac=+0.180 noise=+0.596 log_init=+0.905
+[19:45:12]   spectral  linear test_acc=+0.461 gap=+0.659 log_step=+0.689 log_lr=+0.621 log_wd=-0.004 log_frac=+0.129 noise=+0.336 log_init=+0.820
+[19:45:22]   spectral  trees  test_acc=+0.684 gap=+0.817 log_step=+0.815 log_lr=+0.906 log_wd=-0.237 log_frac=+0.144 noise=+0.703 log_init=+0.911
+[19:45:24]   probe     linear test_acc=+0.241 gap=-0.099 log_step=+0.647 log_lr=+0.075 log_wd=-0.006 log_frac=-0.041 noise=+0.830 log_init=-0.027
+[19:46:22]   probe     trees  test_acc=+0.926 gap=+0.934 log_step=+0.874 log_lr=+0.652 log_wd=-0.015 log_frac=+0.524 noise=+0.912 log_init=+0.165
+[19:46:24]   random    linear test_acc=+0.000 gap=-0.009 log_step=-0.001 log_lr=-0.013 log_wd=-0.008 log_frac=-0.002 noise=-0.008 log_init=-0.000
+[19:47:14]   random    trees  test_acc=-0.065 gap=-0.104 log_step=-0.066 log_lr=-0.087 log_wd=-0.088 log_frac=-0.062 noise=-0.076 log_init=-0.040
+[19:47:14] learned neuron-set encoder
+[19:47:16]   learned encoder step 0: loss 1.0150
+[19:47:28]   learned encoder step 1000: loss 0.0070
+[19:47:39]   learned encoder step 2000: loss 0.0047
+[19:47:50]   learned encoder step 3000: loss 0.0016
+[19:48:02]   learned encoder step 4000: loss 0.0006
+[19:48:14]   learned encoder step 5000: loss 0.0003
+[19:48:26]   learned   direct test_acc=+0.824 gap=+0.880 log_step=+0.927 log_lr=+0.961 log_wd=-0.152 log_frac=+0.524 noise=+0.808 log_init=+0.918
+[19:48:26] chance: stats + trees on shuffled training targets (5 shuffles)
+[19:49:10] dataset identification from the shared body (Phase 2 zoos)
+[19:49:21]   dataset id from raw: 1.000 (chance 0.200)
+[19:49:21]   dataset id from stats: 0.933 (chance 0.200)
+[19:49:21]   dataset id from spectral: 1.000 (chance 0.200)
+[19:49:21]   dataset id from random: 0.223 (chance 0.200)
+[19:49:21] similarity: weights vs function over pairs of held-out networks
+[19:49:24]   all: raw=+0.21 aligned=+0.24 stats=+0.27 spectral=+0.27 learned=+0.53 acc_diff=+0.78
+[19:49:25]   good_finals: raw=+0.31 aligned=+0.36 stats=+0.33 spectral=+0.27 learned=+0.27 acc_diff=+0.01
+[19:49:25] t-SNE maps
+[19:49:48] saved results/rep_results.json

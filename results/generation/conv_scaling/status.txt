@@ -1,0 +1,53 @@
+2026-11-03 21:31:19 ===== phase 6 queue launched; waiting for the phase-5 queue to finish =====
+2026-11-04 08:51:06 ===== PAUSED by Graham (had not started; was waiting for the phase-5 queue) =====
+2026-11-04 11:45:18 ===== phase 6 queue launched; waiting for the phase-5 queue to finish =====
+2026-11-04 11:55:19 ===== phase 6 queue start =====
+2026-11-04 11:55:19 start zoo_cnn_f
+2026-11-04 12:29:37 ===== PAUSED by Graham; zoo_cnn_f interrupted during kd_full (re-runs from the start on resume) =====
+2026-11-04 15:04:58 ===== phase 6 queue launched; waiting for the phase-5 queue to finish =====
+2026-11-04 15:04:58 ===== phase 6 queue start =====
+2026-11-04 15:04:58 start zoo_cnn_f
+2026-11-04 15:52:13 done  zoo_cnn_f (exit 0)
+2026-11-04 15:52:13 start hyper_cnn_f
+2026-11-04 16:11:08 done  hyper_cnn_f (exit 0)
+2026-11-04 16:11:08 start ditout_cnn_f
+2026-11-04 16:30:35 done  ditout_cnn_f (exit 0)
+2026-11-04 16:30:35 start zoo_cnn_c
+2026-11-04 16:36:02 ===== PAUSED by Graham; zoo_cnn_c interrupted after the 10 originals, during scratch_full (re-runs from the start on resume; partial row moved to experiments_before_pause2_4nov.jsonl.bak); cnn_f steps kept =====
+2026-11-04 20:40:02 ===== phase 6 queue launched; waiting for the phase-5 queue to finish =====
+2026-11-04 20:40:02 ===== phase 6 queue start =====
+2026-11-04 20:40:02 skip  zoo_cnn_f (already done)
+2026-11-04 20:40:02 skip  hyper_cnn_f (already done)
+2026-11-04 20:40:03 skip  ditout_cnn_f (already done)
+2026-11-04 20:40:03 start zoo_cnn_c
+2026-11-04 22:17:26 done  zoo_cnn_c (exit 0)
+2026-11-04 22:17:26 start hyper_cnn_c
+2026-11-04 22:58:11 done  hyper_cnn_c (exit 0)
+2026-11-04 22:58:11 start ditout_cnn_c
+2026-11-04 23:39:20 done  ditout_cnn_c (exit 0)
+2026-11-04 23:39:20 start rep_cnn_c
+2026-11-05 00:22:31 done  rep_cnn_c (exit 0)
+2026-11-05 00:22:31 start zoo_mlp_c
+2026-11-05 00:29:55 done  zoo_mlp_c (exit 0)
+2026-11-05 00:29:55 start hyper_mlp_c
+2026-11-05 01:10:32 done  hyper_mlp_c (exit 0)
+2026-11-05 01:10:32 skip  ditout_mlp_c (gate: the CIFAR MLP hypernetwork is more than 1 point under its bar, or missing)
+2026-11-05 01:10:32 start uniq_base
+2026-11-05 01:21:12 done  uniq_base (exit 0)
+2026-11-05 01:21:12 start uniq_canon
+2026-11-05 01:36:40 done  uniq_canon (exit 0)
+2026-11-05 01:36:40 start uniq_assign
+2026-11-05 01:47:41 done  uniq_assign (exit 0)
+2026-11-05 01:47:41 start uniq_fn
+2026-11-05 01:58:46 done  uniq_fn (exit 0)
+2026-11-05 01:58:46 start uniq_canon_fn
+2026-11-05 02:14:31 done  uniq_canon_fn (exit 0)
+2026-11-05 02:14:31 start stats
+2026-11-05 02:16:28 done  stats (exit 0)
+2026-11-05 02:16:28 ===== phase 6 queue finished =====
+2026-11-05 02:17:06 ===== follow-up: gate bug fixed (hyper_mlp_c 0.5418 >= bar 0.5232 - 0.01), running ditout_mlp_c + stats again =====
+2026-11-05 02:17:06 start ditout_mlp_c
+2026-11-05 02:58:44 done  ditout_mlp_c (exit 0)
+2026-11-05 02:58:44 start stats2
+2026-11-05 03:00:34 done  stats2 (exit 0)
+2026-11-05 03:00:34 ===== follow-up finished =====

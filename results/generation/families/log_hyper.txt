@@ -1,0 +1,16 @@
+HyperNet params 7.6M
+s1 step 500 imle 0.6006
+s1 step 1000 imle 0.3811
+s1 step 1500 imle 0.3661
+  [after_stage1] val acc of 32 samples: mean 0.7293 min 0.4860
+s2 step 500 ce 0.3328 imle 0.5365
+s2 step 1000 ce 0.3158 imle 0.4918
+  [s2_1000] val acc of 32 samples: mean 0.8763 min 0.8713
+s2 step 1500 ce 0.2283 imle 0.5016
+s2 step 2000 ce 0.1553 imle 0.4681
+  [s2_2000] val acc of 32 samples: mean 0.8900 min 0.8855
+s2 step 2500 ce 0.1519 imle 0.4831
+s2 step 3000 ce 0.1851 imle 0.5176
+  [s2_3000] val acc of 32 samples: mean 0.8931 min 0.8801
+[hyper] n=100  test mean 0.8863  median 0.8868  max 0.8892  min 0.8627  | val mean 0.8924  >=zoo-mean 0.00
+[hyper] timings {'gen_train_time': 428.48807930000476, 'sample_time_per_model': 0.0010682050001923926, 'sample_time_single': 0.014898699999321252}

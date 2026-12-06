@@ -1,0 +1,79 @@
+[19:38:27] held-out models 0-49: mean test acc 0.8904
+[19:38:27] per-model compression
+[19:38:31]   float32 (none)           x   1.0  acc 0.8904
+[19:38:31]   float16                  x   2.0  acc 0.8904
+[19:38:31]   8-bit                    x   4.0  acc 0.8904
+[19:38:31]   6-bit                    x   5.3  acc 0.8902
+[19:38:31]   5-bit                    x   6.3  acc 0.8896
+[19:38:31]   4-bit                    x   7.9  acc 0.8874
+[19:38:31]   3-bit                    x  10.5  acc 0.8743
+[19:38:31]   2-bit                    x  15.5  acc 0.6558
+[19:38:31]   prune keep 50%           x   3.6  acc 0.8818
+[19:38:31]   prune keep 50% + int8    x   6.4  acc 0.8818
+[19:38:31]   prune keep 30%           x   5.5  acc 0.8320
+[19:38:31]   prune keep 30% + int8    x   9.3  acc 0.8320
+[19:38:31]   prune keep 20%           x   7.6  acc 0.7673
+[19:38:31]   prune keep 20% + int8    x  12.2  acc 0.7671
+[19:38:31]   prune keep 10%           x  12.2  acc 0.6075
+[19:38:31]   prune keep 10% + int8    x  17.5  acc 0.6074
+[19:38:31]   prune keep 5%            x  17.5  acc 0.4357
+[19:38:31]   prune keep 5% + int8     x  22.4  acc 0.4357
+[19:38:31]   prune keep 2%            x  32.4  acc 0.2716
+[19:38:31]   prune keep 2% + int8     x  38.6  acc 0.2716
+[19:38:31]   prune keep 1%            x  62.9  acc 0.1931
+[19:38:31]   prune keep 1% + int8     x  74.5  acc 0.1931
+[19:38:31]   rank 64                  x   3.2  acc 0.8881
+[19:38:31]   rank 32                  x   6.0  acc 0.8705
+[19:38:31]   rank 16                  x  11.8  acc 0.8148
+[19:38:31]   rank 8                   x  22.7  acc 0.5242
+[19:38:31]   rank 4                   x  44.5  acc 0.2007
+[19:38:31]   rank 2                   x  85.5  acc 0.1318
+[19:38:31]   rank 1                   x 158.5  acc 0.1000
+[19:38:31] zoo-level: projection and delta coding
+[19:38:32]   raw zoo: mean alone 0.1031; k1=0.103 k2=0.103 k5=0.103 k10=0.103 k20=0.102 k50=0.100 k100=0.099 k149=0.097
+[19:38:32]   aligned zoo: mean alone 0.8042; k1=0.804 k2=0.804 k5=0.804 k10=0.805 k20=0.804 k50=0.804 k100=0.805 k149=0.801
+[19:38:32] subspace training: k free numbers inside the zoo subspace vs a random subspace
+[19:38:39]   k=   1 aligned zoo subspace                   acc 0.8107 (best 0.8107)
+[19:38:44]   k=   1 raw zoo subspace                       acc 0.1017 (best 0.1017)
+[19:38:49]   k=   1 random subspace at aligned zoo mean    acc 0.8034 (best 0.8034)
+[19:38:54]   k=   1 random subspace at random init         acc 0.1635 (best 0.1635)
+[19:38:59]   k=   2 aligned zoo subspace                   acc 0.7813 (best 0.7816)
+[19:39:04]   k=   2 raw zoo subspace                       acc 0.1017 (best 0.1017)
+[19:39:10]   k=   2 random subspace at aligned zoo mean    acc 0.8064 (best 0.8064)
+[19:39:20]   k=   2 random subspace at random init         acc 0.1739 (best 0.1739)
+[19:39:24]   k=   5 aligned zoo subspace                   acc 0.8350 (best 0.8359)
+[19:39:28]   k=   5 raw zoo subspace                       acc 0.0972 (best 0.0972)
+[19:39:34]   k=   5 random subspace at aligned zoo mean    acc 0.8179 (best 0.8179)
+[19:39:39]   k=   5 random subspace at random init         acc 0.2019 (best 0.2019)
+[19:39:46]   k=  10 aligned zoo subspace                   acc 0.8528 (best 0.8528)
+[19:39:55]   k=  10 raw zoo subspace                       acc 0.2226 (best 0.2226)
+[19:40:04]   k=  10 random subspace at aligned zoo mean    acc 0.8357 (best 0.8357)
+[19:40:13]   k=  10 random subspace at random init         acc 0.2159 (best 0.2288)
+[19:40:23]   k=  20 aligned zoo subspace                   acc 0.8537 (best 0.8554)
+[19:40:33]   k=  20 raw zoo subspace                       acc 0.4689 (best 0.4691)
+[19:40:42]   k=  20 random subspace at aligned zoo mean    acc 0.8467 (best 0.8468)
+[19:40:51]   k=  20 random subspace at random init         acc 0.2879 (best 0.3118)
+[19:41:02]   k=  50 aligned zoo subspace                   acc 0.8676 (best 0.8694)
+[19:41:12]   k=  50 raw zoo subspace                       acc 0.7417 (best 0.7484)
+[19:41:23]   k=  50 random subspace at aligned zoo mean    acc 0.8445 (best 0.8447)
+[19:41:33]   k=  50 random subspace at random init         acc 0.5546 (best 0.5564)
+[19:41:45]   k= 100 aligned zoo subspace                   acc 0.8740 (best 0.8751)
+[19:41:58]   k= 100 raw zoo subspace                       acc 0.8071 (best 0.8293)
+[19:42:09]   k= 100 random subspace at aligned zoo mean    acc 0.8544 (best 0.8546)
+[19:42:21]   k= 100 random subspace at random init         acc 0.6547 (best 0.6611)
+[19:42:34]   k= 149 aligned zoo subspace                   acc 0.8751 (best 0.8763)
+[19:42:48]   k= 149 raw zoo subspace                       acc 0.8497 (best 0.8888)
+[19:43:02]   k= 149 random subspace at aligned zoo mean    acc 0.8600 (best 0.8601)
+[19:43:15]   k= 149 random subspace at random init         acc 0.7099 (best 0.7134)
+[19:43:15] are generated networks as compressible as trained ones?
+[19:44:03] combination: soups vs ensembles
+[19:44:05]   N=  1 raw weight average=0.8905->0.8897 aligned weight average=0.8905->0.8897 ensemble (average outputs)=0.8905
+[19:44:08]   N=  2 raw weight average=0.5909->0.8607 aligned weight average=0.8706->0.8830 ensemble (average outputs)=0.8943
+[19:44:10]   N=  3 raw weight average=0.4769->0.8398 aligned weight average=0.8225->0.8825 ensemble (average outputs)=0.8966
+[19:44:12]   N=  5 raw weight average=0.3583->0.8147 aligned weight average=0.8060->0.8805 ensemble (average outputs)=0.8953
+[19:44:15]   N= 10 raw weight average=0.1956->0.7841 aligned weight average=0.8051->0.8782 ensemble (average outputs)=0.8958
+[19:44:17]   N= 20 raw weight average=0.0901->0.7642 aligned weight average=0.7910->0.8776 ensemble (average outputs)=0.8962
+[19:44:21]   N= 50 raw weight average=0.0950->0.7412 aligned weight average=0.8039->0.8763 ensemble (average outputs)=0.8958
+[19:44:25]   N=100 raw weight average=0.0990->0.6726 aligned weight average=0.8079->0.8722 ensemble (average outputs)=0.8957
+[19:44:32]   N=200 raw weight average=0.1031->0.5257 aligned weight average=0.8060->0.8747 ensemble (average outputs)=0.8955
+[19:44:32] saved results/compress_results.json

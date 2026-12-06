@@ -1,0 +1,2 @@
+[raw200_dit_g01_ft1000] n=100  test mean 0.8598  median 0.8600  max 0.8654  min 0.8520  | val mean 0.8684  >=zoo-mean 0.00
+[raw200_dit_g01_ft1000] timings {'gen_train_time': 1577.5069058999652, 'sample_time_per_model': 0.22695254699967335, 'sample_time_single': 10.079206799971871, 'finetune_time_total': 8.634083099954296, 'finetune_steps': 1000}

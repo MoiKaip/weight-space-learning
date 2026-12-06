@@ -1,0 +1,2 @@
+[emnist_balanced/scratch_kd_3000] n=100 test mean 0.8160 max 0.8202 min 0.8099 | bar 0.8400 | {"spread_l2": 32.6358, "ens10_acc": 0.8266, "ens10_gain": 0.0099}
+[emnist_balanced/scratch_kd_full] n=100 test mean 0.8455 max 0.8484 min 0.8426 | bar 0.8400 | {"spread_l2": 39.9164, "ens10_acc": 0.8526, "ens10_gain": 0.0063}

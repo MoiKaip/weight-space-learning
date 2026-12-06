@@ -1,0 +1,49 @@
+[diag_staged_allclass] tf staged: 8.71M params, 91 training classes, held out [7, 19, 28, 42, 53, 55, 68, 72, 75, 82, 84, 93]
+step 200/8000 k<=4 loss 0.2060  t=8s
+step 400/8000 k<=7 loss 0.3875  t=15s
+step 600/8000 k<=9 loss 0.0689  t=22s
+step 800/8000 k<=12 loss 0.2043  t=30s
+step 1000/8000 k<=14 loss 0.2397  t=37s
+  val step 1000: seen 0.9498  heldout 0.9448
+step 1200/8000 k<=16 loss 0.2233  t=45s
+step 1400/8000 k<=19 loss 0.2978  t=52s
+step 1600/8000 k<=21 loss 0.2310  t=59s
+step 1800/8000 k<=24 loss 0.1767  t=67s
+step 2000/8000 k<=26 loss 0.2103  t=74s
+  val step 2000: seen 0.9532  heldout 0.9532
+step 2200/8000 k<=28 loss 0.1870  t=82s
+step 2400/8000 k<=31 loss 0.2594  t=90s
+step 2600/8000 k<=33 loss 0.3078  t=98s
+step 2800/8000 k<=36 loss 0.3366  t=105s
+step 3000/8000 k<=38 loss 0.2792  t=113s
+  val step 3000: seen 0.9544  heldout 0.9534
+step 3200/8000 k<=40 loss 0.2447  t=121s
+step 3400/8000 k<=43 loss 0.3681  t=129s
+step 3600/8000 k<=45 loss 0.2798  t=137s
+step 3800/8000 k<=48 loss 0.2870  t=145s
+step 4000/8000 k<=50 loss 0.0890  t=152s
+  val step 4000: seen 0.9539  heldout 0.9560
+step 4200/8000 k<=50 loss 0.1362  t=161s
+step 4400/8000 k<=50 loss 0.1989  t=169s
+step 4600/8000 k<=50 loss 0.3105  t=177s
+step 4800/8000 k<=50 loss 0.1553  t=184s
+step 5000/8000 k<=50 loss 0.2730  t=192s
+  val step 5000: seen 0.9545  heldout 0.9551
+step 5200/8000 k<=50 loss 0.3100  t=201s
+step 5400/8000 k<=50 loss 0.2281  t=209s
+step 5600/8000 k<=50 loss 0.2146  t=217s
+step 5800/8000 k<=50 loss 0.2693  t=225s
+step 6000/8000 k<=50 loss 0.2542  t=232s
+  val step 6000: seen 0.9546  heldout 0.9566
+step 6200/8000 k<=50 loss 0.2898  t=241s
+step 6400/8000 k<=50 loss 0.0556  t=249s
+step 6600/8000 k<=50 loss 0.3361  t=257s
+step 6800/8000 k<=50 loss 0.1847  t=265s
+step 7000/8000 k<=50 loss 0.3478  t=272s
+  val step 7000: seen 0.9547  heldout 0.9567
+step 7200/8000 k<=50 loss 0.0049  t=281s
+step 7400/8000 k<=50 loss 0.3418  t=289s
+step 7600/8000 k<=50 loss 0.1833  t=296s
+step 7800/8000 k<=50 loss 0.2813  t=304s
+step 8000/8000 k<=50 loss 0.1731  t=312s
+  val step 8000: seen 0.9548  heldout 0.9564

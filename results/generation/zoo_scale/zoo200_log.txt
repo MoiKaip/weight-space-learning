@@ -1,0 +1,5 @@
+originals: (10, 109386), snapshots at the new steps (10, 20, 109386)
+  models 10-73 done (46s of training so far)
+  models 74-137 done (91s of training so far)
+  models 138-199 done (135s of training so far)
+zoo200: originals 0.89027 ± 0.00086; new 190 0.89046 ± 0.00143; all 200 0.89045 (min 0.8862, max 0.8942); batched training 135s = 0.71s per model; wall 142s

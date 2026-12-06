@@ -1,0 +1,13 @@
+model 0: train   12.6s  val 0.8978  test 0.8905  snapshots 195
+model 1: train   12.7s  val 0.8980  test 0.8921  snapshots 195
+model 2: train   12.5s  val 0.8957  test 0.8911  snapshots 195
+model 3: train   12.9s  val 0.8975  test 0.8901  snapshots 195
+model 4: train   12.9s  val 0.8980  test 0.8899  snapshots 195
+model 5: train   12.4s  val 0.8980  test 0.8895  snapshots 195
+model 6: train   12.5s  val 0.8954  test 0.8893  snapshots 195
+model 7: train   12.2s  val 0.9000  test 0.8894  snapshots 195
+model 8: train   12.5s  val 0.8964  test 0.8903  snapshots 195
+model 9: train   13.9s  val 0.8978  test 0.8905  snapshots 195
+{'n_models': 10, 'test_acc': [0.8904999494552612, 0.8920999765396118, 0.8910999894142151, 0.8901000022888184, 0.8898999691009521, 0.8894999623298645, 0.8892999887466431, 0.8894000053405762, 0.8902999758720398, 0.8904999494552612], 'test_mean': 0.8902700543403625, 'test_std': 0.0008564098970964551, 'test_min': 0.8892999887466431, 'test_max': 0.8920999765396118, 'train_time_mean': 12.691271660363418, 'train_time_total': 126.91271660363418, 'random_init_test_mean': 0.10021499544382095}
+model 0 on first 8 test images: ['Ankle boot', 'Pullover', 'Trouser', 'Trouser', 'Shirt', 'Trouser', 'Coat', 'Shirt']
+ground truth:                   ['Ankle boot', 'Pullover', 'Trouser', 'Trouser', 'Shirt', 'Trouser', 'Coat', 'Shirt']

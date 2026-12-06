@@ -1,0 +1,2 @@
+held out: ['mnist:7', 'fmnist:Ankle boot', 'kmnist:re', 'emnist_letters:m', 'emnist_letters:x', 'emnist_letters:z', 'emnist_balanced:C', 'emnist_balanced:G', 'emnist_balanced:J', 'emnist_balanced:Q', 'emnist_balanced:S', 'emnist_balanced:b']
+198 benchmark tasks -> ~\OneDrive\Documents\Capstone\phase4\results\tasks.json

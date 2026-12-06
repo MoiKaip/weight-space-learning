@@ -1,0 +1,11 @@
+training A (MNIST)
+  trained models 0-63: 42.9s
+  trained models 64-95: 23.5s
+training B (Fashion-MNIST)
+  trained models 0-63: 45.9s
+  trained models 64-95: 25.0s
+training C (union, joint)
+  trained models 0-31: 54.7s
+timing one joint model trained alone
+aligning
+LOGGED {"time": "2026-10-24T15:13:10", "name": "zoo", "kind": "zoo", "A_mnist_test": 0.9793073534965515, "A_std": 0.0008658740553073585, "B_fmnist_test": 0.8902187347412109, "B_std": 0.0016563913086429238, "C_union_test": 0.9326140880584717, "C_std": 0.0009325028513558209, "C_mnist_part": 0.9768624305725098, "C_fmnist_part": 0.888365626335144, "naive_merge_union_test": 0.46348750591278076}

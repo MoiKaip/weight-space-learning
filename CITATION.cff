@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+type: software
+title: "Weight-Space Learning: Representation, Compression, Combination, and Generation of Neural Network Parameters"
+authors:
+  - given-names: Graham
+    family-names: Widener
+    alias: MoiKaip
+  - name: "Claude Opus 5.5 (Anthropic)"
+date-released: 2026-12-05
+license: MIT
+keywords:
+  - weight-space learning
+  - hypernetworks
+  - weight diffusion
+  - model zoos
+  - neural network generation

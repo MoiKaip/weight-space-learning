@@ -1,0 +1,2 @@
+[fmnist/scratch_kd_3000] n=100 test mean 0.8795 max 0.8827 min 0.8762 | bar 0.8902 | {"spread_l2": 25.0219, "ens10_acc": 0.8813, "ens10_gain": 0.0018}
+[fmnist/scratch_kd_full] n=100 test mean 0.8879 max 0.8913 min 0.8843 | bar 0.8902 | {"spread_l2": 29.1363, "ens10_acc": 0.8889, "ens10_gain": 0.0011}

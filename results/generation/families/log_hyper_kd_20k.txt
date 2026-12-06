@@ -1,0 +1,68 @@
+spread target (median normalized distance between originals): 392.2
+HyperNet params 7.6M
+s1 step 500 imle 0.6092  t=221s
+s1 step 1000 imle 0.3922  t=5748s
+s1 step 1500 imle 0.3436  t=5790s
+  [after_stage1] val acc of 32 samples: mean 0.7369 min 0.6092
+s2 step 500 ce 0.2965 imle 0.5309  t=5827s
+s2 step 1000 ce 0.2365 imle 0.6667  t=5864s
+  [s2_1000] val acc of 32 samples: mean 0.8804 min 0.8752
+s2 step 1500 ce 0.1730 imle 0.6889  t=5902s
+s2 step 2000 ce 0.1443 imle 0.6957  t=5939s
+  [s2_2000] val acc of 32 samples: mean 0.8906 min 0.8880
+s2 step 2500 ce 0.1238 imle 0.6781  t=5980s
+s2 step 3000 ce 0.1320 imle 0.7004  t=6024s
+  [s2_3000] val acc of 32 samples: mean 0.8944 min 0.8926
+s2 step 3500 ce 0.1312 imle 0.6823  t=6075s
+s2 step 4000 ce 0.1124 imle 0.7135  t=6132s
+  [s2_4000] val acc of 32 samples: mean 0.8963 min 0.8949
+s2 step 4500 ce 0.1086 imle 0.6963  t=6188s
+s2 step 5000 ce 0.0974 imle 0.7278  t=6242s
+  [s2_5000] val acc of 32 samples: mean 0.8941 min 0.8924
+s2 step 5500 ce 0.1005 imle 0.7155  t=6297s
+s2 step 6000 ce 0.1015 imle 0.7136  t=6353s
+  [s2_6000] val acc of 32 samples: mean 0.8938 min 0.8928
+s2 step 6500 ce 0.0752 imle 0.7246  t=6409s
+s2 step 7000 ce 0.0930 imle 0.7038  t=6466s
+  [s2_7000] val acc of 32 samples: mean 0.8977 min 0.8962
+s2 step 7500 ce 0.0945 imle 0.7042  t=6521s
+s2 step 8000 ce 0.0702 imle 0.7155  t=6575s
+  [s2_8000] val acc of 32 samples: mean 0.8967 min 0.8957
+s2 step 8500 ce 0.0698 imle 0.6933  t=6630s
+s2 step 9000 ce 0.0713 imle 0.7298  t=6682s
+  [s2_9000] val acc of 32 samples: mean 0.8971 min 0.8962
+s2 step 9500 ce 0.0808 imle 0.6993  t=6737s
+s2 step 10000 ce 0.0764 imle 0.7094  t=6796s
+  [s2_10000] val acc of 32 samples: mean 0.8974 min 0.8958
+s2 step 10500 ce 0.0892 imle 0.7102  t=6855s
+s2 step 11000 ce 0.0665 imle 0.6702  t=6913s
+  [s2_11000] val acc of 32 samples: mean 0.8984 min 0.8945
+s2 step 11500 ce 0.0518 imle 0.7040  t=6972s
+s2 step 12000 ce 0.0672 imle 0.6796  t=7030s
+  [s2_12000] val acc of 32 samples: mean 0.8965 min 0.8954
+s2 step 12500 ce 0.0637 imle 0.7159  t=7088s
+s2 step 13000 ce 0.0537 imle 0.6981  t=7146s
+  [s2_13000] val acc of 32 samples: mean 0.8989 min 0.8976
+s2 step 13500 ce 0.0517 imle 0.7006  t=7205s
+s2 step 14000 ce 0.0558 imle 0.6931  t=7264s
+  [s2_14000] val acc of 32 samples: mean 0.8991 min 0.8983
+s2 step 14500 ce 0.0705 imle 0.7020  t=7324s
+s2 step 15000 ce 0.0593 imle 0.6772  t=7385s
+  [s2_15000] val acc of 32 samples: mean 0.8988 min 0.8981
+s2 step 15500 ce 0.0662 imle 0.7224  t=7446s
+s2 step 16000 ce 0.0503 imle 0.6852  t=7505s
+  [s2_16000] val acc of 32 samples: mean 0.8994 min 0.8982
+s2 step 16500 ce 0.0725 imle 0.6963  t=7565s
+s2 step 17000 ce 0.0569 imle 0.6695  t=7624s
+  [s2_17000] val acc of 32 samples: mean 0.8987 min 0.8962
+s2 step 17500 ce 0.0622 imle 0.6807  t=7684s
+s2 step 18000 ce 0.0479 imle 0.6869  t=7745s
+  [s2_18000] val acc of 32 samples: mean 0.8988 min 0.8980
+s2 step 18500 ce 0.0659 imle 0.6729  t=7805s
+s2 step 19000 ce 0.0515 imle 0.6722  t=7865s
+  [s2_19000] val acc of 32 samples: mean 0.8992 min 0.8978
+s2 step 19500 ce 0.0684 imle 0.6887  t=7927s
+s2 step 20000 ce 0.0432 imle 0.6665  t=7988s
+  [s2_20000] val acc of 32 samples: mean 0.8993 min 0.8983
+[hyper_kd_20k] n=100  test mean 0.8920  median 0.8923  max 0.8934  min 0.8893  | val mean 0.8993  >=zoo-mean 0.90
+[hyper_kd_20k] timings {'gen_train_time': 7988.119790699995, 'sample_time_per_model': 0.0012010170000576182, 'sample_time_single': 0.044619000000238884}

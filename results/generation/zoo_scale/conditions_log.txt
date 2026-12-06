@@ -1,0 +1,6 @@
+raw200: 200 models, mean pairwise distance 31.3, midpoint acc 0.5935
+sort200: 200 models, mean pairwise distance 31.1, midpoint acc 0.5601
+wm200: 200 models, mean pairwise distance 26.7, midpoint acc 0.8657
+wm50: 50 models, mean pairwise distance 26.7, midpoint acc 0.8657
+wm10: 10 models, mean pairwise distance 26.1, midpoint acc 0.8662
+wmscale200: 200 models, mean pairwise distance 19.3, midpoint acc 0.8640

@@ -1,0 +1,9 @@
+[00:22:38] mlp_c: 402,250 parameters, 1738 tokens, 8000 steps
+[00:23:05] originals: test [0.5194000005722046, 0.5218999981880188, 0.5217999815940857, 0.5285999774932861, 0.522599995136261, 0.5205000042915344, 0.5238000154495239, 0.5200999975204468, 0.5250999927520752, 0.527999997138977] -> bar 0.5232
+[00:23:24] one network alone: 19.1 s; 10 together: 26.5 s
+[00:23:24] aligning originals and snapshots to original 0
+[00:23:24] midpoint of originals 0,1: raw 0.2161, aligned 0.4652; mean distance raw 53.0 aligned 47.3
+[00:23:25] [mlp_c/zoo] n=10 test mean 0.5232 max 0.5286 min 0.5194 | bar 0.5231800079345703 | div {'spread_l2': 53.00613784790039, 'ens10_acc': 0.5799999833106995, 'ens10_gain': 0.05681997537612915} | {'gen_train_time': 0.0, 'sample_time_per_model': 19.11339280003449, 'sample_time_single': 19.11339280003449}
+[00:25:19] [mlp_c/scratch_full] n=50 test mean 0.5234 max 0.5291 min 0.5172 | bar 0.5231800079345703 | div {'spread_l2': 53.09579086303711, 'ens10_acc': 0.5781999826431274, 'ens10_gain': 0.05431997776031494} | {'gen_train_time': 0.0, 'sample_time_per_model': 2.2790992839995305, 'sample_time_single': 19.11339280003449}
+[00:25:35] [mlp_c/scratch_1k] n=50 test mean 0.5019 max 0.5075 min 0.4948 | bar 0.5231800079345703 | div {'spread_l2': 21.141708374023438, 'ens10_acc': 0.5263000130653381, 'ens10_gain': 0.02372002601623535} | {'gen_train_time': 0.0, 'sample_time_per_model': 0.3004972380003892, 'sample_time_single': 2.389174100004311}
+[00:29:54] [mlp_c/kd_full] n=50 test mean 0.5482 max 0.5554 min 0.5432 | bar 0.5231800079345703 | div {'spread_l2': 43.54741287231445, 'ens10_acc': 0.5643999576568604, 'ens10_gain': 0.016869962215423584} | {'gen_train_time': 0.0, 'sample_time_per_model': 5.180006613999139, 'sample_time_single': 19.11339280003449}

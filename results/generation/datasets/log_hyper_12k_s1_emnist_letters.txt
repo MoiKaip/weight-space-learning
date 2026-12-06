@@ -1,0 +1,42 @@
+Hyper params 7.59M, datasets ['emnist_letters']
+s1 step 500 imle 0.6250  t=48s
+s1 step 1000 imle 0.4414  t=94s
+s1 step 1500 imle 0.3822  t=141s
+  [after_stage1] emnist_letters val acc of 32 samples: mean 0.4383 min 0.1145
+s2 step 500 loss 0.9032  t=160s
+s2 step 1000 loss 0.5825  t=179s
+  [s2_1000] emnist_letters val acc of 32 samples: mean 0.9052 min 0.9031
+s2 step 1500 loss 0.4651  t=197s
+s2 step 2000 loss 0.4657  t=216s
+  [s2_2000] emnist_letters val acc of 32 samples: mean 0.9108 min 0.9091
+s2 step 2500 loss 0.4008  t=235s
+s2 step 3000 loss 0.4060  t=254s
+  [s2_3000] emnist_letters val acc of 32 samples: mean 0.9142 min 0.9133
+s2 step 3500 loss 0.3449  t=273s
+s2 step 4000 loss 0.3274  t=292s
+  [s2_4000] emnist_letters val acc of 32 samples: mean 0.9160 min 0.9149
+s2 step 4500 loss 0.2885  t=311s
+s2 step 5000 loss 0.3005  t=330s
+  [s2_5000] emnist_letters val acc of 32 samples: mean 0.9180 min 0.9170
+s2 step 5500 loss 0.2946  t=349s
+s2 step 6000 loss 0.3023  t=368s
+  [s2_6000] emnist_letters val acc of 32 samples: mean 0.9197 min 0.9189
+s2 step 6500 loss 0.3027  t=387s
+s2 step 7000 loss 0.2675  t=406s
+  [s2_7000] emnist_letters val acc of 32 samples: mean 0.9164 min 0.9151
+s2 step 7500 loss 0.2384  t=425s
+s2 step 8000 loss 0.2555  t=444s
+  [s2_8000] emnist_letters val acc of 32 samples: mean 0.9194 min 0.9187
+s2 step 8500 loss 0.2479  t=463s
+s2 step 9000 loss 0.2335  t=482s
+  [s2_9000] emnist_letters val acc of 32 samples: mean 0.9199 min 0.9189
+s2 step 9500 loss 0.2001  t=501s
+s2 step 10000 loss 0.2143  t=520s
+  [s2_10000] emnist_letters val acc of 32 samples: mean 0.9204 min 0.9197
+s2 step 10500 loss 0.2568  t=11428s
+s2 step 11000 loss 0.2123  t=28103s
+  [s2_11000] emnist_letters val acc of 32 samples: mean 0.9202 min 0.9196
+s2 step 11500 loss 0.2184  t=28120s
+s2 step 12000 loss 0.1897  t=28136s
+  [s2_12000] emnist_letters val acc of 32 samples: mean 0.9202 min 0.9195
+[emnist_letters/hyper_12k_s1] n=100 test mean 0.9176 max 0.9183 min 0.9170 | bar 0.9071 | {"spread_l2": 1.0829, "ens10_acc": 0.9178, "ens10_gain": 0.0001}
