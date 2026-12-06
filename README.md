@@ -12,7 +12,7 @@ Every generated network is scored on the official test set against **the bar**: 
 accuracy of 10 networks trained the normal way with the same recipe (0.89027 for the
 Fashion-MNIST MLP).
 
-![The results visualizer](docs/img/visualizer.png)
+![The results visualizer](docs/img/visualizer.png) https://moikaip.github.io/weight-space-learning/visualizer/
 
 ## Findings
 
